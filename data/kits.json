@@ -237,7 +237,7 @@
    "turns": 4,
    "nature": {
     "name": "Cursed Wings",
-    "text": "Your wins deal +3. Your Counter wins also Burn 2 (1 turn)."
+    "text": "Your wins deal +3. Your Counter wins also Burn 2 (1 turn). You take Recoil 2 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Chidori Spear",
@@ -1653,7 +1653,7 @@
    "turns": 4,
    "nature": {
     "name": "Cursed Bulk",
-    "text": "Your wins deal +2. You gain Armor 2 every turn."
+    "text": "Your wins deal +2. You gain Armor 2 every turn. You take Recoil 2 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Curse Mark Earth Dome",
@@ -1695,7 +1695,7 @@
    "turns": 4,
    "nature": {
     "name": "Third Eye",
-    "text": "Your Counter wins hit twice: +3 damage. You see the opponent's Chakra exactly and whether they can Dodge."
+    "text": "Your Counter wins hit twice: +3 damage. You see the opponent's Chakra exactly and whether they can Dodge. You take Recoil 2 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Golden Arrow Volley",
@@ -1737,7 +1737,7 @@
    "turns": 4,
    "nature": {
     "name": "Rashōmon Twins",
-    "text": "Your wins deal +2. You gain Armor 3 every turn."
+    "text": "Your wins deal +2. You gain Armor 3 every turn. You take Recoil 2 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Multiple Tarenken",
@@ -1779,7 +1779,7 @@
    "turns": 4,
    "nature": {
     "name": "Cursed Melody",
-    "text": "Your Genjutsu also Paralyzes and lasts 1 extra turn."
+    "text": "Your Genjutsu also Paralyzes and lasts 1 extra turn. You take Recoil 2 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Demon Flute: Phantom Sound Chains",
@@ -1821,7 +1821,7 @@
    "turns": 4,
    "nature": {
     "name": "Bone Dancer",
-    "text": "Armor 3 every turn. Your Attack wins ignore Armor and deal +2."
+    "text": "Armor 3 every turn. Your Attack wins ignore Armor and deal +2. You take Recoil 2 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Dance of the Clematis: Vine",
@@ -1917,7 +1917,7 @@
    "turns": 4,
    "nature": {
     "name": "Cursed Venom",
-    "text": "Every win Poisons 1 (2 turns). Your wins deal +2."
+    "text": "Every win Poisons 1 (2 turns). Your wins deal +2. You take Recoil 1 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Many Hidden Shadow Snake Hands",
@@ -3503,8 +3503,8 @@
  {
   "id": "konohamaru",
   "name": "Konohamaru Sarutobi",
-  "stars": 3,
-  "hp": 85,
+  "stars": 2,
+  "hp": 80,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -3530,9 +3530,9 @@
  {
   "id": "kushina",
   "name": "Kushina Uzumaki",
-  "stars": 4,
-  "hp": 115,
-  "atk": 10,
+  "stars": 3,
+  "hp": 110,
+  "atk": 9,
   "maxChakra": 12,
   "nature": {
    "name": "Sealing Chains",
