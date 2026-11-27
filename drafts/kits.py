@@ -19,7 +19,7 @@ k('naruto_ship', 'Uzumaki Vitality', 'Heal 2 at the end of every turn.',
 k('naruto_sage', 'Sage Senses', 'Heal 2 at the end of every turn. When you win with Counter, Gain 1 extra.',
   'Frog Kata', 'C', 2, '+7 damage. Ignores Armor and Weaken.',
   'Sage Art: Massive Rasengan Barrage', '24 damage + Stagger.',
-  ('Six-Tails Cloak', 4, "Saiken's Slime", 'Every win also Poisons 2 (2 turns). You take 2 less damage from Attack wins.',
+  ('Nine-Tails Cloak (Six Tails)', 4, "Saiken's Slime", 'Every win also Poisons 2 (2 turns). You take 2 less damage from Attack wins.',
    'Corrosive Bubble Spit', 'C', 2, '+5 damage and Weaken 3.', 'Acid Tailed Beast Bomb', '26 damage + Poison 3 (2 turns).'))
 k('naruto_war', 'Kurama Link', 'Heal 3 at the end of every turn. Immune to Genjutsu. Your wins deal +2 while you have 8+ Chakra.',
   'Tailed Beast Rasengan', 'A', 3, '+9 damage and Stagger.',
