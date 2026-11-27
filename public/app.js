@@ -6,7 +6,7 @@ const socket = io({ auth: { pid: PID }, reconnectionDelayMax: 3000 });
 const $ = s => document.querySelector(s);
 const TYPE = { A: 'Attack', C: 'Counter', G: 'Grab', ST: 'Secret Technique', D: 'Substitute' };
 const wait = ms => new Promise(r => setTimeout(r, ms));
-let KITS = [], BY = {}, ART = {}, myPick = null, tiers = { min: 1, max: 5 }, isHost = true;
+let KITS = [], BY = {}, ART = {}, PORT = {}, myPick = null, tiers = { min: 1, max: 5 }, isHost = true;
 let shown = null, lastStats = null, animating = false, queued = null, lastAnimTurn = 0, logTurnsShown = 0, hajime = false;
 
 const screens = ['home', 'select', 'battle'];
@@ -16,12 +16,15 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const stars = n => `<span class="stars s${n}">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
 const typeTag = t => `<span class="tag ${t}">${t}</span>`;
 // a sprite with a fallback (a transformation whose art hasn't been added yet shows the base sprite)
-const spr = (src, fb, cls = '') => `<img class="${cls}" src="sprites/${src}" alt="" ${fb ? `onerror="this.onerror=null;this.src='sprites/${fb}'"` : 'onerror="this.style.visibility=\'hidden\'"'}>`;
-const face = id => ART[id] ? spr(ART[id].face, ART[id].front, 'face') : '';
+// portrait framing from the Portrait Studio: zoom + focus per shinobi, per variant (base / tf), per place it's shown
+const frame = (id, v, ctx) => { const f = ((PORT[id] || {})[v] || {})[ctx]; return f ? `style="--z:${f.z};--x:${f.x}%;--y:${f.y}%"` : ''; };
+const spr = (src, fb, cls = '', st = '') => `<img class="${cls}" ${st} src="sprites/${src}" alt="" ${fb ? `onerror="this.onerror=null;this.src='sprites/${fb}'"` : 'onerror="this.style.visibility=\'hidden\'"'}>`;
+const face = id => ART[id] ? `<div class="faceWrap">${spr(ART[id].face, ART[id].front, 'pimg', frame(id, 'base', 'face'))}</div>` : '';
 
 fetch('/api/kits').then(r => r.json()).then(d => {
   KITS = d.kits.slice(); BY = Object.fromEntries(KITS.map(k => [k.id, k])); ART = d.art; renderGrid();
 });
+fetch('/api/portraits').then(r => r.json()).then(p => { PORT = p || {}; renderGrid(); if (shown && !animating) drawSides(shown); }).catch(() => {});
 $('#name').value = localStorage.getItem('svs-name') || '';
 $('#name').addEventListener('change', () => localStorage.setItem('svs-name', $('#name').value));
 $('#cpuBtn').onclick = () => socket.emit('cpu', { name: nameVal() });
@@ -64,7 +67,7 @@ function renderGrid() {
   const list = KITS.filter(k => (!q || k.name.toLowerCase().includes(q) || k.nature.name.toLowerCase().includes(q)) && (!t || k.specialJutsu.type === t) && (!s || k.stars === s));
   $('#grid').innerHTML = list.map(k => `
     <div class="card scroll ${myPick === k.id ? 'picked' : ''} ${inTier(k) ? '' : 'out'}" data-id="${k.id}">
-      <div class="cardTop"><div class="sprite">${ART[k.id] ? spr(ART[k.id].front) : ''}</div>
+      <div class="cardTop"><div class="sprite">${ART[k.id] ? spr(ART[k.id].front, null, 'pimg', frame(k.id, 'base', 'card')) : ''}</div>
         <div class="cardHead"><h3>${esc(k.name)}</h3>${stars(k.stars)}
           <div class="statline"><span><b>${k.hp}</b> HP</span><span><b>${k.atk}</b> ATK</span><span><b>${k.maxChakra}</b> Chakra</span></div></div></div>
       ${kitBlock(k)}
@@ -80,7 +83,7 @@ function confirmPick(id) {
   m.innerHTML = `<div class="cpanel scroll">
     <div class="chead"><div><h2>${esc(k.name)}</h2>${stars(k.stars)}</div><button class="ghost" id="cClose">✕</button></div>
     <div class="cbody">
-      <div class="cprev">${spr(a.front)}${fc.kind === 'transformation' ? `<div class="cform">${spr(a.tf || a.front, a.front)}<small>${esc(fc.name)}</small></div>` : ''}</div>
+      <div class="cprev"><div class="cbig">${spr(a.front, null, 'pimg', frame(id, 'base', 'confirm'))}</div>${fc.kind === 'transformation' ? `<div class="cform"><div class="csmall">${spr(a.tf || a.front, a.front, 'pimg', frame(id, a.tf ? 'tf' : 'base', 'confirm'))}</div><small>${esc(fc.name)}</small></div>` : ''}</div>
       <div class="cside"><div class="statline big"><span><b>${k.hp}</b> HP</span><span><b>${k.atk}</b> ATK</span><span><b>${k.maxChakra}</b> Chakra</span></div>
         ${kitBlock(k)}
         ${fc.kind === 'transformation' ? `<div class="kit formKit"><div class="clabel">${esc(fc.name)} · ATK ${fc.atk} · ${fc.turns} turns</div>
@@ -142,8 +145,8 @@ function sideHTML(s, player, mine) {
   const pct = 100 * s.hp / s.maxHp;
   const ch = s.chakra === null ? `<div class="hiddenMeter">Chakra hidden (${esc(s.hiddenBy)})</div>`
     : `<div class="chakra ${s.chakra >= s.maxChakra ? 'full' : ''} ${s.tfReady ? 'ready' : ''}"><div class="cfill" style="width:${100 * s.chakra / s.maxChakra}%"></div>${
-        Array.from({ length: s.maxChakra - 1 }, (_, i) => `<i class="notch ${i + 1 === 8 ? 'st' : ''}" style="left:${100 * (i + 1) / s.maxChakra}%" ${i + 1 === 8 ? 'title="Secret Technique (8 Chakra)"' : ''}></i>`).join('')
-      }<i class="notch max" title="Full Chakra: transform / Chakra Charge"></i></div>`;
+        Array.from({ length: s.maxChakra }, (_, i) => { const n = i + 1, last = n === s.maxChakra;
+          return `<i class="dot ${last ? 'max' : ''} ${n === 8 && !last ? 'st' : ''} ${n <= s.chakra ? 'on' : ''}" style="left:${100 * n / s.maxChakra}%" ${last ? 'title="Full Chakra: transform / Chakra Charge"' : n === 8 ? 'title="8 Chakra: Secret Technique"' : ''}></i>`; }).join('')}</div>`;
   const fx = s.effects.map(e => `<span class="fx ${e.debuff ? 'bad' : 'good'} fx-${e.id}" title="${esc(e.tip)}">${EFX[e.id] || '•'}${e.n !== undefined ? `<b>${e.id === 'lock' ? e.n : e.n}</b>` : ''}</span>`).join('');
   const form = s.form ? `<div class="formBar ${s.form.charge ? 'charge' : ''}"><b>${esc(s.form.name)}</b><span>${s.form.left} turn${s.form.left > 1 ? 's' : ''} left</span>${Array.from({ length: s.form.total }, (_, i) => `<i class="${i < s.form.left ? 'on' : ''}"></i>`).join('')}</div>`
     : `<div class="formBar idle ${s.formUsed ? 'used' : ''}"><b>${esc(s.fullName)}</b><span>${s.formUsed ? 'used' : s.chakra !== null && s.chakra >= s.maxChakra ? 'READY' : 'at full Chakra'}</span></div>`;
@@ -151,7 +154,7 @@ function sideHTML(s, player, mine) {
   return `
     <div class="pname">${esc(player)}${mine ? ' (you)' : ''}</div>
     <div class="cname">${esc(s.name)} ${stars(s.stars)}</div>
-    <div class="who"><div class="pwrap ${s.form ? (s.form.charge ? 'charged' : 'formed') : ''} ${s.aura ? 'aura-' + s.aura : ''} ${s.effects.map(e => 'has-' + e.id).join(' ')}">${spr(s.art.img, s.art.fallback, 'portrait')}<div class="fxs">${fx}</div></div></div>
+    <div class="who"><div class="pwrap ${s.form ? (s.form.charge ? 'charged' : 'formed') : ''} ${s.aura ? 'aura-' + s.aura : ''} ${s.effects.map(e => 'has-' + e.id).join(' ')}">${spr(s.art.img, s.art.fallback, 'portrait pimg', frame(s.id, s.art.v, 'battle'))}<div class="fxs">${fx}</div></div></div>
     <div class="atkTag">ATK <b>${s.atk}</b>${s.form && s.form.charge ? ' ×1.3' : ''}</div>
     ${kitHTML(s, mine ? 'me' : 'opp')}
     <div class="lbl"><span>HP</span><span class="hpnum">${s.hp} / ${s.maxHp}</span></div>
@@ -179,17 +182,18 @@ function animateBars(el, from, to) {
     const fill = bar.querySelector('.cfill'); fill.style.width = (100 * to.chakra / to.maxChakra) + '%';
     bar.classList.remove('gain', 'spent'); void bar.offsetWidth;
     if (to.chakra > from.chakra) bar.classList.add('gain'); else if (to.chakra < from.chakra) bar.classList.add('spent');
+    bar.querySelectorAll('.dot').forEach((d, i) => { const on = i + 1 <= to.chakra, was = d.classList.contains('on'); d.classList.toggle('on', on); if (on && !was) { d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); } });
     bar.classList.toggle('full', to.chakra >= to.maxChakra); bar.classList.toggle('ready', !!to.tfReady);
     el.querySelector('.mnum').textContent = `${to.chakra} / ${to.maxChakra}`;
   }
 }
 
 // ---------- center stage ----------
-function cardBack(el, locked) { const b = el.querySelector('.back'); b.innerHTML = locked ? '<span class="lk">LOCKED IN</span>' : '<span class="leafMark">木</span>'; b.classList.toggle('locked', locked); }
-function cardFront(el, act, art) {
+function cardBack(el, locked) { const b = el.querySelector('.back'); b.innerHTML = `<img class="leafImg" src="img/konoha-orange.png" alt="">${locked ? '<span class="lk">LOCKED IN</span>' : ''}`; b.classList.toggle('locked', locked); }
+function cardFront(el, act, art, id) {
   const f = el.querySelector('.front');
   f.className = `face front ${act.type} ${act.tf ? 'tf' : ''}`;
-  f.innerHTML = `${act.type === 'D' ? '<div class="log">🪵</div>' : spr(art.face || art.img, art.img)}<div class="t">${esc(act.title)}</div><div class="s">${esc(act.sub)}</div>`;
+  f.innerHTML = `${act.type === 'D' ? '<div class="log">🪵</div>' : `<div class="faceWrap">${spr(art.face || art.img, art.img, 'pimg', frame(id, art.v || 'base', 'face'))}</div>`}<div class="t">${esc(act.title)}</div><div class="s">${esc(act.sub)}</div>`;
 }
 function resetStage(st) {
   $('#resultBanner').classList.add('hidden'); document.querySelector('.cards').classList.remove('ended');
@@ -261,7 +265,7 @@ async function playReveal(st) {
   $('#actions').innerHTML = ''; $('#tfPick').classList.add('hidden'); $('#after').classList.add('hidden');
   $('#status').textContent = 'Reveal!';
   resetStage({ waiting: true, oppReady: true });
-  cardFront($('#meCard'), rv.acts[0], rv.before.art[0]); cardFront($('#oppCard'), rv.acts[1], rv.before.art[1]);
+  cardFront($('#meCard'), rv.acts[0], rv.before.art[0], prev.me.id); cardFront($('#oppCard'), rv.acts[1], rv.before.art[1], prev.opp.id);
   await wait(350);
   $('#meCard').classList.add('flipped'); $('#oppCard').classList.add('flipped');
   await wait(750);

@@ -32,6 +32,13 @@ npm test           # CPU-vs-CPU smoke test for every shinobi
 | `server.js` | Express + Socket.IO: CPU games, rooms, star-tier restrictions, rematches |
 | `public/` | Client; sprites in `public/sprites/battle/` (copied from Shinobi Showdown) |
 
+## Portrait Studio
+
+`/studio` frames every portrait: zoom and focus for each shinobi, separately for each place a portrait appears (battle panel, face icon on reveal cards and the battle report, select card, confirm preview) and separately for transformations. Drag a preview to move the focus, scroll to zoom, then Save.
+
+- Reading the framing is public; saving needs the studio key (`STUDIO_KEY` env var on Render).
+- Framing is stored in Postgres (`DATABASE_URL`, Neon database `shinobi_vs`, table `svs_portraits`), so it survives redeploys. Without `DATABASE_URL` it's kept in memory (local dev).
+
 ## Sprites
 
 Sprites come from Shinobi Showdown. Anko's Curse Mark of Heaven has no separate sprite: she keeps her base art with a red-and-black aura. Shinobi in Chakra Charge glow blue.

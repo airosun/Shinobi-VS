@@ -16,6 +16,10 @@ const server = http.createServer(app);
 const io = new Server(server);
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/api/kits', (_, res) => res.json({ kits: KITS, art: ART, rules: E.RULES }));
+// Portrait Studio: /studio (page) and /api/portraits (saved framing). Saving needs STUDIO_KEY.
+const studioStore = require('./src/studio').mountStudio(app, new Set(KITS.map(k => k.id)));
+if (studioStore.kind === 'memory' && process.env.NODE_ENV === 'production') console.warn('DATABASE_URL is not set: portrait framing is kept in memory and lost on restart.');
+app.get('/studio', (_, res) => res.sendFile(path.join(__dirname, 'public', 'studio.html')));
 
 const rooms = new Map();
 const newStats = () => ({ dealt: 0, hitTaken: 0, otherTaken: 0, healed: 0, biggest: 0, biggestWith: '', biggestTurn: 0, stDamage: 0,
