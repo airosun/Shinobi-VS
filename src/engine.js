@@ -9,6 +9,7 @@ const RULES = {
   CHARGE_TURNS: 4,       // Chakra Charge lasts as long as a transformation
   CHARGE_MULT: 1.3,      // Chakra Charge: all hit damage x1.3, rounded up
   DODGE: true,
+  SUB_COST: 2,           // Substitute (avoids a Secret Technique) costs Chakra
 };
 const BEATS = { A: 'G', G: 'C', C: 'A' };
 const NAME = { A: 'Attack', C: 'Counter', G: 'Grab', ST: 'Secret Technique' };
@@ -162,9 +163,11 @@ function legalActions(g, i) {
       acts.push({ kind: 'skill', type: s.type, slot });
   }
   if (p.chakra >= RULES.ST_COST && !gen) acts.push({ kind: 'st', type: 'ST' });
-  if (RULES.DODGE && (o.chakra >= RULES.ST_COST || o.kit.nat.hidden)) acts.push({ kind: 'dodge', type: 'D' });
+  if (subThreat(g, i) && p.chakra >= RULES.SUB_COST) acts.push({ kind: 'dodge', type: 'D' });
   return acts;
 }
+// Substitute is on offer while the opponent could fire a Secret Technique (or hides their Chakra)
+function subThreat(g, i) { const o = g.p[1 - i]; return RULES.DODGE && (o.chakra >= RULES.ST_COST || !!o.kit.nat.hidden); }
 function sameAct(a, b) { return a.kind === b.kind && a.type === b.type && !!a.tf === !!b.tf && (a.slot || 0) === (b.slot || 0); }
 
 // ---------- hits ----------
@@ -253,6 +256,7 @@ function resolve(g, acts) {
       emit(g, `${nameOf(p)} spends ${cost} Chakra on ${s.name}.`);
       if (s.onUse) withSrc(g, s.name, () => s.onUse({ g, me: p, opp: o, act: a, oppAct: acts[1 - i], T }), p);
     } else if (a.kind === 'st') { p.chakra -= RULES.ST_COST; emit(g, `${nameOf(p)} uses a SECRET TECHNIQUE: ${stName(p)}!`); }
+    else if (a.kind === 'dodge') { p.chakra -= RULES.SUB_COST; emit(g, `${nameOf(p)} spends ${RULES.SUB_COST} Chakra on the Substitution Jutsu.`); }
   }
   for (let i = 0; i < 2; i++) if (acts[i].kind === 'basic') gain(g, P[i], 1, true);
   const [a0, a1] = acts;
@@ -335,4 +339,4 @@ function resolve(g, acts) {
 
 module.exports = { RULES, BEATS, NAME, LOCKS, makeRng, emit, announce, nameOf, ustat, withSrc, active, NAT, immune, sjOf, stOf, atkOf, sjName, stName, natName, sjCost,
   last, wonLast, inForm, powered, setStatus, lock, gain, drain, heal, selfDmg, dot, charge, weaken, newGame, cloneGame, canTransform, transform, revert,
-  legalActions, sameAct, hit, resolve };
+  legalActions, subThreat, sameAct, hit, resolve };

@@ -72,7 +72,7 @@ function tryResolve(r) {
   const labels = acts.map((a, i) => actLabel(g.p[i], a));
   g.events = []; g.announce = [];
   labels.forEach((l, i) => g.events.push(`${who(g, names, i)} chose ${l.title}${l.sub && l.sub !== 'Basic' ? ` (${l.sub})` : ''}.`));
-  const spent = acts.map((a, i) => a.kind === 'skill' ? E.sjCost(g, g.p[i], g.p[1 - i], a.slot) : a.kind === 'st' ? E.RULES.ST_COST : a.tf ? g.p[i].chakra : 0);
+  const spent = acts.map((a, i) => a.kind === 'skill' ? E.sjCost(g, g.p[i], g.p[1 - i], a.slot) : a.kind === 'st' ? E.RULES.ST_COST : a.kind === 'dodge' ? E.RULES.SUB_COST : a.tf ? g.p[i].chakra : 0);
   const out = E.resolve(g, acts);
   acts.forEach((a, i) => {
     const st = g.stats[i];
