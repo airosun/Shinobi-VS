@@ -281,3 +281,6 @@ dialog::backdrop { background: #000a; }
 /* every portrait frame clips; the sprite inside is always whole (contain) so framing never hits a pre-cropped edge */
 .sprite, .cbig, .csmall, .faceWrap { position: relative; overflow: hidden; }
 .sprite img.pimg, .cbig img.pimg, .csmall img.pimg, .faceWrap img.pimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+/* the card back's contents (LOCKED IN, leaf) are positioned layers that can show through the flipped card: hide them once it flips */
+.card3d.flipped .face.back > * { visibility: hidden; }
+.face.back > * { backface-visibility: hidden; }
