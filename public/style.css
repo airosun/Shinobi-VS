@@ -284,3 +284,9 @@ dialog::backdrop { background: #000a; }
 /* the card back's contents (LOCKED IN, leaf) are positioned layers that can show through the flipped card: hide them once it flips */
 .card3d.flipped .face.back > * { visibility: hidden; }
 .face.back > * { backface-visibility: hidden; }
+
+.battleBar { display: flex; justify-content: flex-end; margin: -4px 0 8px; }
+.leaveBtn { font-size: 13px; padding: 5px 12px; color: var(--muted); }
+.leaveBtn:hover:not(:disabled) { color: #ff8a7a; border-color: #ff5a4d88; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--scroll); color: var(--ink); border: 2px solid #8a6a3e; border-radius: 10px; padding: 10px 18px; font-weight: 800; z-index: 70; box-shadow: 0 8px 24px #000a; animation: toastIn 4.2s ease forwards; }
+@keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, 12px); } 8%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }

@@ -36,7 +36,12 @@ $('#search').oninput = renderGrid; $('#typeFilter').onchange = renderGrid; $('#s
 $('#statsBtn').onclick = () => { if (lastStats) { renderStats(lastStats); $('#statsDlg').showModal(); } };
 $('#rematchBtn').onclick = () => socket.emit('rematch');
 $('#newBtn').onclick = () => { myPick = null; socket.emit('newShinobi'); };
-$('#homeBtn').onclick = () => { socket.emit('leave'); myPick = null; resetBattle(); show('home'); };
+const leaveMatch = () => { socket.emit('leave'); myPick = null; resetBattle(); show('home'); };
+$('#homeBtn').onclick = leaveMatch;
+$('#leaveBtn').onclick = () => {
+  const live = shown && !shown.over;
+  if (!live || confirm(shown.cpu ? 'Leave this battle? It will end and won\'t be saved.' : 'Leave this match? Your opponent will be sent back to shinobi select.')) leaveMatch();
+};
 $('#logToggle').onclick = () => { const c = $('#logBox').classList.toggle('collapsed'); $('#logToggle').textContent = c ? 'Show full log ▾' : 'Hide full log ▴'; };
 let logWasCollapsed = true;
 function setLogPopped(on) {
@@ -108,6 +113,9 @@ function drawTiers(l) {
 }
 
 socket.on('err', m => alert(m));
+// short message at the bottom of the screen (e.g. your opponent left)
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
+socket.on('notice', toast);
 const conn = document.createElement('div'); conn.id = 'connBar'; conn.className = 'hidden'; document.body.appendChild(conn);
 const setConn = txt => { conn.textContent = txt || ''; conn.classList.toggle('hidden', !txt); };
 const inMatch = () => !$('#battle').classList.contains('hidden') || !$('#select').classList.contains('hidden');
@@ -232,6 +240,7 @@ function drawControls(st) {
     : st.away && st.away[1 - st.seat] ? `${st.names[1 - st.seat]} disconnected — holding their spot for a few minutes…`
     : st.waiting ? 'Locked in — waiting for your opponent…' : st.oppReady ? 'Your opponent has locked in.' : 'Choose your action.';
   $('#after').classList.toggle('hidden', !st.over);
+  $('#leaveBtn').classList.toggle('hidden', !!st.over);
   const rb = $('#resultBanner'); rb.classList.toggle('hidden', !st.over);
   document.querySelector('.cards').classList.toggle('ended', !!st.over);
   if (st.over) {

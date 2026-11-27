@@ -113,7 +113,15 @@ io.on('connection', sock => {
   let room = roomOfPid(pid);
   if (room) { const s = room.seats.find(x => x && x.pid === pid); if (s.timer) { clearTimeout(s.timer); s.timer = null; } s.id = sock.id; s.away = false; push(room); }
   else sock.emit('noRoom');
-  const leave = () => { if (!room) return; const i = seatOf(room, sock.id); if (i >= 0) dropSeat(room, i); room = null; };
+  const leave = () => {
+    if (!room) return;
+    const r = room, i = seatOf(r, sock.id); room = null;
+    if (i < 0) return;
+    // tell a human opponent why they're back at shinobi select
+    const other = r.seats[1 - i], os = other && !other.cpu && other.id && io.sockets.sockets.get(other.id);
+    if (os) os.emit('notice', r.game && !r.game.over ? `${r.seats[i].name} left the match.` : `${r.seats[i].name} left the room.`);
+    dropSeat(r, i);
+  };
   const away = () => {
     if (!room) return;
     const r = room, i = seatOf(r, sock.id); if (i < 0) return;
