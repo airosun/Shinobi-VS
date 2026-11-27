@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shinobi-VS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span class="leaf">木</span>Shinobi<span>-VS</span></h1>
+  <button id="howBtn" class="ghost">How to play</button>
+</header>
+
+<main>
+  <!-- Home -->
+  <section id="home" class="screen">
+    <div class="hero">
+      <div class="rps"><span class="A">Attack</span><i>beats</i><span class="G">Grab</span><i>beats</i><span class="C">Counter</span><i>beats</i><span class="A">Attack</span></div>
+      <h2>Read your opponent. Win the exchange.</h2>
+      <p>109 shinobi, from Part I genin to the Sage of Six Paths. Each has a Nature, a Special Jutsu, a Secret Technique and a full-Chakra transformation. Both players lock in at once, then the scrolls flip.</p>
+    </div>
+    <div class="homeCard scroll">
+      <label class="nameField"><span>Your name</span><input id="name" maxlength="16" placeholder="Shinobi"></label>
+      <div class="modes">
+        <button id="cpuBtn" class="mode"><b>Play vs CPU</b><small>Jump straight into a battle</small></button>
+        <button id="createBtn" class="mode alt"><b>Create a room</b><small>Get a code to share with a friend</small></button>
+      </div>
+      <div class="joinRow"><input id="code" maxlength="4" placeholder="ROOM CODE"><button id="joinBtn" class="ghost">Join room</button></div>
+    </div>
+    <div class="rulesStrip">
+      <div><b>ATK</b><span>damage for winning an exchange</span></div>
+      <div><b>1–3</b><span>Chakra per Special Jutsu: it beats a basic action of its own type</span></div>
+      <div><b>8</b><span>Chakra for a Secret Technique: unstoppable unless they Dodge</span></div>
+      <div><b>Full</b><span>Chakra to transform, or Chakra Charge, once per battle</span></div>
+    </div>
+  </section>
+
+  <!-- Shinobi select -->
+  <section id="select" class="screen hidden">
+    <div class="bar">
+      <div id="lobbyInfo"></div>
+      <div id="tierBox"></div>
+      <button id="randomBtn" class="randomBtn">🎲 Random</button>
+      <input id="search" placeholder="Search shinobi…">
+      <select id="starFilter"><option value="">All stars</option><option value="1">★</option><option value="2">★★</option><option value="3">★★★</option><option value="4">★★★★</option><option value="5">★★★★★</option></select>
+      <select id="typeFilter"><option value="">All Jutsu types</option><option>Attack</option><option>Counter</option><option>Grab</option></select>
+    </div>
+    <div id="grid"></div>
+  </section>
+
+  <!-- Battle -->
+  <section id="battle" class="screen hidden">
+    <div class="arena">
+      <div class="side" id="meSide"></div>
+      <div class="stage">
+        <div id="turn"></div>
+        <div class="cards">
+          <div class="slot" id="meSlot"><div class="card3d" id="meCard"><div class="face back"></div><div class="face front"></div></div></div>
+          <div id="burst"></div>
+          <div id="resultBanner" class="hidden"><div class="rbRays"></div><div class="rbJp">勝負あり</div><div class="rbTop">Shobu Ari!</div><div class="rbWho"></div></div>
+          <div class="slot" id="oppSlot"><div class="card3d" id="oppCard"><div class="face back"></div><div class="face front"></div></div></div>
+        </div>
+        <div id="status"></div>
+      </div>
+      <div class="side" id="oppSide"></div>
+    </div>
+    <div id="tfPick" class="row center hidden">
+      <label class="tfToggle"><input type="checkbox" id="tfBox"> <b id="tfName">Transform</b> <small id="tfSub">spend all your Chakra with this turn's basic action (once per battle)</small></label>
+    </div>
+    <div id="actions"></div>
+    <div id="after" class="row center hidden">
+      <button id="statsBtn" class="statsBtn">📜 Battle report</button>
+      <button id="rematchBtn" class="primary">Rematch</button>
+      <button id="newBtn" class="ghost">Pick new shinobi</button>
+      <button id="homeBtn" class="ghost">Leave</button>
+    </div>
+    <div class="logShade" id="logShade"></div>
+    <div class="logBox collapsed" id="logBox">
+      <div class="logBtns">
+        <button class="logToggle ghost" id="logToggle">Show full log ▾</button>
+        <button class="logPop ghost" id="logPop">⤢ Pop out</button>
+      </div>
+      <div id="log"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="statsDlg" class="statsDlg">
+  <div id="statsBody"></div>
+  <div class="row center"><button onclick="this.closest('dialog').close()">Close</button></div>
+</dialog>
+
+<dialog id="how" class="scrollDlg">
+  <h2>How to play</h2>
+  <p>Each turn, both players secretly pick an action. <b class="A">Attack</b> beats <b class="G">Grab</b>, <b class="G">Grab</b> beats <b class="C">Counter</b>, <b class="C">Counter</b> beats <b class="A">Attack</b>. Winning an exchange deals your shinobi's <b>ATK</b>. Attack vs Attack is a clash: each side takes half the other's ATK. Counter vs Counter or Grab vs Grab whiffs.</p>
+  <p>Basic actions and taking hits build <b>Chakra</b>. Each shinobi's bar is a different size. You can spend Chakra on your <b>Special Jutsu</b> (1–3 Chakra). It wins and loses like its type, beats a basic action of the same type, and adds its bonus on a win.</p>
+  <p>Or spend 8 Chakra on your <b>Secret Technique</b>, which lands no matter what unless your opponent <b>Dodges</b>. Dodge loses to everything else.</p>
+  <p>With a <b>full</b> Chakra bar you can tick <b>Transform</b> alongside a basic action. Your shinobi takes on their transformation's Nature, Special Jutsu, Secret Technique and ATK for 4 turns. Shinobi without a transformation enter <b>Chakra Charge</b> instead: same kit, ×1.3 damage for 5 turns. It only works once per battle.</p>
+  <p><b>Nature</b> is your passive. <b>Genjutsu</b> switches it off for a turn and blocks your Special Jutsu and Secret Technique.</p>
+  <button onclick="this.closest('dialog').close()">Got it</button>
+</dialog>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

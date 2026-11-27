@@ -1,0 +1,534 @@
+{
+ "naruto_p1": {
+  "front": "battle/naruto-part-1.webp",
+  "face": "battle/naruto-part-1-face.webp",
+  "tf": "battle/naruto-part-1-nine-tails-cloak.webp",
+  "tfFace": "battle/naruto-part-1-nine-tails-cloak-face.webp"
+ },
+ "naruto_ship": {
+  "front": "battle/naruto-shippuden.webp",
+  "face": "battle/naruto-shippuden-face.webp",
+  "tf": "battle/naruto-four-tails-cloak.webp",
+  "tfFace": "battle/naruto-four-tails-cloak-face.webp"
+ },
+ "naruto_sage": {
+  "front": "battle/naruto-sage-mode.webp",
+  "face": "battle/naruto-sage-mode-face.webp",
+  "tf": "battle/naruto-sage-mode-six-tails-cloak.png",
+  "tfFace": "battle/naruto-sage-mode-face.webp"
+ },
+ "naruto_war": {
+  "front": "battle/naruto-kurama-link-mode.webp",
+  "face": "battle/naruto-kurama-link-mode-face.webp",
+  "tf": "battle/naruto-sage-of-six-paths.webp",
+  "tfFace": "battle/naruto-sage-of-six-paths-face.webp"
+ },
+ "sasuke_p1": {
+  "front": "battle/sasuke-part-1.webp",
+  "face": "battle/sasuke-part-1-face.webp",
+  "tf": "battle/sasuke-part-1-curse-mark.webp",
+  "tfFace": "battle/sasuke-part-1-curse-mark-face.webp"
+ },
+ "sasuke_ship": {
+  "front": "battle/sasuke-shippuden.webp",
+  "face": "battle/sasuke-shippuden-face.webp",
+  "tf": "battle/sasuke-shippuden-curse-mark.webp",
+  "tfFace": "battle/sasuke-shippuden-curse-mark-face.webp"
+ },
+ "sasuke_ms": {
+  "front": "battle/sasuke-mangekyo.webp",
+  "face": "battle/sasuke-mangekyo-face.webp",
+  "tf": "battle/sasuke-susanoo.webp",
+  "tfFace": "battle/sasuke-susanoo-face.webp"
+ },
+ "sasuke_war": {
+  "front": "battle/sasuke-eternal-mangekyo.webp",
+  "face": "battle/sasuke-eternal-mangekyo-face.webp",
+  "tf": "battle/sasuke-rinne-sharingan.webp",
+  "tfFace": "battle/sasuke-rinne-sharingan-face.webp"
+ },
+ "sakura_p1": {
+  "front": "battle/sakura-part-1.webp",
+  "face": "battle/sakura-part-1-face.webp"
+ },
+ "sakura_shippuden": {
+  "front": "battle/sakura-shippuden.webp",
+  "face": "battle/sakura-shippuden-face.webp"
+ },
+ "sakura_war": {
+  "front": "battle/sakura-great-war.webp",
+  "face": "battle/sakura-great-war-face.webp",
+  "tf": "battle/sakura-strength-of-a-hundred.webp",
+  "tfFace": "battle/sakura-strength-of-a-hundred-face.webp"
+ },
+ "kakashi_p1": {
+  "front": "battle/kakashi.webp",
+  "face": "battle/kakashi-face.webp"
+ },
+ "kakashi_ship": {
+  "front": "battle/kakashi.webp",
+  "face": "battle/kakashi-face.webp",
+  "tf": "battle/kakashi-mangekyo.webp",
+  "tfFace": "battle/kakashi-mangekyo-face.webp"
+ },
+ "kakashi_dms": {
+  "front": "battle/kakashi-double-mangekyo.webp",
+  "face": "battle/kakashi-double-mangekyo-face.webp",
+  "tf": "battle/kakashi-perfect-susanoo.webp",
+  "tfFace": "battle/kakashi-perfect-susanoo-face.webp"
+ },
+ "sai": {
+  "front": "battle/sai.webp",
+  "face": "battle/sai-face.webp"
+ },
+ "yamato": {
+  "front": "battle/yamato.webp",
+  "face": "battle/yamato-face.webp"
+ },
+ "hinata_p1": {
+  "front": "battle/hinata-part-1.webp",
+  "face": "battle/hinata-part-1-face.webp"
+ },
+ "hinata_ship": {
+  "front": "battle/hinata-shippuden.webp",
+  "face": "battle/hinata-shippuden-face.webp",
+  "tf": "battle/hinata-twin-lion-fist.webp",
+  "tfFace": "battle/hinata-twin-lion-fist-face.webp"
+ },
+ "neji_p1": {
+  "front": "battle/neji-part-1.webp",
+  "face": "battle/neji-part-1-face.webp"
+ },
+ "neji_ship": {
+  "front": "battle/neji-shippuden.webp",
+  "face": "battle/neji-shippuden-face.webp"
+ },
+ "lee_p1": {
+  "front": "battle/rock-lee-part-1.webp",
+  "face": "battle/rock-lee-part-1-face.webp",
+  "tf": "battle/rock-lee-gates.webp",
+  "tfFace": "battle/rock-lee-gates-face.webp"
+ },
+ "lee_ship": {
+  "front": "battle/rock-lee-shippuden.webp",
+  "face": "battle/rock-lee-shippuden-face.webp",
+  "tf": "battle/rock-lee-shippuden-gates.webp",
+  "tfFace": "battle/rock-lee-shippuden-gates-face.webp"
+ },
+ "tenten_p1": {
+  "front": "battle/tenten-part-1.webp",
+  "face": "battle/tenten-part-1-face.webp"
+ },
+ "tenten_ship": {
+  "front": "battle/tenten-shippuden.webp",
+  "face": "battle/tenten-shippuden-face.webp"
+ },
+ "guy": {
+  "front": "battle/might-guy.webp",
+  "face": "battle/might-guy-face.webp",
+  "tf": "battle/might-guy-gates.webp",
+  "tfFace": "battle/might-guy-gates-face.webp"
+ },
+ "kiba_p1": {
+  "front": "battle/kiba-part-1.webp",
+  "face": "battle/kiba-part-1-face.webp"
+ },
+ "kiba_ship": {
+  "front": "battle/kiba-shippuden.webp",
+  "face": "battle/kiba-shippuden-face.webp",
+  "tf": "battle/kiba-two-headed-wolf.webp",
+  "tfFace": "battle/kiba-two-headed-wolf-face.webp"
+ },
+ "shino_p1": {
+  "front": "battle/shino-part-1.webp",
+  "face": "battle/shino-part-1-face.webp"
+ },
+ "shino_ship": {
+  "front": "battle/shino-shippuden.webp",
+  "face": "battle/shino-shippuden-face.webp"
+ },
+ "shikamaru_p1": {
+  "front": "battle/shikamaru-part-1.webp",
+  "face": "battle/shikamaru-part-1-face.webp"
+ },
+ "shikamaru_ship": {
+  "front": "battle/shikamaru-shippuden.webp",
+  "face": "battle/shikamaru-shippuden-face.webp"
+ },
+ "choji_p1": {
+  "front": "battle/choji-part-1.webp",
+  "face": "battle/choji-part-1-face.webp",
+  "tf": "battle/choji-butterfly.webp",
+  "tfFace": "battle/choji-butterfly-face.webp"
+ },
+ "choji_ship": {
+  "front": "battle/choji-shippuden.webp",
+  "face": "battle/choji-shippuden-face.webp",
+  "tf": "battle/choji-shippuden-butterfly.webp",
+  "tfFace": "battle/choji-shippuden-butterfly-face.webp"
+ },
+ "ino_p1": {
+  "front": "battle/ino-part-1.webp",
+  "face": "battle/ino-part-1-face.webp"
+ },
+ "ino_ship": {
+  "front": "battle/ino-shippuden.webp",
+  "face": "battle/ino-shippuden-face.webp"
+ },
+ "kurenai": {
+  "front": "battle/kurenai.webp",
+  "face": "battle/kurenai-face.webp"
+ },
+ "asuma": {
+  "front": "battle/asuma.webp",
+  "face": "battle/asuma-face.webp"
+ },
+ "gaara_p1": {
+  "front": "battle/gaara-part-1.webp",
+  "face": "battle/gaara-part-1-face.webp",
+  "tf": "battle/gaara-partial-shukaku.webp",
+  "tfFace": "battle/gaara-partial-shukaku-face.webp"
+ },
+ "gaara_ship": {
+  "front": "battle/gaara-shippuden.webp",
+  "face": "battle/gaara-shippuden-face.webp"
+ },
+ "temari_p1": {
+  "front": "battle/temari-part-1.webp",
+  "face": "battle/temari-part-1-face.webp"
+ },
+ "temari_ship": {
+  "front": "battle/temari-shippuden.webp",
+  "face": "battle/temari-shippuden-face.webp"
+ },
+ "kankuro_p1": {
+  "front": "battle/kankuro.webp",
+  "face": "battle/kankuro-face.webp"
+ },
+ "kankuro_ship": {
+  "front": "battle/kankuro-shippuden.webp",
+  "face": "battle/kankuro-shippuden-face.webp"
+ },
+ "chiyo": {
+  "front": "battle/chiyo.webp",
+  "face": "battle/chiyo-face.webp"
+ },
+ "orochimaru_p1": {
+  "front": "battle/orochimaru.webp",
+  "face": "battle/orochimaru-face.webp",
+  "tf": "battle/orochimaru-snake-form.webp",
+  "tfFace": "battle/orochimaru-snake-form-face.webp"
+ },
+ "orochimaru_ship": {
+  "front": "battle/orochimaru.webp",
+  "face": "battle/orochimaru-face.webp",
+  "tf": "battle/orochimaru-eight-branches.webp",
+  "tfFace": "battle/orochimaru-eight-branches-face.webp"
+ },
+ "kabuto_p1": {
+  "front": "battle/kabuto-part-1.webp",
+  "face": "battle/kabuto-part-1-face.webp"
+ },
+ "kabuto_sage": {
+  "front": "battle/kabuto-sage-mode.webp",
+  "face": "battle/kabuto-sage-mode-face.webp",
+  "tf": "battle/kabuto-dragon-sage-mode.webp",
+  "tfFace": "battle/kabuto-dragon-sage-mode-face.webp"
+ },
+ "jirobo": {
+  "front": "battle/jirobo.webp",
+  "face": "battle/jirobo-face.webp",
+  "tf": "battle/jirobo-curse-mark.webp",
+  "tfFace": "battle/jirobo-curse-mark-face.webp"
+ },
+ "kidomaru": {
+  "front": "battle/kidomaru.webp",
+  "face": "battle/kidomaru-face.webp",
+  "tf": "battle/kidomaru-curse-mark.webp",
+  "tfFace": "battle/kidomaru-curse-mark-face.webp"
+ },
+ "sakon_ukon": {
+  "front": "battle/sakon-ukon.webp",
+  "face": "battle/sakon-ukon-face.webp",
+  "tf": "battle/sakon-ukon-curse-mark.webp",
+  "tfFace": "battle/sakon-ukon-curse-mark-face.webp"
+ },
+ "tayuya": {
+  "front": "battle/tayuya.webp",
+  "face": "battle/tayuya-face.webp",
+  "tf": "battle/tayuya-curse-mark.webp",
+  "tfFace": "battle/tayuya-curse-mark-face.webp"
+ },
+ "kimimaro": {
+  "front": "battle/kimimaro.webp",
+  "face": "battle/kimimaro-face.webp",
+  "tf": "battle/kimimaro-curse-mark.webp",
+  "tfFace": "battle/kimimaro-curse-mark-face.webp"
+ },
+ "zabuza": {
+  "front": "battle/zabuza.webp",
+  "face": "battle/zabuza-face.webp"
+ },
+ "haku": {
+  "front": "battle/haku.webp",
+  "face": "battle/haku-face.webp"
+ },
+ "anko": {
+  "front": "battle/anko.webp",
+  "face": "battle/anko-face.webp"
+ },
+ "danzo": {
+  "front": "battle/danzo.webp",
+  "face": "battle/danzo-face.webp"
+ },
+ "obito_tobi": {
+  "front": "battle/tobi.webp",
+  "face": "battle/tobi-face.webp"
+ },
+ "obito_masked": {
+  "front": "battle/masked-man.webp",
+  "face": "battle/masked-man-face.webp"
+ },
+ "zetsu_white": {
+  "front": "battle/white-zetsu.webp",
+  "face": "battle/white-zetsu-face.webp"
+ },
+ "zetsu_black": {
+  "front": "battle/black-zetsu.webp",
+  "face": "battle/black-zetsu-face.webp"
+ },
+ "kisame": {
+  "front": "battle/kisame.webp",
+  "face": "battle/kisame-face.webp",
+  "tf": "battle/kisame-fused.webp",
+  "tfFace": "battle/kisame-fused-face.webp"
+ },
+ "itachi": {
+  "front": "battle/itachi.webp",
+  "face": "battle/itachi-face.webp",
+  "tf": "battle/itachi-susanoo.webp",
+  "tfFace": "battle/itachi-susanoo-face.webp"
+ },
+ "deidara": {
+  "front": "battle/deidara.webp",
+  "face": "battle/deidara-face.webp"
+ },
+ "hidan": {
+  "front": "battle/hidan.webp",
+  "face": "battle/hidan-face.webp",
+  "tf": "battle/hidan-death-possession-blood.webp",
+  "tfFace": "battle/hidan-death-possession-blood-face.webp"
+ },
+ "kakuzu": {
+  "front": "battle/kakuzu.webp",
+  "face": "battle/kakuzu-face.webp",
+  "tf": "battle/kakuzu-earth-grudge.webp",
+  "tfFace": "battle/kakuzu-earth-grudge-face.webp"
+ },
+ "sasori": {
+  "front": "battle/sasori.webp",
+  "face": "battle/sasori-face.webp",
+  "tf": "battle/sasori-puppet-form.webp",
+  "tfFace": "battle/sasori-puppet-form-face.webp"
+ },
+ "konan": {
+  "front": "battle/konan.webp",
+  "face": "battle/konan-face.webp",
+  "tf": "battle/konan-paper-angel.webp",
+  "tfFace": "battle/konan-paper-angel-face.webp"
+ },
+ "nagato_pain": {
+  "front": "battle/pain.webp",
+  "face": "battle/pain-face.webp"
+ },
+ "nagato_reanimated": {
+  "front": "battle/nagato.webp",
+  "face": "battle/nagato-face.webp"
+ },
+ "suigetsu": {
+  "front": "battle/suigetsu.webp",
+  "face": "battle/suigetsu-face.webp"
+ },
+ "karin": {
+  "front": "battle/karin.webp",
+  "face": "battle/karin-face.webp"
+ },
+ "jugo": {
+  "front": "battle/jugo.webp",
+  "face": "battle/jugo-face.webp",
+  "tf": "battle/jugo-sage-mode.webp",
+  "tfFace": "battle/jugo-sage-mode-face.webp"
+ },
+ "hashirama": {
+  "front": "battle/hashirama.webp",
+  "face": "battle/hashirama-face.webp",
+  "tf": "battle/hashirama-sage-mode.webp",
+  "tfFace": "battle/hashirama-sage-mode-face.webp"
+ },
+ "tobirama": {
+  "front": "battle/tobirama.webp",
+  "face": "battle/tobirama-face.webp"
+ },
+ "hiruzen": {
+  "front": "battle/hiruzen.webp",
+  "face": "battle/hiruzen-face.webp"
+ },
+ "minato": {
+  "front": "battle/minato.webp",
+  "face": "battle/minato-face.webp",
+  "tf": "battle/minato-nine-tails-chakra.webp",
+  "tfFace": "battle/minato-nine-tails-chakra-face.webp"
+ },
+ "tsunade": {
+  "front": "battle/tsunade.webp",
+  "face": "battle/tsunade-face.webp",
+  "tf": "battle/tsunade-hundred-healings.webp",
+  "tfFace": "battle/tsunade-hundred-healings-face.webp"
+ },
+ "jiraiya": {
+  "front": "battle/jiraiya.webp",
+  "face": "battle/jiraiya-face.webp",
+  "tf": "battle/jiraiya-sage-mode.webp",
+  "tfFace": "battle/jiraiya-sage-mode-face.webp"
+ },
+ "raikage_a": {
+  "front": "battle/a.webp",
+  "face": "battle/a-face.webp"
+ },
+ "killer_bee": {
+  "front": "battle/killer-bee.webp",
+  "face": "battle/killer-bee-face.webp",
+  "tf": "battle/gyuki.webp",
+  "tfFace": "battle/gyuki-face.webp"
+ },
+ "darui": {
+  "front": "battle/darui.webp",
+  "face": "battle/darui-face.webp"
+ },
+ "karui": {
+  "front": "battle/karui.webp",
+  "face": "battle/karui-face.webp"
+ },
+ "mei": {
+  "front": "battle/mei-terumi.webp",
+  "face": "battle/mei-terumi-face.webp"
+ },
+ "chojuro": {
+  "front": "battle/chojuro.webp",
+  "face": "battle/chojuro-face.webp"
+ },
+ "ao": {
+  "front": "battle/ao.webp",
+  "face": "battle/ao-face.webp"
+ },
+ "gengetsu": {
+  "front": "battle/gengetsu.webp",
+  "face": "battle/gengetsu-face.webp"
+ },
+ "yagura": {
+  "front": "battle/yagura.webp",
+  "face": "battle/yagura-face.webp",
+  "tf": "battle/isobu.webp",
+  "tfFace": "battle/isobu-face.webp"
+ },
+ "onoki": {
+  "front": "battle/onoki.webp",
+  "face": "battle/onoki-face.webp"
+ },
+ "kurotsuchi": {
+  "front": "battle/kurotsuchi.webp",
+  "face": "battle/kurotsuchi-face.webp"
+ },
+ "akatsuchi": {
+  "front": "battle/akatsuchi.webp",
+  "face": "battle/akatsuchi-face.webp"
+ },
+ "mu": {
+  "front": "battle/mu.webp",
+  "face": "battle/mu-face.webp"
+ },
+ "obito_war": {
+  "front": "battle/obito.webp",
+  "face": "battle/obito-face.webp",
+  "tf": "battle/obito-ten-tails.webp",
+  "tfFace": "battle/obito-ten-tails-face.webp"
+ },
+ "madara_reanimated": {
+  "front": "battle/madara.webp",
+  "face": "battle/madara-face.webp",
+  "tf": "battle/madara-perfect-susanoo.webp",
+  "tfFace": "battle/madara-perfect-susanoo-face.webp"
+ },
+ "madara_six_paths": {
+  "front": "battle/madara-six-paths.webp",
+  "face": "battle/madara-six-paths-face.webp"
+ },
+ "kaguya": {
+  "front": "battle/kaguya.webp",
+  "face": "battle/kaguya-face.webp"
+ },
+ "fu": {
+  "front": "battle/fu.webp",
+  "face": "battle/fu-face.webp",
+  "tf": "battle/chomei.webp",
+  "tfFace": "battle/chomei-face.webp"
+ },
+ "utakata": {
+  "front": "battle/utakata.webp",
+  "face": "battle/utakata-face.webp",
+  "tf": "battle/saiken.webp",
+  "tfFace": "battle/saiken-face.webp"
+ },
+ "han": {
+  "front": "battle/han.webp",
+  "face": "battle/han-face.webp",
+  "tf": "battle/kokuo.webp",
+  "tfFace": "battle/kokuo-face.webp"
+ },
+ "roshi": {
+  "front": "battle/roshi.webp",
+  "face": "battle/roshi-face.webp",
+  "tf": "battle/son-goku.webp",
+  "tfFace": "battle/son-goku-face.webp"
+ },
+ "yugito": {
+  "front": "battle/yguito.webp",
+  "face": "battle/yguito-face.webp",
+  "tf": "battle/matatabi.webp",
+  "tfFace": "battle/matatabi-face.webp"
+ },
+ "hanzo": {
+  "front": "battle/hanzo.webp",
+  "face": "battle/hanzo-face.webp"
+ },
+ "iruka": {
+  "front": "battle/iruka.webp",
+  "face": "battle/iruka-face.webp"
+ },
+ "konohamaru": {
+  "front": "battle/konohamaru.webp",
+  "face": "battle/konohamaru-face.webp"
+ },
+ "kushina": {
+  "front": "battle/kushina.webp",
+  "face": "battle/kushina-face.webp"
+ },
+ "mifune": {
+  "front": "battle/mifune.webp",
+  "face": "battle/mifune-face.webp"
+ },
+ "rasa": {
+  "front": "battle/rasa.webp",
+  "face": "battle/rasa-face.webp"
+ },
+ "shisui": {
+  "front": "battle/shisui.webp",
+  "face": "battle/shisui-face.webp",
+  "tf": "battle/shisui-susanoo.webp",
+  "tfFace": "battle/shisui-susanoo-face.webp"
+ },
+ "shizune": {
+  "front": "battle/shizune.webp",
+  "face": "battle/shizune-face.webp"
+ }
+}

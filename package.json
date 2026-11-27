@@ -1,0 +1,12 @@
+{
+  "name": "shinobi-vs",
+  "version": "0.1.0",
+  "description": "Attack / Counter / Grab battler with the Naruto cast: Chakra, Special Jutsu, Secret Techniques and transformations",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tools/smoke.js 3"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.2", "socket.io": "^4.8.1" }
+}
