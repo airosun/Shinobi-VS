@@ -110,18 +110,18 @@
    "atk": 14,
    "turns": 4,
    "nature": {
-    "name": "Saiken's Slime",
-    "text": "Every win also Poisons 2 (2 turns). You take 2 less damage from Attack wins."
+    "name": "Six-Tailed Rampage",
+    "text": "Your wins deal +3 and you gain Armor 2 every turn (chakra skeleton). Immune to Genjutsu. You take Recoil 2 at the end of every turn."
    },
    "specialJutsu": {
-    "name": "Corrosive Bubble Spit",
+    "name": "Tailed Beast Roar",
     "type": "Counter",
     "cost": 2,
-    "text": "+4 damage and Weaken 3."
+    "text": "+5 damage and Stagger."
    },
    "secretTechnique": {
-    "name": "Acid Tailed Beast Bomb",
-    "text": "23 damage + Poison 3 (2 turns)."
+    "name": "Six-Tails Tailed Beast Bomb",
+    "text": "27 damage + Stagger. You take Recoil 4."
    }
   }
  },
