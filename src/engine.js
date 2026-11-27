@@ -1,4 +1,4 @@
-// Shinobi-VS core engine: Attack / Counter / Grab with Chakra, Special Jutsu, Secret Techniques and transformations.
+// Shinobi VS core engine: Attack / Counter / Grab with Chakra, Special Jutsu, Secret Techniques and transformations.
 'use strict';
 
 const RULES = {

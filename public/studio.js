@@ -63,7 +63,7 @@ function drawEditor() {
       <div class="tabs"><button data-v="base" class="${variant === 'base' ? 'on' : ''}">Base</button>${hasTf ? `<button data-v="tf" class="${variant === 'tf' ? 'on' : ''}">${esc(tfLabel)}</button>` : ''}</div>
       <div class="saveRow"><span id="saveMsg">${dirty(cur) ? 'Unsaved changes' : framed(cur) ? 'Saved' : 'Using default framing'}</span>
         <button class="ghost" id="revertBtn" ${dirty(cur) ? '' : 'disabled'}>Revert</button><button class="primary" id="saveBtn" ${dirty(cur) ? '' : 'disabled'}>Save</button></div></div>
-    <div class="tip">Drag a preview to move the focus, scroll on it to zoom, or use the sliders. Each place is framed separately${hasTf ? ', and the transformation has its own framing' : ''}. Ctrl/⌘+S saves.</div>
+    <div class="tip">Drag a preview to move the focus, pinch or scroll on it to zoom, or use the sliders. Each place is framed separately${hasTf ? ', and the transformation has its own framing' : ''}. Ctrl/⌘+S saves.</div>
     <div class="ctxGrid">${CTX.filter(c => c.v.includes(variant)).map(ctxHTML).join('')}</div>`;
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { variant = b.dataset.v; drawEditor(); });
   $('#saveBtn').onclick = save; $('#revertBtn').onclick = () => { DRAFT[cur] = JSON.parse(JSON.stringify(SAVED[cur] || {})); drawList(); drawEditor(); };
@@ -104,16 +104,30 @@ function wire(c) {
   box.querySelectorAll('input[type=range]').forEach(r => r.oninput = () => { const f = get(DRAFT[cur], variant, c.id); f[r.dataset.k] = +r.value; setF(c.id, f); });
   box.querySelector('[data-act=reset]').onclick = () => setF(c.id, PF.defaults(ART[cur], variant, c.id));
   const cb = box.querySelector('[data-act=copyBase]'); if (cb) cb.onclick = () => setF(c.id, get(DRAFT[cur], 'base', c.id));
+  // drag with one finger / the mouse to move the focus; pinch with two fingers (or a trackpad) to zoom
   box.querySelectorAll('.pv > div').forEach(el => {
-    const flip = el.classList.contains('flip') ? -1 : 1;
-    el.addEventListener('pointerdown', e => {
-      e.preventDefault(); el.setPointerCapture(e.pointerId);
-      const start = get(DRAFT[cur], variant, c.id), sx = e.clientX, sy = e.clientY, w = el.clientWidth, h = el.clientHeight;
-      const move = ev => setF(c.id, { ...start, x: start.x + flip * 100 * (ev.clientX - sx) / w / start.z, y: start.y + 100 * (ev.clientY - sy) / h / start.z });
-      const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); };
-      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up);
+    const flip = el.classList.contains('flip') ? -1 : 1, pts = new Map();
+    let g = null;   // the gesture in progress: where it started and the framing at that moment
+    const begin = () => {
+      const p = [...pts.values()], f = get(DRAFT[cur], variant, c.id);
+      g = { f, w: el.clientWidth, h: el.clientHeight, n: p.length,
+        mx: p.reduce((a, q) => a + q.x, 0) / p.length, my: p.reduce((a, q) => a + q.y, 0) / p.length,
+        d: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1 : 1 };
+    };
+    el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); begin(); });
+    el.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId) || !g) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const p = [...pts.values()];
+      const mx = p.reduce((a, q) => a + q.x, 0) / p.length, my = p.reduce((a, q) => a + q.y, 0) / p.length;
+      const z = p.length > 1 ? g.f.z * Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) / g.d : g.f.z;
+      setF(c.id, { z, x: g.f.x + flip * 100 * (mx - g.mx) / g.w / g.f.z, y: g.f.y + 100 * (my - g.my) / g.h / g.f.z });
     });
-    el.addEventListener('wheel', e => { e.preventDefault(); const f = get(DRAFT[cur], variant, c.id); setF(c.id, { ...f, z: f.z * (e.deltaY < 0 ? 1.06 : 1 / 1.06) }); }, { passive: false });
+    const end = e => { pts.delete(e.pointerId); if (pts.size) begin(); else g = null; };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    // mouse wheel steps; trackpad pinch arrives as a wheel event with ctrlKey and small deltas, so scale smoothly
+    el.addEventListener('wheel', e => { e.preventDefault(); const f = get(DRAFT[cur], variant, c.id);
+      setF(c.id, { ...f, z: f.z * (e.ctrlKey ? Math.exp(-e.deltaY * 0.01) : e.deltaY < 0 ? 1.06 : 1 / 1.06) }); }, { passive: false });
   });
 }
 async function save() {
@@ -128,3 +142,5 @@ async function save() {
 }
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (cur && dirty(cur)) save(); } });
 window.addEventListener('beforeunload', e => { if (Object.keys(DRAFT).some(dirty)) { e.preventDefault(); e.returnValue = ''; } });
+// iOS Safari: stop a pinch on a preview from zooming the whole page
+document.addEventListener('gesturestart', e => { if (e.target.closest && e.target.closest('.pv')) e.preventDefault(); }, { passive: false });

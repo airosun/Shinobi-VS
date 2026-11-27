@@ -1,4 +1,4 @@
-// Shinobi-VS server: serves the client and runs every battle on the shared engine.
+// Shinobi VS server: serves the client and runs every battle on the shared engine.
 'use strict';
 const path = require('path');
 const express = require('express');
@@ -172,4 +172,4 @@ io.on('connection', sock => {
 });
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`Shinobi-VS listening on ${PORT}`));
+server.listen(PORT, () => console.log(`Shinobi VS listening on ${PORT}`));

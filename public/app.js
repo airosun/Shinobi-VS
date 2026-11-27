@@ -1,4 +1,4 @@
-// Shinobi-VS client
+// Shinobi VS client
 const PID = (() => { let v = null; try { v = localStorage.getItem('svs-pid'); } catch {}
   if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36)); try { localStorage.setItem('svs-pid', v); } catch {} }
   return v; })();

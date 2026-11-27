@@ -1,4 +1,4 @@
-# Shinobi-VS
+# Shinobi VS
 
 A 1v1 rock-paper-scissors battler with the Naruto cast (the Shinobi Showdown roster, 109 shinobi). Each turn both players secretly pick **Attack**, **Counter** or **Grab**, their **Special Jutsu**, or their **Secret Technique**.
 
@@ -34,7 +34,7 @@ npm test           # CPU-vs-CPU smoke test for every shinobi
 
 ## Portrait Studio
 
-`/studio` frames every portrait: zoom and focus for each shinobi, separately for each place a portrait appears (battle panel, face icon on reveal cards and the battle report, select card, confirm preview) and separately for transformations. Drag a preview to move the focus, scroll to zoom, then Save. Portraits always use the full, uncropped sprite, so zooming out never hits a cut-off edge; unframed portraits get a default worked out from each sprite's face box (`data/art.json`, shared logic in `public/frame.js`).
+`/studio` frames every portrait: zoom and focus for each shinobi, separately for each place a portrait appears (battle panel, face icon on reveal cards and the battle report, select card, confirm preview) and separately for transformations. Drag a preview to move the focus, pinch (touch screen or trackpad) or scroll to zoom, then Save. Portraits always use the full, uncropped sprite, so zooming out never hits a cut-off edge; unframed portraits get a default worked out from each sprite's face box (`data/art.json`, shared logic in `public/frame.js`).
 
 - Reading the framing is public; saving needs the studio key (`STUDIO_KEY` env var on Render).
 - Framing is stored in Postgres (`DATABASE_URL`, Neon database `shinobi_vs`, table `svs_portraits`), so it survives redeploys. Without `DATABASE_URL` it's kept in memory (local dev).
