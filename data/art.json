@@ -14,8 +14,8 @@
  "naruto_sage": {
   "front": "battle/naruto-sage-mode.webp",
   "face": "battle/naruto-sage-mode-face.webp",
-  "tf": "battle/naruto-sage-mode-six-tails-cloak.png",
-  "tfFace": "battle/naruto-sage-mode-face.webp"
+  "tf": "battle/naruto-sage-mode-six-tails-cloak.webp",
+  "tfFace": "battle/naruto-sage-mode-six-tails-cloak-face.webp"
  },
  "naruto_war": {
   "front": "battle/naruto-kurama-link-mode.webp",

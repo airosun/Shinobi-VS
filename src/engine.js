@@ -6,7 +6,7 @@ const RULES = {
   HIT_CHAKRA: 1,         // Chakra for taking a hit (not on a turn you used your Special Jutsu)
   TURN_LIMIT: 60,
   FORM_TURNS: 4,         // a transformation lasts 4 turns (Gate of Death: 3)
-  CHARGE_TURNS: 5,       // Chakra Charge lasts 5 turns
+  CHARGE_TURNS: 4,       // Chakra Charge lasts as long as a transformation
   CHARGE_MULT: 1.3,      // Chakra Charge: all hit damage x1.3, rounded up
   DODGE: true,
 };

@@ -55,7 +55,7 @@ function kitBlock(k) {
     <div><b>${esc(k.nature.name)}</b> <span class="kt">Nature</span> ${esc(k.nature.text)}</div>
     <div><b>${esc(k.specialJutsu.name)}</b> ${typeTag(k.specialJutsu.type)} <span class="kt">${k.specialJutsu.cost} Chakra</span> ${esc(k.specialJutsu.text)}</div>
     <div><b>${esc(k.secretTechnique.name)}</b> <span class="tag ST">Secret</span> ${esc(k.secretTechnique.text)}</div>
-    <div class="fc"><b>${fc.kind === 'transformation' ? esc(fc.name) : 'Chakra Charge'}</b> <span class="kt">${fc.kind === 'transformation' ? `Transformation · ATK ${fc.atk} · ${fc.turns} turns` : 'Damage ×1.3 · 5 turns'}</span></div>
+    <div class="fc"><b>${fc.kind === 'transformation' ? esc(fc.name) : 'Chakra Charge'}</b> <span class="kt">${fc.kind === 'transformation' ? `Transformation · ATK ${fc.atk} · ${fc.turns} turns` : 'Damage ×1.3 · 4 turns'}</span></div>
   </div>`;
 }
 function renderGrid() {
@@ -151,7 +151,7 @@ function sideHTML(s, player, mine) {
   return `
     <div class="pname">${esc(player)}${mine ? ' (you)' : ''}</div>
     <div class="cname">${esc(s.name)} ${stars(s.stars)}</div>
-    <div class="who"><div class="pwrap ${s.form ? (s.form.charge ? 'charged' : 'formed') : ''} ${s.effects.map(e => 'has-' + e.id).join(' ')}">${spr(s.art.img, s.art.fallback, 'portrait')}<div class="fxs">${fx}</div></div></div>
+    <div class="who"><div class="pwrap ${s.form ? (s.form.charge ? 'charged' : 'formed') : ''} ${s.aura ? 'aura-' + s.aura : ''} ${s.effects.map(e => 'has-' + e.id).join(' ')}">${spr(s.art.img, s.art.fallback, 'portrait')}<div class="fxs">${fx}</div></div></div>
     <div class="atkTag">ATK <b>${s.atk}</b>${s.form && s.form.charge ? ' ×1.3' : ''}</div>
     ${kitHTML(s, mine ? 'me' : 'opp')}
     <div class="lbl"><span>HP</span><span class="hpnum">${s.hp} / ${s.maxHp}</span></div>
@@ -209,7 +209,7 @@ function drawControls(st) {
   const tf = st.canTransform && !st.waiting;
   $('#tfPick').classList.toggle('hidden', !tf);
   if (tf) { $('#tfName').textContent = st.transformName === 'Chakra Charge' ? 'Chakra Charge' : `Transform: ${st.transformName}`;
-    $('#tfSub').textContent = st.transformName === 'Chakra Charge' ? 'spend all your Chakra with a basic action: ×1.3 damage for 5 turns (once per battle)' : 'spend all your Chakra with a basic action: new kit for 4 turns (once per battle)'; }
+    $('#tfSub').textContent = st.transformName === 'Chakra Charge' ? 'spend all your Chakra with a basic action: ×1.3 damage for 4 turns (once per battle)' : 'spend all your Chakra with a basic action: new kit for 4 turns (once per battle)'; }
   else $('#tfBox').checked = false;
   const acts = st.over ? [] : st.actions;
   $('#actions').innerHTML = acts.map((a, i) => `<button class="${a.type} ${a.kind} ${a.blocked ? 'blocked' : ''}" data-i="${i}" ${st.waiting || a.blocked ? 'disabled' : ''}>

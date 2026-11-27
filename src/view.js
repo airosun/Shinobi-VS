@@ -49,7 +49,7 @@ function side(g, i, self) {
     nature: { name: k.natName, off: !!E.active(p, 'genjutsu', g.T) },
     sj: sjView(p, g, o, 0), sj2: sjView(p, g, o, 1), st: { name: k.st.name, text: k.st.text },
     form: p.form ? { name: p.form.name, charge: !!p.form.charge, left: p.form.until - g.T + 1, total: p.form.charge ? E.RULES.CHARGE_TURNS : f.form.turns } : null,
-    formUsed: p.formUsed, tfReady: !hidden && E.canTransform(g, p), fullName: f.form ? f.form.name : 'Chakra Charge', sense: !!E.NAT(p, g.T).sense,
+    aura: p.form ? (p.form.charge ? 'charge' : (ART[f.id] || {}).tf ? null : 'curse') : null, formUsed: p.formUsed, tfReady: !hidden && E.canTransform(g, p), fullName: f.form ? f.form.name : 'Chakra Charge', sense: !!E.NAT(p, g.T).sense,
     effects: effectList(p, g), trackers: trackers(p),
   };
 }

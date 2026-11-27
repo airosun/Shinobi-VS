@@ -6,7 +6,7 @@ A 1v1 rock-paper-scissors battler with the Naruto cast (the Shinobi Showdown ros
 - **Chakra**: +1 per basic action, +1 per hit taken. Each shinobi's bar is a different size (8–14).
 - **Special Jutsu** (1–3 Chakra) wins and loses like its type, beats a basic action of the same type, and adds its bonus on a win.
 - **Secret Technique** (8 Chakra) lands no matter what unless the opponent **Dodges**.
-- **Full Chakra**: once per battle, tick Transform with a basic action. Shinobi with a transformation get its Nature, Special Jutsu, Secret Technique and ATK for 4 turns. Everyone else gets **Chakra Charge**: ×1.3 damage for 5 turns.
+- **Full Chakra**: once per battle, tick Transform with a basic action. Shinobi with a transformation get its Nature, Special Jutsu, Secret Technique and ATK for 4 turns. Everyone else gets **Chakra Charge**: ×1.3 damage for 4 turns.
 - **Stars** (1–5) show how strong each shinobi is. The room host (or you, vs CPU) picks the star range allowed.
 - Win screen: **Shobu Ari!** (勝負あり). Draw: **Hikiwake!**
 
@@ -34,7 +34,4 @@ npm test           # CPU-vs-CPU smoke test for every shinobi
 
 ## Sprites
 
-Sprites come from Shinobi Showdown. Two transformations don't have art yet and fall back to the base sprite:
-
-- Naruto (Sage Mode) → Nine-Tails Cloak (Six Tails): add `public/sprites/battle/naruto-sage-mode-six-tails-cloak.png`
-- Anko → Curse Mark of Heaven: add a file and set `tf` for `anko` in `data/art.json`
+Sprites come from Shinobi Showdown. Anko's Curse Mark of Heaven has no separate sprite: she keeps her base art with a red-and-black aura. Shinobi in Chakra Charge glow blue.

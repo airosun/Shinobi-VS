@@ -114,6 +114,11 @@ main { max-width: 1280px; margin: 0 auto; padding: 14px; }
 .pwrap.formed { border-color: var(--accent); box-shadow: 0 0 24px #f57c1faa, inset 0 0 30px #f57c1f55; animation: aura 1.8s infinite; }
 .pwrap.charged { border-color: var(--chakra); box-shadow: 0 0 24px #4fb3ffaa, inset 0 0 30px #4fb3ff55; animation: aura 1.4s infinite; }
 @keyframes aura { 50% { filter: brightness(1.15); } }
+.pwrap.aura-charge .portrait { filter: drop-shadow(0 0 6px #8fd3ff) drop-shadow(0 0 14px #4fb3ff) drop-shadow(0 0 26px #2a7fc4); animation: blueGlow 1.6s ease-in-out infinite; }
+@keyframes blueGlow { 50% { filter: drop-shadow(0 0 9px #b8e4ff) drop-shadow(0 0 20px #4fb3ff) drop-shadow(0 0 36px #2a7fc4); } }
+.pwrap.aura-curse { border-color: #b3122a; box-shadow: 0 0 24px #b3122aaa, inset 0 0 40px #000; background: radial-gradient(ellipse at 50% 75%, #4a0d14, #050203 72%); }
+.pwrap.aura-curse .portrait { filter: drop-shadow(0 0 4px #000) drop-shadow(0 0 10px #d2142e) drop-shadow(0 0 22px #120000); animation: curseAura 1.3s ease-in-out infinite; }
+@keyframes curseAura { 50% { filter: drop-shadow(0 0 6px #000) drop-shadow(0 0 16px #ff2a3f) drop-shadow(0 0 30px #000); } }
 .pwrap.transforming { animation: tfPop 1s ease; } @keyframes tfPop { 0% { filter: brightness(1); } 40% { filter: brightness(3) saturate(0); transform: scale(1.15); } 100% { filter: none; transform: none; } }
 .pwrap.has-genjutsu .portrait { animation: genj 2.2s infinite; } @keyframes genj { 50% { filter: hue-rotate(160deg) saturate(1.6) blur(1px); } }
 .pwrap.has-paralyze .portrait { animation: zap 1.6s infinite; } @keyframes zap { 0%, 88%, 100% { filter: none; } 90%, 94% { filter: brightness(1.8) saturate(.3); } }
