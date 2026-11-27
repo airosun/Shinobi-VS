@@ -152,9 +152,13 @@ main { max-width: 1280px; margin: 0 auto; padding: 14px; }
 .chakra.gain .cfill { animation: chGain .6s ease; } @keyframes chGain { 0% { filter: brightness(2.2); } }
 .chakra.spent { animation: chSpend .5s ease; } @keyframes chSpend { 0% { box-shadow: 0 0 14px #fff; } }
 .hiddenMeter { font-size: 12px; color: var(--muted); font-style: italic; }
-.formBar { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; padding: 6px 8px; border-radius: 8px; background: #3a1d0d; border: 1px solid var(--accent); }
-.formBar b { color: var(--accent); } .formBar span { color: var(--muted); flex: 1; }
-.formBar i { width: 14px; height: 6px; border-radius: 3px; background: #0d0906; } .formBar i.on { background: var(--accent); }
+/* row 1: the form's name (full width, wraps cleanly); row 2: turn pips + turns left. Fits any panel width. */
+.formBar { margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "pips status"; align-items: center; gap: 4px 8px; font-size: 12px; padding: 6px 8px; border-radius: 8px; background: #3a1d0d; border: 1px solid var(--accent); }
+.formBar b { grid-area: name; color: var(--accent); min-width: 0; overflow-wrap: break-word; line-height: 1.2; }
+.formBar span { grid-area: status; color: var(--muted); white-space: nowrap; text-align: right; }
+.formBar .pips { grid-area: pips; display: flex; gap: 3px; min-width: 0; }
+.formBar i { flex: 1; min-width: 6px; height: 6px; border-radius: 3px; background: #0d0906; } .formBar i.on { background: var(--accent); }
+.formBar.idle { grid-template-areas: "name name" "status status"; } .formBar.idle span { text-align: left; }
 .formBar.charge { background: #0d2238; border-color: var(--chakra); } .formBar.charge b { color: var(--chakra); } .formBar.charge i.on { background: var(--chakra); }
 .formBar.idle { background: #0d0906; border-color: var(--line); } .formBar.idle b { color: var(--muted); }
 .formBar.used { opacity: .5; text-decoration: line-through; }
@@ -273,6 +277,9 @@ dialog::backdrop { background: #000a; }
   .cbig { width: 130px; height: 130px; }
   .mechs, .mixes { grid-template-columns: 1fr; } .srow { grid-template-columns: 1fr 90px 1fr; }
   .bar { top: 46px; }
+  .formBar { font-size: 11px; padding: 5px 6px; }
+  .chakra .dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-width: 1.5px; }
+  .chakra .dot.max { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-width: 2.5px; }
 }
 
 /* portrait framing (Portrait Studio): --z zoom around the focus; --x/--y shift the sprite (% of the frame, scaled by the zoom); --flip mirrors the opponent */

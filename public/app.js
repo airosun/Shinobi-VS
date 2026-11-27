@@ -156,7 +156,7 @@ function sideHTML(s, player, mine) {
         Array.from({ length: s.maxChakra }, (_, i) => { const n = i + 1, last = n === s.maxChakra;
           return `<i class="dot ${last ? 'max' : ''} ${n === 8 && !last ? 'st' : ''} ${n <= s.chakra ? 'on' : ''}" style="left:${100 * n / s.maxChakra}%" ${last ? 'title="Full Chakra: transform / Chakra Charge"' : n === 8 ? 'title="8 Chakra: Secret Technique"' : ''}></i>`; }).join('')}</div>`;
   const fx = s.effects.map(e => `<span class="fx ${e.debuff ? 'bad' : 'good'} fx-${e.id}" title="${esc(e.tip)}">${EFX[e.id] || '•'}${e.n !== undefined ? `<b>${e.id === 'lock' ? e.n : e.n}</b>` : ''}</span>`).join('');
-  const form = s.form ? `<div class="formBar ${s.form.charge ? 'charge' : ''}"><b>${esc(s.form.name)}</b><span>${s.form.left} turn${s.form.left > 1 ? 's' : ''} left</span>${Array.from({ length: s.form.total }, (_, i) => `<i class="${i < s.form.left ? 'on' : ''}"></i>`).join('')}</div>`
+  const form = s.form ? `<div class="formBar ${s.form.charge ? 'charge' : ''}"><b>${esc(s.form.name)}</b><span>${s.form.left} turn${s.form.left > 1 ? 's' : ''} left</span><div class="pips">${Array.from({ length: s.form.total }, (_, i) => `<i class="${i < s.form.left ? 'on' : ''}"></i>`).join('')}</div></div>`
     : `<div class="formBar idle ${s.formUsed ? 'used' : ''}"><b>${esc(s.fullName)}</b><span>${s.formUsed ? 'used' : s.chakra !== null && s.chakra >= s.maxChakra ? 'READY' : 'at full Chakra'}</span></div>`;
   const tr = s.trackers.map(t => `<span class="trk ${t.used >= t.max ? 'used' : ''}" title="${esc(t.what)}">${esc(t.label)} ${t.max > 1 ? `${t.max - t.used}/${t.max}` : t.used ? '✗' : '✓'}</span>`).join('');
   return `
