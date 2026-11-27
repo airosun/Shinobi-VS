@@ -13,14 +13,16 @@ const CTX = [
   { id: 'confirm', name: 'Confirm preview', where: 'Pick confirmation popup', v: ['base', 'tf'],
     previews: [{ cls: 'cbig', label: 'Base preview', only: 'base' }, { cls: 'csmall', label: 'Transformation preview', only: 'tf' }] },
 ];
-const DEF = { z: 1, x: 0, y: 0 };
-const get = (doc, v, c) => ({ ...DEF, ...(((doc || {})[v] || {})[c] || {}) });
-const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
-function norm(doc) { const o = {}; for (const v of ['base', 'tf']) for (const c of ['card', 'confirm', 'battle', 'face']) { const f = get(doc, v, c); if (f.z !== 1 || f.x || f.y) (o[v] = o[v] || {})[c] = f; } return o; }
-const dirty = id => DRAFT[id] && !same(DRAFT[id], SAVED[id]);
-const framed = id => Object.keys(norm(SAVED[id])).length > 0;
+// framing for the shinobi being edited: saved/draft value, or the default worked out from the sprite (frame.js)
+const get = (doc, v, c, id = cur) => PF.get(doc, ART[id], v, c);
+const isDef = (f, id, v, c) => { const d = PF.defaults(ART[id], v, c); return f.z === d.z && f.x === d.x && f.y === d.y; };
+const same = (a, b, id = cur) => JSON.stringify(norm(a, id)) === JSON.stringify(norm(b, id));
+// only places that differ from the default are stored
+function norm(doc, id = cur) { const o = {}; for (const v of ['base', 'tf']) for (const c of ['card', 'confirm', 'battle', 'face']) { const f = ((doc || {})[v] || {})[c]; if (f && !isDef(f, id, v, c)) (o[v] = o[v] || {})[c] = { z: f.z, x: f.x, y: f.y }; } return o; }
+const dirty = id => DRAFT[id] && !same(DRAFT[id], SAVED[id], id);
+const framed = id => Object.keys(norm(SAVED[id], id)).length > 0;
 const style = f => `--z:${f.z};--x:${f.x}%;--y:${f.y}%`;
-const srcOf = (id, v, kind) => { const a = ART[id] || {}; if (v === 'tf') return kind === 'face' ? (a.tfFace || a.face) : (a.tf || a.front); return kind === 'face' ? a.face : a.front; };
+const srcOf = (id, v) => PF.natural(ART[id], v).src;   // always the full, uncropped sprite
 
 $('#key').value = localStorage.getItem('svs-studio-key') || '';
 $('#key').addEventListener('change', checkKey); checkKey();
@@ -40,8 +42,8 @@ $('#q').oninput = drawList;
 function drawList() {
   const q = $('#q').value.toLowerCase();
   $('#list').innerHTML = KITS.filter(k => !q || k.name.toLowerCase().includes(q)).map(k => {
-    const f = get(DRAFT[k.id] || SAVED[k.id], 'base', 'face');
-    return `<div class="li ${cur === k.id ? 'on' : ''}" data-id="${k.id}"><div class="faceWrap"><img class="pimg" style="${style(f)}" src="sprites/${ART[k.id].face}" alt=""></div>
+    const f = get(DRAFT[k.id] || SAVED[k.id], 'base', 'face', k.id);
+    return `<div class="li ${cur === k.id ? 'on' : ''}" data-id="${k.id}"><div class="faceWrap"><img class="pimg" style="${style(f)}" src="sprites/${ART[k.id].front}" alt=""></div>
       <span class="nm">${esc(k.name)}</span>${dirty(k.id) ? '<span class="mk dirty" title="Unsaved changes"></span>' : framed(k.id) ? '<span class="mk framed" title="Framed"></span>' : ''}</div>`;
   }).join('');
   document.querySelectorAll('.li').forEach(el => el.onclick = () => pick(el.dataset.id));
@@ -68,21 +70,21 @@ function drawEditor() {
   for (const c of CTX.filter(c => c.v.includes(variant))) wire(c);
 }
 function ctxHTML(c) {
-  const f = get(DRAFT[cur], variant, c.id), src = srcOf(cur, variant, c.src || 'front');
+  const f = get(DRAFT[cur], variant, c.id), src = srcOf(cur, variant);
   const changed = !same({ [variant]: { [c.id]: f } }, { [variant]: { [c.id]: get(SAVED[cur], variant, c.id) } });
   const pvs = c.previews.filter(p => !p.only || p.only === variant).map(p =>
     `<div class="pv"><div class="${p.cls}" data-ctx="${c.id}"><img class="${p.img || ''} pimg" style="${style(f)}" src="sprites/${src}" alt=""></div><small>${p.label}</small></div>`).join('');
   return `<div class="ctx ${changed ? 'changed' : ''}" id="ctx-${c.id}"><h3>${c.name} <small>${c.where}</small></h3>
     <div class="previews">${pvs}</div>
     <div class="sliders">
-      <span>Zoom</span><input type="range" min="0.3" max="4" step="0.01" value="${f.z}" data-k="z"><output>${f.z.toFixed(2)}×</output>
+      <span>Zoom</span><input type="range" min="0.2" max="8" step="0.01" value="${f.z}" data-k="z"><output>${f.z.toFixed(2)}×</output>
       <span>Left / right</span><input type="range" min="-100" max="100" step="0.5" value="${f.x}" data-k="x"><output>${f.x}%</output>
       <span>Up / down</span><input type="range" min="-100" max="100" step="0.5" value="${f.y}" data-k="y"><output>${f.y}%</output>
     </div>
     <div class="ctxBtns"><button class="ghost" data-act="reset">Reset to default</button>${variant === 'base' ? '' : '<button class="ghost" data-act="copyBase">Copy base framing</button>'}</div></div>`;
 }
 function setF(c, f) {
-  f = { z: Math.round(Math.max(0.3, Math.min(4, f.z)) * 100) / 100, x: Math.round(Math.max(-100, Math.min(100, f.x)) * 2) / 2, y: Math.round(Math.max(-100, Math.min(100, f.y)) * 2) / 2 };
+  f = { z: Math.round(Math.max(0.2, Math.min(8, f.z)) * 100) / 100, x: Math.round(Math.max(-100, Math.min(100, f.x)) * 2) / 2, y: Math.round(Math.max(-100, Math.min(100, f.y)) * 2) / 2 };
   const d = DRAFT[cur]; (d[variant] = d[variant] || {})[c] = f;
   const box = $('#ctx-' + c);
   box.querySelectorAll('img.pimg').forEach(i => i.setAttribute('style', style(f)));
@@ -100,14 +102,14 @@ function refreshSave() {
 function wire(c) {
   const box = $('#ctx-' + c.id);
   box.querySelectorAll('input[type=range]').forEach(r => r.oninput = () => { const f = get(DRAFT[cur], variant, c.id); f[r.dataset.k] = +r.value; setF(c.id, f); });
-  box.querySelector('[data-act=reset]').onclick = () => setF(c.id, { ...DEF });
+  box.querySelector('[data-act=reset]').onclick = () => setF(c.id, PF.defaults(ART[cur], variant, c.id));
   const cb = box.querySelector('[data-act=copyBase]'); if (cb) cb.onclick = () => setF(c.id, get(DRAFT[cur], 'base', c.id));
   box.querySelectorAll('.pv > div').forEach(el => {
     const flip = el.classList.contains('flip') ? -1 : 1;
     el.addEventListener('pointerdown', e => {
       e.preventDefault(); el.setPointerCapture(e.pointerId);
       const start = get(DRAFT[cur], variant, c.id), sx = e.clientX, sy = e.clientY, w = el.clientWidth, h = el.clientHeight;
-      const move = ev => setF(c.id, { ...start, x: start.x + flip * 100 * (ev.clientX - sx) / w, y: start.y + 100 * (ev.clientY - sy) / h });
+      const move = ev => setF(c.id, { ...start, x: start.x + flip * 100 * (ev.clientX - sx) / w / start.z, y: start.y + 100 * (ev.clientY - sy) / h / start.z });
       const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); };
       el.addEventListener('pointermove', move); el.addEventListener('pointerup', up);
     });
@@ -116,12 +118,12 @@ function wire(c) {
 }
 async function save() {
   const k = $('#key').value.trim(); if (!k) { alert('Enter the studio key first.'); $('#key').focus(); return; }
-  const id = cur, body = norm(DRAFT[id]);
+  const id = cur, body = norm(DRAFT[id], id);
   $('#saveMsg').textContent = 'Saving…';
   const r = await fetch('/api/portraits/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'x-studio-key': k }, body: JSON.stringify(body) }).catch(() => null);
   const d = r ? await r.json().catch(() => ({})) : {};
   if (!r || !r.ok) { $('#saveMsg').textContent = d.error || 'Save failed'; return; }
-  SAVED[id] = d.saved || body; DRAFT[id] = JSON.parse(JSON.stringify(SAVED[id]));
+  SAVED[id] = body; DRAFT[id] = JSON.parse(JSON.stringify(SAVED[id]));
   if (id === cur) drawEditor(); drawList();
 }
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (cur && dirty(cur)) save(); } });

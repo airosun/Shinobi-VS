@@ -1,534 +1,1476 @@
 {
  "naruto_p1": {
   "front": "battle/naruto-part-1.webp",
-  "face": "battle/naruto-part-1-face.webp",
   "tf": "battle/naruto-part-1-nine-tails-cloak.webp",
-  "tfFace": "battle/naruto-part-1-nine-tails-cloak-face.webp"
+  "w": 363,
+  "h": 440,
+  "box": [
+   0.2056,
+   0.2056,
+   0.4111
+  ],
+  "tfW": 317,
+  "tfH": 440,
+  "tfBox": [
+   0.6592,
+   0.388,
+   0.3792
+  ]
  },
  "naruto_ship": {
   "front": "battle/naruto-shippuden.webp",
-  "face": "battle/naruto-shippuden-face.webp",
   "tf": "battle/naruto-four-tails-cloak.webp",
-  "tfFace": "battle/naruto-four-tails-cloak-face.webp"
+  "w": 145,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "tfW": 418,
+  "tfH": 440,
+  "tfBox": [
+   0.2385,
+   0.6942,
+   0.2192
+  ]
  },
  "naruto_sage": {
   "front": "battle/naruto-sage-mode.webp",
-  "face": "battle/naruto-sage-mode-face.webp",
   "tf": "battle/naruto-sage-mode-six-tails-cloak.webp",
-  "tfFace": "battle/naruto-sage-mode-six-tails-cloak-face.webp"
+  "w": 208,
+  "h": 440,
+  "box": [
+   0.4968,
+   0.358,
+   0.7161
+  ],
+  "tfW": 512,
+  "tfH": 432,
+  "tfBox": [
+   0.3778,
+   0.4102,
+   0.344
+  ]
  },
  "naruto_war": {
   "front": "battle/naruto-kurama-link-mode.webp",
-  "face": "battle/naruto-kurama-link-mode-face.webp",
   "tf": "battle/naruto-sage-of-six-paths.webp",
-  "tfFace": "battle/naruto-sage-of-six-paths-face.webp"
+  "w": 340,
+  "h": 440,
+  "box": [
+   0.4875,
+   0.2198,
+   0.4396
+  ],
+  "tfW": 258,
+  "tfH": 440,
+  "tfBox": [
+   0.5007,
+   0.2894,
+   0.5789
+  ]
  },
  "sasuke_p1": {
   "front": "battle/sasuke-part-1.webp",
-  "face": "battle/sasuke-part-1-face.webp",
   "tf": "battle/sasuke-part-1-curse-mark.webp",
-  "tfFace": "battle/sasuke-part-1-curse-mark-face.webp"
+  "w": 308,
+  "h": 440,
+  "box": [
+   0.7575,
+   0.2425,
+   0.485
+  ],
+  "tfW": 347,
+  "tfH": 440,
+  "tfBox": [
+   0.38,
+   0.4689,
+   0.32
+  ]
  },
  "sasuke_ship": {
   "front": "battle/sasuke-shippuden.webp",
-  "face": "battle/sasuke-shippuden-face.webp",
   "tf": "battle/sasuke-shippuden-curse-mark.webp",
-  "tfFace": "battle/sasuke-shippuden-curse-mark-face.webp"
+  "w": 175,
+  "h": 440,
+  "box": [
+   0.4599,
+   0.4269,
+   0.8538
+  ],
+  "tfW": 464,
+  "tfH": 440,
+  "tfBox": [
+   0.5996,
+   0.2743,
+   0.1299
+  ]
  },
  "sasuke_ms": {
   "front": "battle/sasuke-mangekyo.webp",
-  "face": "battle/sasuke-mangekyo-face.webp",
   "tf": "battle/sasuke-susanoo.webp",
-  "tfFace": "battle/sasuke-susanoo-face.webp"
+  "w": 257,
+  "h": 440,
+  "box": [
+   0.7006,
+   0.2901,
+   0.5802
+  ],
+  "tfW": 477,
+  "tfH": 440,
+  "tfBox": [
+   0.4684,
+   0.2658,
+   0.299
+  ]
  },
  "sasuke_war": {
   "front": "battle/sasuke-eternal-mangekyo.webp",
-  "face": "battle/sasuke-eternal-mangekyo-face.webp",
   "tf": "battle/sasuke-rinne-sharingan.webp",
-  "tfFace": "battle/sasuke-rinne-sharingan-face.webp"
+  "w": 240,
+  "h": 440,
+  "box": [
+   0.5222,
+   0.3117,
+   0.6233
+  ],
+  "tfW": 173,
+  "tfH": 440,
+  "tfBox": [
+   0.5494,
+   0.4313,
+   0.8627
+  ]
  },
  "sakura_p1": {
   "front": "battle/sakura-part-1.webp",
-  "face": "battle/sakura-part-1-face.webp"
+  "w": 292,
+  "h": 440,
+  "box": [
+   0.5822,
+   0.2555,
+   0.5109
+  ]
  },
  "sakura_shippuden": {
   "front": "battle/sakura-shippuden.webp",
-  "face": "battle/sakura-shippuden-face.webp"
+  "w": 151,
+  "h": 440,
+  "box": [
+   0.5037,
+   0.4963,
+   0.9926
+  ]
  },
  "sakura_war": {
   "front": "battle/sakura-great-war.webp",
-  "face": "battle/sakura-great-war-face.webp",
   "tf": "battle/sakura-strength-of-a-hundred.webp",
-  "tfFace": "battle/sakura-strength-of-a-hundred-face.webp"
+  "w": 148,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "tfW": 222,
+  "tfH": 318,
+  "tfBox": [
+   0.7027,
+   0.2432,
+   0.4865
+  ]
  },
  "kakashi_p1": {
   "front": "battle/kakashi.webp",
-  "face": "battle/kakashi-face.webp"
+  "w": 207,
+  "h": 440,
+  "box": [
+   0.5235,
+   0.3602,
+   0.7205
+  ]
  },
  "kakashi_ship": {
   "front": "battle/kakashi.webp",
-  "face": "battle/kakashi-face.webp",
   "tf": "battle/kakashi-mangekyo.webp",
-  "tfFace": "battle/kakashi-mangekyo-face.webp"
+  "w": 207,
+  "h": 440,
+  "box": [
+   0.5235,
+   0.3602,
+   0.7205
+  ],
+  "tfW": 237,
+  "tfH": 440,
+  "tfBox": [
+   0.379,
+   0.3149,
+   0.6298
+  ]
  },
  "kakashi_dms": {
   "front": "battle/kakashi-double-mangekyo.webp",
-  "face": "battle/kakashi-double-mangekyo-face.webp",
   "tf": "battle/kakashi-perfect-susanoo.webp",
-  "tfFace": "battle/kakashi-perfect-susanoo-face.webp"
+  "w": 314,
+  "h": 440,
+  "box": [
+   0.3999,
+   0.3775,
+   0.4195
+  ],
+  "tfW": 531,
+  "tfH": 440,
+  "tfBox": [
+   0.7893,
+   0.4138,
+   0.2194
+  ]
  },
  "sai": {
   "front": "battle/sai.webp",
-  "face": "battle/sai-face.webp"
+  "w": 258,
+  "h": 440,
+  "box": [
+   0.5198,
+   0.2899,
+   0.5798
+  ]
  },
  "yamato": {
   "front": "battle/yamato.webp",
-  "face": "battle/yamato-face.webp"
+  "w": 147,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ]
  },
  "hinata_p1": {
   "front": "battle/hinata-part-1.webp",
-  "face": "battle/hinata-part-1-face.webp"
+  "w": 130,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ]
  },
  "hinata_ship": {
   "front": "battle/hinata-shippuden.webp",
-  "face": "battle/hinata-shippuden-face.webp",
   "tf": "battle/hinata-twin-lion-fist.webp",
-  "tfFace": "battle/hinata-twin-lion-fist-face.webp"
+  "w": 153,
+  "h": 440,
+  "box": [
+   0.511,
+   0.489,
+   0.978
+  ],
+  "tfW": 352,
+  "tfH": 440,
+  "tfBox": [
+   0.2122,
+   0.2122,
+   0.4244
+  ]
  },
  "neji_p1": {
   "front": "battle/neji-part-1.webp",
-  "face": "battle/neji-part-1-face.webp"
+  "w": 252,
+  "h": 440,
+  "box": [
+   0.3709,
+   0.2969,
+   0.5937
+  ]
  },
  "neji_ship": {
   "front": "battle/neji-shippuden.webp",
-  "face": "battle/neji-shippuden-face.webp"
+  "w": 174,
+  "h": 440,
+  "box": [
+   0.5721,
+   0.4279,
+   0.8559
+  ]
  },
  "lee_p1": {
   "front": "battle/rock-lee-part-1.webp",
-  "face": "battle/rock-lee-part-1-face.webp",
   "tf": "battle/rock-lee-gates.webp",
-  "tfFace": "battle/rock-lee-gates-face.webp"
+  "w": 274,
+  "h": 440,
+  "box": [
+   0.6187,
+   0.1744,
+   0.3488
+  ],
+  "tfW": 264,
+  "tfH": 440,
+  "tfBox": [
+   0.3954,
+   0.2834,
+   0.5667
+  ]
  },
  "lee_ship": {
   "front": "battle/rock-lee-shippuden.webp",
-  "face": "battle/rock-lee-shippuden-face.webp",
   "tf": "battle/rock-lee-shippuden-gates.webp",
-  "tfFace": "battle/rock-lee-shippuden-gates-face.webp"
+  "w": 176,
+  "h": 440,
+  "box": [
+   0.4251,
+   0.4251,
+   0.8502
+  ],
+  "tfW": 239,
+  "tfH": 386,
+  "tfBox": [
+   0.4582,
+   0.1736,
+   0.3473
+  ]
  },
  "tenten_p1": {
   "front": "battle/tenten-part-1.webp",
-  "face": "battle/tenten-part-1-face.webp"
+  "w": 237,
+  "h": 440,
+  "box": [
+   0.4484,
+   0.3154,
+   0.6308
+  ]
  },
  "tenten_ship": {
   "front": "battle/tenten-shippuden.webp",
-  "face": "battle/tenten-shippuden-face.webp"
+  "w": 285,
+  "h": 440,
+  "box": [
+   0.6312,
+   0.2623,
+   0.5247
+  ]
  },
  "guy": {
   "front": "battle/might-guy.webp",
-  "face": "battle/might-guy-face.webp",
   "tf": "battle/might-guy-gates.webp",
-  "tfFace": "battle/might-guy-gates-face.webp"
+  "w": 177,
+  "h": 440,
+  "box": [
+   0.5791,
+   0.4209,
+   0.8418
+  ],
+  "tfW": 295,
+  "tfH": 440,
+  "tfBox": [
+   0.6605,
+   0.2533,
+   0.5067
+  ]
  },
  "kiba_p1": {
   "front": "battle/kiba-part-1.webp",
-  "face": "battle/kiba-part-1-face.webp"
+  "w": 324,
+  "h": 440,
+  "box": [
+   0.1492,
+   0.2289,
+   0.2984
+  ]
  },
  "kiba_ship": {
   "front": "battle/kiba-shippuden.webp",
-  "face": "battle/kiba-shippuden-face.webp",
   "tf": "battle/kiba-two-headed-wolf.webp",
-  "tfFace": "battle/kiba-two-headed-wolf-face.webp"
+  "w": 177,
+  "h": 440,
+  "box": [
+   0.4453,
+   0.4221,
+   0.8442
+  ],
+  "tfW": 434,
+  "tfH": 440,
+  "tfBox": [
+   0.1594,
+   0.5556,
+   0.2995
+  ]
  },
  "shino_p1": {
   "front": "battle/shino-part-1.webp",
-  "face": "battle/shino-part-1-face.webp"
+  "w": 369,
+  "h": 440,
+  "box": [
+   0.4823,
+   0.2026,
+   0.4053
+  ]
  },
  "shino_ship": {
   "front": "battle/shino-shippuden.webp",
-  "face": "battle/shino-shippuden-face.webp"
+  "w": 170,
+  "h": 440,
+  "box": [
+   0.4945,
+   0.4399,
+   0.8799
+  ]
  },
  "shikamaru_p1": {
   "front": "battle/shikamaru-part-1.webp",
-  "face": "battle/shikamaru-part-1-face.webp"
+  "w": 465,
+  "h": 440,
+  "box": [
+   0.4881,
+   0.1605,
+   0.3209
+  ]
  },
  "shikamaru_ship": {
   "front": "battle/shikamaru-shippuden.webp",
-  "face": "battle/shikamaru-shippuden-face.webp"
+  "w": 130,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ]
  },
  "choji_p1": {
   "front": "battle/choji-part-1.webp",
-  "face": "battle/choji-part-1-face.webp",
   "tf": "battle/choji-butterfly.webp",
-  "tfFace": "battle/choji-butterfly-face.webp"
+  "w": 200,
+  "h": 440,
+  "box": [
+   0.4815,
+   0.3738,
+   0.7476
+  ],
+  "tfW": 397,
+  "tfH": 440,
+  "tfBox": [
+   0.4846,
+   0.6078,
+   0.1398
+  ]
  },
  "choji_ship": {
   "front": "battle/choji-shippuden.webp",
-  "face": "battle/choji-shippuden-face.webp",
   "tf": "battle/choji-shippuden-butterfly.webp",
-  "tfFace": "battle/choji-shippuden-butterfly-face.webp"
+  "w": 159,
+  "h": 440,
+  "box": [
+   0.4695,
+   0.4695,
+   0.9391
+  ],
+  "tfW": 390,
+  "tfH": 440,
+  "tfBox": [
+   0.3893,
+   0.5751,
+   0.1995
+  ]
  },
  "ino_p1": {
   "front": "battle/ino-part-1.webp",
-  "face": "battle/ino-part-1-face.webp"
+  "w": 262,
+  "h": 440,
+  "box": [
+   0.408,
+   0.2848,
+   0.5697
+  ]
  },
  "ino_ship": {
   "front": "battle/ino-shippuden.webp",
-  "face": "battle/ino-shippuden-face.webp"
+  "w": 144,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ]
  },
  "kurenai": {
   "front": "battle/kurenai.webp",
-  "face": "battle/kurenai-face.webp"
+  "w": 336,
+  "h": 440,
+  "box": [
+   0.5298,
+   0.2227,
+   0.4453
+  ]
  },
  "asuma": {
   "front": "battle/asuma.webp",
-  "face": "battle/asuma-face.webp"
+  "w": 116,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ]
  },
  "gaara_p1": {
   "front": "battle/gaara-part-1.webp",
-  "face": "battle/gaara-part-1-face.webp",
   "tf": "battle/gaara-partial-shukaku.webp",
-  "tfFace": "battle/gaara-partial-shukaku-face.webp"
+  "w": 340,
+  "h": 440,
+  "box": [
+   0.1599,
+   0.2975,
+   0.2994
+  ],
+  "tfW": 227,
+  "tfH": 308,
+  "tfBox": [
+   0.326,
+   0.8546,
+   0.2996
+  ]
  },
  "gaara_ship": {
   "front": "battle/gaara-shippuden.webp",
-  "face": "battle/gaara-shippuden-face.webp"
+  "w": 204,
+  "h": 440,
+  "box": [
+   0.4864,
+   0.366,
+   0.7319
+  ]
  },
  "temari_p1": {
   "front": "battle/temari-part-1.webp",
-  "face": "battle/temari-part-1-face.webp"
+  "w": 360,
+  "h": 440,
+  "box": [
+   0.4105,
+   0.2071,
+   0.4142
+  ]
  },
  "temari_ship": {
   "front": "battle/temari-shippuden.webp",
-  "face": "battle/temari-shippuden-face.webp"
+  "w": 281,
+  "h": 440,
+  "box": [
+   0.7344,
+   0.2656,
+   0.5312
+  ]
  },
  "kankuro_p1": {
   "front": "battle/kankuro.webp",
-  "face": "battle/kankuro-face.webp"
+  "w": 283,
+  "h": 440,
+  "box": [
+   0.5006,
+   0.2639,
+   0.5277
+  ]
  },
  "kankuro_ship": {
   "front": "battle/kankuro-shippuden.webp",
-  "face": "battle/kankuro-shippuden-face.webp"
+  "w": 307,
+  "h": 440,
+  "box": [
+   0.3584,
+   0.5142,
+   0.2578
+  ]
  },
  "chiyo": {
   "front": "battle/chiyo.webp",
-  "face": "battle/chiyo-face.webp"
+  "w": 248,
+  "h": 440,
+  "box": [
+   0.5416,
+   0.3015,
+   0.603
+  ]
  },
  "orochimaru_p1": {
   "front": "battle/orochimaru.webp",
-  "face": "battle/orochimaru-face.webp",
   "tf": "battle/orochimaru-snake-form.webp",
-  "tfFace": "battle/orochimaru-snake-form-face.webp"
+  "w": 156,
+  "h": 440,
+  "box": [
+   0.5194,
+   0.4806,
+   0.9611
+  ],
+  "tfW": 496,
+  "tfH": 440,
+  "tfBox": [
+   0.4284,
+   0.1505,
+   0.301
+  ]
  },
  "orochimaru_ship": {
   "front": "battle/orochimaru.webp",
-  "face": "battle/orochimaru-face.webp",
   "tf": "battle/orochimaru-eight-branches.webp",
-  "tfFace": "battle/orochimaru-eight-branches-face.webp"
+  "w": 156,
+  "h": 440,
+  "box": [
+   0.5194,
+   0.4806,
+   0.9611
+  ],
+  "tfW": 372,
+  "tfH": 440,
+  "tfBox": [
+   0.5494,
+   0.484,
+   0.2994
+  ]
  },
  "kabuto_p1": {
   "front": "battle/kabuto-part-1.webp",
-  "face": "battle/kabuto-part-1-face.webp"
+  "w": 203,
+  "h": 440,
+  "box": [
+   0.6314,
+   0.3686,
+   0.7372
+  ]
  },
  "kabuto_sage": {
   "front": "battle/kabuto-sage-mode.webp",
-  "face": "battle/kabuto-sage-mode-face.webp",
   "tf": "battle/kabuto-dragon-sage-mode.webp",
-  "tfFace": "battle/kabuto-dragon-sage-mode-face.webp"
+  "w": 214,
+  "h": 346,
+  "box": [
+   0.4883,
+   0.2734,
+   0.5467
+  ],
+  "tfW": 199,
+  "tfH": 440,
+  "tfBox": [
+   0.3759,
+   0.3759,
+   0.7518
+  ]
  },
  "jirobo": {
   "front": "battle/jirobo.webp",
-  "face": "battle/jirobo-face.webp",
   "tf": "battle/jirobo-curse-mark.webp",
-  "tfFace": "battle/jirobo-curse-mark-face.webp"
+  "w": 336,
+  "h": 440,
+  "box": [
+   0.5674,
+   0.2226,
+   0.4451
+  ],
+  "tfW": 320,
+  "tfH": 440,
+  "tfBox": [
+   0.4399,
+   0.2338,
+   0.4675
+  ]
  },
  "kidomaru": {
   "front": "battle/kidomaru.webp",
-  "face": "battle/kidomaru-face.webp",
   "tf": "battle/kidomaru-curse-mark.webp",
-  "tfFace": "battle/kidomaru-curse-mark-face.webp"
+  "w": 385,
+  "h": 440,
+  "box": [
+   0.4995,
+   0.3428,
+   0.22
+  ],
+  "tfW": 320,
+  "tfH": 440,
+  "tfBox": [
+   0.6,
+   0.5219,
+   0.2193
+  ]
  },
  "sakon_ukon": {
   "front": "battle/sakon-ukon.webp",
-  "face": "battle/sakon-ukon-face.webp",
   "tf": "battle/sakon-ukon-curse-mark.webp",
-  "tfFace": "battle/sakon-ukon-curse-mark-face.webp"
+  "w": 241,
+  "h": 440,
+  "box": [
+   0.6103,
+   0.3099,
+   0.6198
+  ],
+  "tfW": 339,
+  "tfH": 440,
+  "tfBox": [
+   0.15,
+   0.5582,
+   0.3
+  ]
  },
  "tayuya": {
   "front": "battle/tayuya.webp",
-  "face": "battle/tayuya-face.webp",
   "tf": "battle/tayuya-curse-mark.webp",
-  "tfFace": "battle/tayuya-curse-mark-face.webp"
+  "w": 271,
+  "h": 440,
+  "box": [
+   0.3858,
+   0.2757,
+   0.5515
+  ],
+  "tfW": 288,
+  "tfH": 440,
+  "tfBox": [
+   0.4675,
+   0.26,
+   0.52
+  ]
  },
  "kimimaro": {
   "front": "battle/kimimaro.webp",
-  "face": "battle/kimimaro-face.webp",
   "tf": "battle/kimimaro-curse-mark.webp",
-  "tfFace": "battle/kimimaro-curse-mark-face.webp"
+  "w": 221,
+  "h": 440,
+  "box": [
+   0.5535,
+   0.3381,
+   0.6762
+  ],
+  "tfW": 307,
+  "tfH": 440,
+  "tfBox": [
+   0.5999,
+   0.6588,
+   0.2198
+  ]
  },
  "zabuza": {
   "front": "battle/zabuza.webp",
-  "face": "battle/zabuza-face.webp"
+  "w": 335,
+  "h": 440,
+  "box": [
+   0.5992,
+   0.4854,
+   0.2195
+  ]
  },
  "haku": {
   "front": "battle/haku.webp",
-  "face": "battle/haku-face.webp"
+  "w": 155,
+  "h": 440,
+  "box": [
+   0.5174,
+   0.4826,
+   0.9652
+  ]
  },
  "anko": {
   "front": "battle/anko.webp",
-  "face": "battle/anko-face.webp"
+  "w": 308,
+  "h": 440,
+  "box": [
+   0.2427,
+   0.2427,
+   0.4854
+  ]
  },
  "danzo": {
   "front": "battle/danzo.webp",
-  "face": "battle/danzo-face.webp"
+  "w": 197,
+  "h": 440,
+  "box": [
+   0.5781,
+   0.3795,
+   0.7591
+  ]
  },
  "obito_tobi": {
   "front": "battle/tobi.webp",
-  "face": "battle/tobi-face.webp"
+  "w": 185,
+  "h": 440,
+  "box": [
+   0.5138,
+   0.4047,
+   0.8094
+  ]
  },
  "obito_masked": {
   "front": "battle/masked-man.webp",
-  "face": "battle/masked-man-face.webp"
+  "w": 355,
+  "h": 440,
+  "box": [
+   0.414,
+   0.2103,
+   0.4206
+  ]
  },
  "zetsu_white": {
   "front": "battle/white-zetsu.webp",
-  "face": "battle/white-zetsu-face.webp"
+  "w": 156,
+  "h": 440,
+  "box": [
+   0.5,
+   1.0085,
+   0.548
+  ]
  },
  "zetsu_black": {
   "front": "battle/black-zetsu.webp",
-  "face": "battle/black-zetsu-face.webp"
+  "w": 313,
+  "h": 440,
+  "box": [
+   0.5094,
+   0.4474,
+   0.4474
+  ]
  },
  "kisame": {
   "front": "battle/kisame.webp",
-  "face": "battle/kisame-face.webp",
   "tf": "battle/kisame-fused.webp",
-  "tfFace": "battle/kisame-fused-face.webp"
+  "w": 219,
+  "h": 440,
+  "box": [
+   0.399,
+   0.3408,
+   0.6815
+  ],
+  "tfW": 365,
+  "tfH": 440,
+  "tfBox": [
+   0.2399,
+   0.5179,
+   0.2491
+  ]
  },
  "itachi": {
   "front": "battle/itachi.webp",
-  "face": "battle/itachi-face.webp",
   "tf": "battle/itachi-susanoo.webp",
-  "tfFace": "battle/itachi-susanoo-face.webp"
+  "w": 251,
+  "h": 440,
+  "box": [
+   0.6148,
+   0.2978,
+   0.5956
+  ],
+  "tfW": 413,
+  "tfH": 440,
+  "tfBox": [
+   0.5493,
+   0.4253,
+   0.3994
+  ]
  },
  "deidara": {
   "front": "battle/deidara.webp",
-  "face": "battle/deidara-face.webp"
+  "w": 204,
+  "h": 440,
+  "box": [
+   0.4683,
+   0.3664,
+   0.7328
+  ]
  },
  "hidan": {
   "front": "battle/hidan.webp",
-  "face": "battle/hidan-face.webp",
   "tf": "battle/hidan-death-possession-blood.webp",
-  "tfFace": "battle/hidan-death-possession-blood-face.webp"
+  "w": 305,
+  "h": 440,
+  "box": [
+   0.3825,
+   0.2447,
+   0.4894
+  ],
+  "tfW": 327,
+  "tfH": 440,
+  "tfBox": [
+   0.6339,
+   0.2277,
+   0.4554
+  ]
  },
  "kakuzu": {
   "front": "battle/kakuzu.webp",
-  "face": "battle/kakuzu-face.webp",
   "tf": "battle/kakuzu-earth-grudge.webp",
-  "tfFace": "battle/kakuzu-earth-grudge-face.webp"
+  "w": 219,
+  "h": 440,
+  "box": [
+   0.4347,
+   0.3415,
+   0.6831
+  ],
+  "tfW": 321,
+  "tfH": 440,
+  "tfBox": [
+   0.4197,
+   0.6158,
+   0.2997
+  ]
  },
  "sasori": {
   "front": "battle/sasori.webp",
-  "face": "battle/sasori-face.webp",
   "tf": "battle/sasori-puppet-form.webp",
-  "tfFace": "battle/sasori-puppet-form-face.webp"
+  "w": 154,
+  "h": 440,
+  "box": [
+   0.5159,
+   0.4841,
+   0.9682
+  ],
+  "tfW": 324,
+  "tfH": 440,
+  "tfBox": [
+   0.7136,
+   0.2312,
+   0.4624
+  ]
  },
  "konan": {
   "front": "battle/konan.webp",
-  "face": "battle/konan-face.webp",
   "tf": "battle/konan-paper-angel.webp",
-  "tfFace": "battle/konan-paper-angel-face.webp"
+  "w": 175,
+  "h": 440,
+  "box": [
+   0.4268,
+   0.4268,
+   0.8536
+  ],
+  "tfW": 445,
+  "tfH": 440,
+  "tfBox": [
+   0.4799,
+   0.2766,
+   0.1695
+  ]
  },
  "nagato_pain": {
   "front": "battle/pain.webp",
-  "face": "battle/pain-face.webp"
+  "w": 197,
+  "h": 440,
+  "box": [
+   0.5149,
+   0.3789,
+   0.7578
+  ]
  },
  "nagato_reanimated": {
   "front": "battle/nagato.webp",
-  "face": "battle/nagato-face.webp"
+  "w": 192,
+  "h": 440,
+  "box": [
+   0.5837,
+   0.3896,
+   0.7792
+  ]
  },
  "suigetsu": {
   "front": "battle/suigetsu.webp",
-  "face": "battle/suigetsu-face.webp"
+  "w": 178,
+  "h": 440,
+  "box": [
+   0.4208,
+   0.4208,
+   0.8416
+  ]
  },
  "karin": {
   "front": "battle/karin.webp",
-  "face": "battle/karin-face.webp"
+  "w": 141,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ]
  },
  "jugo": {
   "front": "battle/jugo.webp",
-  "face": "battle/jugo-face.webp",
   "tf": "battle/jugo-sage-mode.webp",
-  "tfFace": "battle/jugo-sage-mode-face.webp"
+  "w": 256,
+  "h": 440,
+  "box": [
+   0.5131,
+   0.2917,
+   0.5834
+  ],
+  "tfW": 318,
+  "tfH": 440,
+  "tfBox": [
+   0.5986,
+   0.3029,
+   0.2496
+  ]
  },
  "hashirama": {
   "front": "battle/hashirama.webp",
-  "face": "battle/hashirama-face.webp",
   "tf": "battle/hashirama-sage-mode.webp",
-  "tfFace": "battle/hashirama-sage-mode-face.webp"
+  "w": 190,
+  "h": 440,
+  "box": [
+   0.4672,
+   0.3944,
+   0.7889
+  ],
+  "tfW": 289,
+  "tfH": 440,
+  "tfBox": [
+   0.6128,
+   0.2583,
+   0.5166
+  ]
  },
  "tobirama": {
   "front": "battle/tobirama.webp",
-  "face": "battle/tobirama-face.webp"
+  "w": 156,
+  "h": 440,
+  "box": [
+   0.5207,
+   0.4793,
+   0.9586
+  ]
  },
  "hiruzen": {
   "front": "battle/hiruzen.webp",
-  "face": "battle/hiruzen-face.webp"
+  "w": 232,
+  "h": 440,
+  "box": [
+   0.6302,
+   0.3219,
+   0.6438
+  ]
  },
  "minato": {
   "front": "battle/minato.webp",
-  "face": "battle/minato-face.webp",
   "tf": "battle/minato-nine-tails-chakra.webp",
-  "tfFace": "battle/minato-nine-tails-chakra-face.webp"
+  "w": 181,
+  "h": 440,
+  "box": [
+   0.5872,
+   0.4128,
+   0.8255
+  ],
+  "tfW": 347,
+  "tfH": 440,
+  "tfBox": [
+   0.4653,
+   0.2147,
+   0.4293
+  ]
  },
  "tsunade": {
   "front": "battle/tsunade.webp",
-  "face": "battle/tsunade-face.webp",
   "tf": "battle/tsunade-hundred-healings.webp",
-  "tfFace": "battle/tsunade-hundred-healings-face.webp"
+  "w": 166,
+  "h": 440,
+  "box": [
+   0.4771,
+   0.4515,
+   0.9031
+  ],
+  "tfW": 295,
+  "tfH": 440,
+  "tfBox": [
+   0.543,
+   0.2532,
+   0.5065
+  ]
  },
  "jiraiya": {
   "front": "battle/jiraiya.webp",
-  "face": "battle/jiraiya-face.webp",
   "tf": "battle/jiraiya-sage-mode.webp",
-  "tfFace": "battle/jiraiya-sage-mode-face.webp"
+  "w": 203,
+  "h": 440,
+  "box": [
+   0.521,
+   0.3685,
+   0.737
+  ],
+  "tfW": 322,
+  "tfH": 440,
+  "tfBox": [
+   0.5185,
+   0.3809,
+   0.1992
+  ]
  },
  "raikage_a": {
   "front": "battle/a.webp",
-  "face": "battle/a-face.webp"
+  "w": 299,
+  "h": 440,
+  "box": [
+   0.5015,
+   0.2502,
+   0.5005
+  ]
  },
  "killer_bee": {
   "front": "battle/killer-bee.webp",
-  "face": "battle/killer-bee-face.webp",
   "tf": "battle/gyuki.webp",
-  "tfFace": "battle/gyuki-face.webp"
+  "w": 245,
+  "h": 440,
+  "box": [
+   0.4817,
+   0.3047,
+   0.6094
+  ],
+  "tfW": 533,
+  "tfH": 440,
+  "tfBox": [
+   0.5497,
+   0.4944,
+   0.1998
+  ]
  },
  "darui": {
   "front": "battle/darui.webp",
-  "face": "battle/darui-face.webp"
+  "w": 157,
+  "h": 440,
+  "box": [
+   0.4744,
+   0.4744,
+   0.9487
+  ]
  },
  "karui": {
   "front": "battle/karui.webp",
-  "face": "battle/karui-face.webp"
+  "w": 338,
+  "h": 440,
+  "box": [
+   0.4583,
+   0.2206,
+   0.4411
+  ]
  },
  "mei": {
   "front": "battle/mei-terumi.webp",
-  "face": "battle/mei-terumi-face.webp"
+  "w": 136,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ]
  },
  "chojuro": {
   "front": "battle/chojuro.webp",
-  "face": "battle/chojuro-face.webp"
+  "w": 169,
+  "h": 440,
+  "box": [
+   0.4408,
+   0.4408,
+   0.8815
+  ]
  },
  "ao": {
   "front": "battle/ao.webp",
-  "face": "battle/ao-face.webp"
+  "w": 120,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ]
  },
  "gengetsu": {
   "front": "battle/gengetsu.webp",
-  "face": "battle/gengetsu-face.webp"
+  "w": 158,
+  "h": 440,
+  "box": [
+   0.4802,
+   0.4738,
+   0.9476
+  ]
  },
  "yagura": {
   "front": "battle/yagura.webp",
-  "face": "battle/yagura-face.webp",
   "tf": "battle/isobu.webp",
-  "tfFace": "battle/isobu-face.webp"
+  "w": 291,
+  "h": 440,
+  "box": [
+   0.3494,
+   0.3766,
+   0.2486
+  ],
+  "tfW": 711,
+  "tfH": 440,
+  "tfBox": [
+   0.3292,
+   0.2655,
+   0.2993
+  ]
  },
  "onoki": {
   "front": "battle/onoki.webp",
-  "face": "battle/onoki-face.webp"
+  "w": 351,
+  "h": 440,
+  "box": [
+   0.566,
+   0.213,
+   0.4259
+  ]
  },
  "kurotsuchi": {
   "front": "battle/kurotsuchi.webp",
-  "face": "battle/kurotsuchi-face.webp"
+  "w": 153,
+  "h": 440,
+  "box": [
+   0.5113,
+   0.4887,
+   0.9774
+  ]
  },
  "akatsuchi": {
   "front": "battle/akatsuchi.webp",
-  "face": "battle/akatsuchi-face.webp"
+  "w": 187,
+  "h": 440,
+  "box": [
+   0.4016,
+   0.3984,
+   0.7968
+  ]
  },
  "mu": {
   "front": "battle/mu.webp",
-  "face": "battle/mu-face.webp"
+  "w": 168,
+  "h": 440,
+  "box": [
+   0.4933,
+   0.4453,
+   0.8906
+  ]
  },
  "obito_war": {
   "front": "battle/obito.webp",
-  "face": "battle/obito-face.webp",
   "tf": "battle/obito-ten-tails.webp",
-  "tfFace": "battle/obito-ten-tails-face.webp"
+  "w": 209,
+  "h": 440,
+  "box": [
+   0.619,
+   0.3579,
+   0.7157
+  ],
+  "tfW": 290,
+  "tfH": 440,
+  "tfBox": [
+   0.6533,
+   0.2576,
+   0.5153
+  ]
  },
  "madara_reanimated": {
   "front": "battle/madara.webp",
-  "face": "battle/madara-face.webp",
   "tf": "battle/madara-perfect-susanoo.webp",
-  "tfFace": "battle/madara-perfect-susanoo-face.webp"
+  "w": 338,
+  "h": 440,
+  "box": [
+   0.3456,
+   0.2209,
+   0.4418
+  ],
+  "tfW": 368,
+  "tfH": 440,
+  "tfBox": [
+   0.4637,
+   0.2033,
+   0.4066
+  ]
  },
  "madara_six_paths": {
   "front": "battle/madara-six-paths.webp",
-  "face": "battle/madara-six-paths-face.webp"
+  "w": 276,
+  "h": 440,
+  "box": [
+   0.4396,
+   0.2711,
+   0.5421
+  ]
  },
  "kaguya": {
   "front": "battle/kaguya.webp",
-  "face": "battle/kaguya-face.webp"
+  "w": 330,
+  "h": 440,
+  "box": [
+   0.4295,
+   0.2263,
+   0.4525
+  ]
  },
  "fu": {
   "front": "battle/fu.webp",
-  "face": "battle/fu-face.webp",
   "tf": "battle/chomei.webp",
-  "tfFace": "battle/chomei-face.webp"
+  "w": 245,
+  "h": 440,
+  "box": [
+   0.5559,
+   0.3042,
+   0.6084
+  ],
+  "tfW": 655,
+  "tfH": 440,
+  "tfBox": [
+   0.4493,
+   0.1875,
+   0.2195
+  ]
  },
  "utakata": {
   "front": "battle/utakata.webp",
-  "face": "battle/utakata-face.webp",
   "tf": "battle/saiken.webp",
-  "tfFace": "battle/saiken-face.webp"
+  "w": 131,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "tfW": 398,
+  "tfH": 367,
+  "tfBox": [
+   0.5188,
+   0.1394,
+   0.2789
+  ]
  },
  "han": {
   "front": "battle/han.webp",
-  "face": "battle/han-face.webp",
   "tf": "battle/kokuo.webp",
-  "tfFace": "battle/kokuo-face.webp"
+  "w": 190,
+  "h": 440,
+  "box": [
+   0.5397,
+   0.3923,
+   0.7846
+  ],
+  "tfW": 412,
+  "tfH": 440,
+  "tfBox": [
+   0.1398,
+   0.5121,
+   0.2495
+  ]
  },
  "roshi": {
   "front": "battle/roshi.webp",
-  "face": "battle/roshi-face.webp",
   "tf": "battle/son-goku.webp",
-  "tfFace": "battle/son-goku-face.webp"
+  "w": 140,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "tfW": 387,
+  "tfH": 440,
+  "tfBox": [
+   0.2291,
+   0.5907,
+   0.2492
+  ]
  },
  "yugito": {
   "front": "battle/yguito.webp",
-  "face": "battle/yguito-face.webp",
   "tf": "battle/matatabi.webp",
-  "tfFace": "battle/matatabi-face.webp"
+  "w": 157,
+  "h": 440,
+  "box": [
+   0.5249,
+   0.4751,
+   0.9502
+  ],
+  "tfW": 389,
+  "tfH": 440,
+  "tfBox": [
+   0.3799,
+   0.5879,
+   0.2492
+  ]
  },
  "hanzo": {
   "front": "battle/hanzo.webp",
-  "face": "battle/hanzo-face.webp"
+  "w": 236,
+  "h": 440,
+  "box": [
+   0.5511,
+   0.3163,
+   0.6326
+  ]
  },
  "iruka": {
   "front": "battle/iruka.webp",
-  "face": "battle/iruka-face.webp"
+  "w": 175,
+  "h": 440,
+  "box": [
+   0.4274,
+   0.4274,
+   0.8547
+  ]
  },
  "konohamaru": {
   "front": "battle/konohamaru.webp",
-  "face": "battle/konohamaru-face.webp"
+  "w": 298,
+  "h": 440,
+  "box": [
+   0.3712,
+   0.2505,
+   0.501
+  ]
  },
  "kushina": {
   "front": "battle/kushina.webp",
-  "face": "battle/kushina-face.webp"
+  "w": 145,
+  "h": 440,
+  "box": [
+   0.5,
+   0.5,
+   1.0
+  ]
  },
  "mifune": {
   "front": "battle/mifune.webp",
-  "face": "battle/mifune-face.webp"
+  "w": 228,
+  "h": 440,
+  "box": [
+   0.5191,
+   0.3279,
+   0.6559
+  ]
  },
  "rasa": {
   "front": "battle/rasa.webp",
-  "face": "battle/rasa-face.webp"
+  "w": 161,
+  "h": 440,
+  "box": [
+   0.4754,
+   0.4647,
+   0.9295
+  ]
  },
  "shisui": {
   "front": "battle/shisui.webp",
-  "face": "battle/shisui-face.webp",
   "tf": "battle/shisui-susanoo.webp",
-  "tfFace": "battle/shisui-susanoo-face.webp"
+  "w": 178,
+  "h": 440,
+  "box": [
+   0.42,
+   0.42,
+   0.84
+  ],
+  "tfW": 601,
+  "tfH": 440,
+  "tfBox": [
+   0.5495,
+   0.124,
+   0.248
+  ]
  },
  "shizune": {
   "front": "battle/shizune.webp",
-  "face": "battle/shizune-face.webp"
+  "w": 238,
+  "h": 440,
+  "box": [
+   0.3763,
+   0.3148,
+   0.6296
+  ]
  }
 }

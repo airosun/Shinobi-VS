@@ -33,9 +33,8 @@ function clean(doc) {
     if (!doc || typeof doc[v] !== 'object' || !doc[v]) continue;
     for (const c of CTX) {
       const f = doc[v][c]; if (!f || typeof f !== 'object') continue;
-      const z = num(f.z, 0.3, 4), x = num(f.x, -100, 100), y = num(f.y, -100, 100);
+      const z = num(f.z, 0.2, 8), x = num(f.x, -100, 100), y = num(f.y, -100, 100);
       if (z === null || x === null || y === null) continue;
-      if (z === 1 && x === 0 && y === 0) continue;
       (out[v] = out[v] || {})[c] = { z, x, y };
     }
   }

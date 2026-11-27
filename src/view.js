@@ -4,7 +4,7 @@ const E = require('./engine');
 const ART = require('../data/art.json');
 const TYPE = { A: 'Attack', C: 'Counter', G: 'Grab', ST: 'Secret Technique', D: 'Substitute' };
 
-function art(p) { const a = ART[p.f.id] || {}; return E.inForm(p) && a.tf ? { img: a.tf, fallback: a.front, face: a.tfFace || a.face, v: 'tf' } : { img: a.front, face: a.face, v: 'base' }; }
+function art(p) { const a = ART[p.f.id] || {}; return E.inForm(p) && a.tf ? { img: a.tf, fallback: a.front, v: 'tf' } : { img: a.front, v: 'base' }; }
 
 function effectList(p, g) {
   const T = g.T, out = [];

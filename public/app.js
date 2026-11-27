@@ -17,9 +17,9 @@ const stars = n => `<span class="stars s${n}">${'★'.repeat(n)}<i>${'★'.repea
 const typeTag = t => `<span class="tag ${t}">${t}</span>`;
 // a sprite with a fallback (a transformation whose art hasn't been added yet shows the base sprite)
 // portrait framing from the Portrait Studio: zoom + focus per shinobi, per variant (base / tf), per place it's shown
-const frame = (id, v, ctx) => { const f = ((PORT[id] || {})[v] || {})[ctx]; return f ? `style="--z:${f.z};--x:${f.x}%;--y:${f.y}%"` : ''; };
+const frame = (id, v, ctx) => ART[id] ? `style="${PF.style(PF.get(PORT[id], ART[id], v, ctx))}"` : '';
 const spr = (src, fb, cls = '', st = '') => `<img class="${cls}" ${st} src="sprites/${src}" alt="" ${fb ? `onerror="this.onerror=null;this.src='sprites/${fb}'"` : 'onerror="this.style.visibility=\'hidden\'"'}>`;
-const face = id => ART[id] ? `<div class="faceWrap">${spr(ART[id].face, ART[id].front, 'pimg', frame(id, 'base', 'face'))}</div>` : '';
+const face = id => ART[id] ? `<div class="faceWrap">${spr(ART[id].front, null, 'pimg', frame(id, 'base', 'face'))}</div>` : '';
 
 fetch('/api/kits').then(r => r.json()).then(d => {
   KITS = d.kits.slice(); BY = Object.fromEntries(KITS.map(k => [k.id, k])); ART = d.art; renderGrid();
@@ -193,7 +193,7 @@ function cardBack(el, locked) { const b = el.querySelector('.back'); b.innerHTML
 function cardFront(el, act, art, id) {
   const f = el.querySelector('.front');
   f.className = `face front ${act.type} ${act.tf ? 'tf' : ''}`;
-  f.innerHTML = `${act.type === 'D' ? '<div class="log">🪵</div>' : `<div class="faceWrap">${spr(art.face || art.img, art.img, 'pimg', frame(id, art.v || 'base', 'face'))}</div>`}<div class="t">${esc(act.title)}</div><div class="s">${esc(act.sub)}</div>`;
+  f.innerHTML = `${act.type === 'D' ? '<div class="log">🪵</div>' : `<div class="faceWrap">${spr(art.img, art.fallback, 'pimg', frame(id, art.v || 'base', 'face'))}</div>`}<div class="t">${esc(act.title)}</div><div class="s">${esc(act.sub)}</div>`;
 }
 function resetStage(st) {
   $('#resultBanner').classList.add('hidden'); document.querySelector('.cards').classList.remove('ended');
