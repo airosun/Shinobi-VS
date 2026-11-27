@@ -223,7 +223,7 @@ function hit(g, att, def, o) {
 // ---------- Secret Technique ----------
 function secretTech(g, att, def, aAct, dAct) {
   const s = stOf(att), c = { g, me: att, opp: def, act: aAct, oppAct: dAct, T: g.T };
-  if (dAct.kind === 'dodge') { announce(g, def, `${nameOf(def)} dodged ${s.name}!`); ustat(g, def, 'Secret Techniques dodged'); return; }
+  if (dAct.kind === 'dodge') { announce(g, def, `Substitution! ${s.name} hits a log instead of ${nameOf(def)}!`); ustat(g, def, 'Secret Techniques substituted'); return; }
   const Dn = NAT(def, g.T);
   if (Dn.warpST && !def.mem.warped) { def.mem.warped = true; announce(g, def, `${natName(def)}: ${s.name} is warped away!`); return; }
   const base = typeof s.dmg === 'function' ? s.dmg(c) : s.dmg;
@@ -262,7 +262,7 @@ function resolve(g, acts) {
     for (const i of [0, 1]) if (acts[i].kind === 'st') secretTech(g, P[i], P[1 - i], acts[i], acts[1 - i]);
   } else if (a0.kind === 'dodge' || a1.kind === 'dodge') {
     if (a0.kind === 'dodge' && a1.kind === 'dodge') kind = 'whiff';
-    else { winner = a0.kind === 'dodge' ? 1 : 0; dodged = true; emit(g, `${nameOf(P[1 - winner])} dodged, but there was no Secret Technique to avoid.`); }
+    else { winner = a0.kind === 'dodge' ? 1 : 0; dodged = true; emit(g, `${nameOf(P[1 - winner])} used Substitution, but there was no Secret Technique to avoid.`); }
   } else if (a0.type === a1.type) {
     if (a0.kind !== a1.kind) { winner = a0.kind === 'skill' ? 0 : 1; priority = true; }
     else if (a0.type === 'A') kind = 'clash';
@@ -274,7 +274,7 @@ function resolve(g, acts) {
     const W = P[winner], L = P[1 - winner], wa = acts[winner], la = acts[1 - winner];
     res[winner] = 'win'; res[1 - winner] = 'lose';
     if (priority) emit(g, `Priority: ${nameOf(W)}'s Special Jutsu beats a basic ${NAME[wa.type]}.`);
-    else if (dodged) emit(g, `${nameOf(W)}'s ${NAME[wa.type]} catches them mid-dodge.`);
+    else if (dodged) emit(g, `${nameOf(W)}'s ${NAME[wa.type]} catches them before the Substitution.`);
     else emit(g, `${NAME[wa.type]} beats ${NAME[la.type]}: ${nameOf(W)} wins the exchange.`);
     const cW = { g, me: W, opp: L, act: wa, oppAct: la, T }, cL = { g, me: L, opp: W, act: la, oppAct: wa, T };
     hit(g, W, L, { base: atkOf(W), win: true, aAct: wa, dAct: la });

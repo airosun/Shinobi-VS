@@ -4,7 +4,7 @@ const PID = (() => { let v = null; try { v = localStorage.getItem('svs-pid'); } 
   return v; })();
 const socket = io({ auth: { pid: PID }, reconnectionDelayMax: 3000 });
 const $ = s => document.querySelector(s);
-const TYPE = { A: 'Attack', C: 'Counter', G: 'Grab', ST: 'Secret Technique', D: 'Dodge' };
+const TYPE = { A: 'Attack', C: 'Counter', G: 'Grab', ST: 'Secret Technique', D: 'Substitute' };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let KITS = [], BY = {}, ART = {}, myPick = null, tiers = { min: 1, max: 5 }, isHost = true;
 let shown = null, lastStats = null, animating = false, queued = null, lastAnimTurn = 0, logTurnsShown = 0, hajime = false;
@@ -189,7 +189,7 @@ function cardBack(el, locked) { const b = el.querySelector('.back'); b.innerHTML
 function cardFront(el, act, art) {
   const f = el.querySelector('.front');
   f.className = `face front ${act.type} ${act.tf ? 'tf' : ''}`;
-  f.innerHTML = `${spr(art.face || art.img, art.img)}<div class="t">${esc(act.title)}</div><div class="s">${esc(act.sub)}</div>`;
+  f.innerHTML = `${act.type === 'D' ? '<div class="log">🪵</div>' : spr(art.face || art.img, art.img)}<div class="t">${esc(act.title)}</div><div class="s">${esc(act.sub)}</div>`;
 }
 function resetStage(st) {
   $('#resultBanner').classList.add('hidden'); document.querySelector('.cards').classList.remove('ended');
@@ -240,7 +240,7 @@ function drawControls(st) {
   $('#rematchBtn').textContent = st.rematch && st.rematch[st.seat] ? 'Waiting for rematch…' : 'Rematch';
 }
 const SKILL_LINE = /spends \d+ Chakra on |SECRET TECHNIQUE|transforms|Chakra Charge/;
-const HL = /wins the exchange|CLASH|Shobu Ari|Hikiwake|Priority|was read|mid-dodge/;
+const HL = /wins the exchange|CLASH|Shobu Ari|Hikiwake|Priority|was read|before the Substitution|Substitution!/;
 function drawLog(st, upTo) {
   const entries = st.log.filter(e => e.turn <= upTo);
   if (entries.length === logTurnsShown) return;
@@ -275,7 +275,7 @@ async function playReveal(st) {
     $(w).classList.add('win'); $(l).classList.add('lose'); burst(rv.winner === 'me' ? 'READ!' : 'READ!');
   } else if (rv.kind === 'clash') { $('#meSlot').classList.add('clash'); $('#oppSlot').classList.add('clash'); burst('CLASH!'); }
   else if (rv.kind === 'whiff') burst('WHIFF');
-  else if (rv.kind === 'st') burst(rv.acts.some(a => a.type === 'D') ? 'DODGED!' : rv.acts.find(a => a.type === 'ST').title.toUpperCase() + '!', 'st');
+  else if (rv.kind === 'st') burst(rv.acts.some(a => a.type === 'D') ? 'SUBSTITUTION!' : rv.acts.find(a => a.type === 'ST').title.toUpperCase() + '!', 'st');
   await wait(1100);
   for (const a of rv.announce || []) { if (/transforms|Chakra Charge:/.test(a.text)) continue; callout(a); await wait(1300); }
   animateBars($('#meSide'), meB, st.me); animateBars($('#oppSide'), oppB, st.opp);

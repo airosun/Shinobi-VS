@@ -486,7 +486,7 @@
    "turns": 4,
    "nature": {
     "name": "Kamui Eye",
-    "text": "Immune to Genjutsu. Once per form, the first Secret Technique aimed at you is warped away (no Dodge needed)."
+    "text": "Immune to Genjutsu. Once per form, the first Secret Technique aimed at you is warped away (no Substitution needed)."
    },
    "specialJutsu": {
     "name": "Kamui Warp",
@@ -1695,7 +1695,7 @@
    "turns": 4,
    "nature": {
     "name": "Third Eye",
-    "text": "Your Counter wins hit twice: +3 damage. You see the opponent's Chakra exactly and whether they can Dodge. You take Recoil 2 at the end of every turn."
+    "text": "Your Counter wins hit twice: +3 damage. You see the opponent's Chakra exactly and whether they can Substitute. You take Recoil 2 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Golden Arrow Volley",

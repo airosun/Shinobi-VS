@@ -5,7 +5,7 @@ A 1v1 rock-paper-scissors battler with the Naruto cast (the Shinobi Showdown ros
 - Attack beats Grab · Grab beats Counter · Counter beats Attack. A win deals your shinobi's **ATK**. Attack vs Attack is a clash: each side takes half the other's ATK.
 - **Chakra**: +1 per basic action, +1 per hit taken. Each shinobi's bar is a different size (8–14).
 - **Special Jutsu** (1–3 Chakra) wins and loses like its type, beats a basic action of the same type, and adds its bonus on a win.
-- **Secret Technique** (8 Chakra) lands no matter what unless the opponent **Dodges**.
+- **Secret Technique** (8 Chakra) lands no matter what unless the opponent **Substitutes** (Substitution Jutsu: a log takes the hit). Substitute loses to everything else.
 - **Full Chakra**: once per battle, tick Transform with a basic action. Shinobi with a transformation get its Nature, Special Jutsu, Secret Technique and ATK for 4 turns. Everyone else gets **Chakra Charge**: ×1.3 damage for 4 turns.
 - **Stars** (1–5) show how strong each shinobi is. The room host (or you, vs CPU) picks the star range allowed.
 - Win screen: **Shobu Ari!** (勝負あり). Draw: **Hikiwake!**

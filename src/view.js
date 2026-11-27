@@ -2,7 +2,7 @@
 'use strict';
 const E = require('./engine');
 const ART = require('../data/art.json');
-const TYPE = { A: 'Attack', C: 'Counter', G: 'Grab', ST: 'Secret Technique', D: 'Dodge' };
+const TYPE = { A: 'Attack', C: 'Counter', G: 'Grab', ST: 'Secret Technique', D: 'Substitute' };
 
 function art(p) { const a = ART[p.f.id] || {}; return E.inForm(p) && a.tf ? { img: a.tf, fallback: a.front, face: a.tfFace || a.face } : { img: a.front, face: a.face }; }
 
@@ -74,7 +74,7 @@ function actionList(g, i) {
   }
   out.push({ kind: 'st', type: 'ST', title: p.kit.st.name, sub: `Secret Technique · ${E.RULES.ST_COST} Chakra`,
     blocked: has({ kind: 'st', type: 'ST' }) ? null : E.active(p, 'genjutsu', g.T) ? 'In Genjutsu' : `Needs ${E.RULES.ST_COST} Chakra` });
-  if (has({ kind: 'dodge', type: 'D' })) out.push({ kind: 'dodge', type: 'D', title: 'Dodge', sub: 'Avoids Secret Techniques' });
+  if (has({ kind: 'dodge', type: 'D' })) out.push({ kind: 'dodge', type: 'D', title: 'Substitute', sub: 'Log swap · avoids Secret Techniques' });
   return out;
 }
 
@@ -99,7 +99,7 @@ function view(g, seat, pending, reveal) {
 
 function actLabel(p, a) {
   if (a.kind === 'st') return { title: E.stName(p), sub: 'SECRET TECHNIQUE', type: 'ST' };
-  if (a.kind === 'dodge') return { title: 'Dodge', sub: 'Avoids Secret Techniques', type: 'D' };
+  if (a.kind === 'dodge') return { title: 'Substitute', sub: 'Substitution Jutsu', type: 'D' };
   if (a.kind === 'skill') return { title: E.sjName(p, a.slot), sub: `${TYPE[a.type]} Jutsu`, type: a.type };
   return { title: TYPE[a.type], sub: a.tf ? (p.f.form ? p.f.form.name : 'Chakra Charge') : 'Basic', type: a.type, tf: !!a.tf };
 }
