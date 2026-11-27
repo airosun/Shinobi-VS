@@ -3,9 +3,9 @@
   "id": "naruto_p1",
   "name": "Naruto Uzumaki (Part I)",
   "stars": 2,
-  "hp": 105,
+  "hp": 95,
   "atk": 7,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Uzumaki Vitality",
    "text": "Heal 2 at the end of every turn."
@@ -18,7 +18,7 @@
   },
   "secretTechnique": {
    "name": "Rasengan",
-   "text": "17 damage."
+   "text": "15 damage."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -33,11 +33,11 @@
     "name": "Chakra Claw",
     "type": "Attack",
     "cost": 2,
-    "text": "+5 damage and Burn 2 (2 turns)."
+    "text": "+4 damage and Burn 2 (2 turns)."
    },
    "secretTechnique": {
     "name": "Cloak Rasengan",
-    "text": "22 damage + Stagger."
+    "text": "20 damage + Stagger."
    }
   }
  },
@@ -45,9 +45,9 @@
   "id": "naruto_ship",
   "name": "Naruto Uzumaki",
   "stars": 3,
-  "hp": 120,
+  "hp": 105,
   "atk": 8,
-  "maxChakra": 13,
+  "maxChakra": 12,
   "nature": {
    "name": "Uzumaki Vitality",
    "text": "Heal 2 at the end of every turn."
@@ -56,11 +56,11 @@
    "name": "Shadow Clone Feint",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage. If it wins, your next Attack win deals +3."
+   "text": "+4 damage. If it wins, your next Attack win deals +3."
   },
   "secretTechnique": {
    "name": "Wind Style: Rasenshuriken",
-   "text": "20 damage + Weaken 3. You take Recoil 3 (it tears up your arm)."
+   "text": "18 damage + Weaken 3. You take Recoil 3 (it tears up your arm)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -75,11 +75,11 @@
     "name": "Chakra Arm Grab",
     "type": "Grab",
     "cost": 2,
-    "text": "+6 damage and Burn 3 (1 turn)."
+    "text": "+5 damage and Burn 3 (1 turn)."
    },
    "secretTechnique": {
     "name": "Mini Tailed Beast Bomb",
-    "text": "28 damage. You take Recoil 5."
+    "text": "25 damage. You take Recoil 4."
    }
   }
  },
@@ -87,9 +87,9 @@
   "id": "naruto_sage",
   "name": "Naruto Uzumaki (Sage Mode)",
   "stars": 4,
-  "hp": 140,
+  "hp": 125,
   "atk": 10,
-  "maxChakra": 13,
+  "maxChakra": 12,
   "nature": {
    "name": "Sage Senses",
    "text": "Heal 2 at the end of every turn. When you win with Counter, Gain 1 extra."
@@ -98,11 +98,11 @@
    "name": "Frog Kata",
    "type": "Counter",
    "cost": 2,
-   "text": "+7 damage. Ignores Armor and Weaken."
+   "text": "+6 damage. Ignores Armor and Weaken."
   },
   "secretTechnique": {
    "name": "Sage Art: Massive Rasengan Barrage",
-   "text": "24 damage + Stagger."
+   "text": "22 damage + Stagger."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -117,11 +117,11 @@
     "name": "Corrosive Bubble Spit",
     "type": "Counter",
     "cost": 2,
-    "text": "+5 damage and Weaken 3."
+    "text": "+4 damage and Weaken 3."
    },
    "secretTechnique": {
     "name": "Acid Tailed Beast Bomb",
-    "text": "26 damage + Poison 3 (2 turns)."
+    "text": "23 damage + Poison 3 (2 turns)."
    }
   }
  },
@@ -129,9 +129,9 @@
   "id": "naruto_war",
   "name": "Naruto Uzumaki (Kurama Link Mode)",
   "stars": 5,
-  "hp": 160,
+  "hp": 140,
   "atk": 13,
-  "maxChakra": 14,
+  "maxChakra": 12,
   "nature": {
    "name": "Kurama Link",
    "text": "Heal 3 at the end of every turn. Immune to Genjutsu. Your wins deal +2 while you have 8+ Chakra."
@@ -140,11 +140,11 @@
    "name": "Tailed Beast Rasengan",
    "type": "Attack",
    "cost": 3,
-   "text": "+9 damage and Stagger."
+   "text": "+8 damage and Stagger."
   },
   "secretTechnique": {
    "name": "Tailed Beast Bomb",
-   "text": "30 damage + Burn 3 (2 turns)."
+   "text": "27 damage + Burn 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -159,11 +159,11 @@
     "name": "Six Paths: Ultra-Big Ball Rasenshuriken",
     "type": "Attack",
     "cost": 3,
-    "text": "+11 damage. Ignores Armor and Weaken."
+    "text": "+10 damage. Ignores Armor and Weaken."
    },
    "secretTechnique": {
     "name": "Six Paths: Chibaku Tensei",
-    "text": "34 damage + Paralyze + Lock Counter."
+    "text": "31 damage + Paralyze + Lock Counter."
    }
   }
  },
@@ -171,7 +171,7 @@
   "id": "sasuke_p1",
   "name": "Sasuke Uchiha (Part I)",
   "stars": 3,
-  "hp": 95,
+  "hp": 85,
   "atk": 9,
   "maxChakra": 8,
   "nature": {
@@ -182,11 +182,11 @@
    "name": "Lion Combo",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage and Stagger."
+   "text": "+4 damage and Stagger."
   },
   "secretTechnique": {
    "name": "Chidori",
-   "text": "18 damage."
+   "text": "16 damage."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -205,7 +205,7 @@
    },
    "secretTechnique": {
     "name": "Cursed Chidori",
-    "text": "22 damage. You take Recoil 3."
+    "text": "20 damage. You take Recoil 3."
    }
   }
  },
@@ -213,7 +213,7 @@
   "id": "sasuke_ship",
   "name": "Sasuke Uchiha",
   "stars": 3,
-  "hp": 110,
+  "hp": 95,
   "atk": 10,
   "maxChakra": 10,
   "nature": {
@@ -224,11 +224,11 @@
    "name": "Chidori Stream",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage and Paralyze."
+   "text": "+4 damage and Paralyze."
   },
   "secretTechnique": {
    "name": "Kirin",
-   "text": "24 damage that ignores Armor."
+   "text": "22 damage that ignores Armor."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -243,11 +243,11 @@
     "name": "Chidori Spear",
     "type": "Attack",
     "cost": 2,
-    "text": "+7 damage."
+    "text": "+6 damage."
    },
    "secretTechnique": {
     "name": "Cursed Kirin",
-    "text": "28 damage that ignores Armor. You take Recoil 4."
+    "text": "25 damage that ignores Armor. You take Recoil 4."
    }
   }
  },
@@ -255,7 +255,7 @@
   "id": "sasuke_ms",
   "name": "Sasuke Uchiha (Mangekyō)",
   "stars": 3,
-  "hp": 110,
+  "hp": 95,
   "atk": 11,
   "maxChakra": 10,
   "nature": {
@@ -270,7 +270,7 @@
   },
   "secretTechnique": {
    "name": "Blaze Release: Kagutsuchi",
-   "text": "22 damage + Burn 3 (2 turns)."
+   "text": "20 damage + Burn 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -285,11 +285,11 @@
     "name": "Susano'o Grip",
     "type": "Grab",
     "cost": 2,
-    "text": "+6 damage and Lock Attack."
+    "text": "+5 damage and Lock Attack."
    },
    "secretTechnique": {
     "name": "Susano'o: Flame Arrow",
-    "text": "28 damage + Burn 3 (2 turns)."
+    "text": "25 damage + Burn 3 (2 turns)."
    }
   }
  },
@@ -297,9 +297,9 @@
   "id": "sasuke_war",
   "name": "Sasuke Uchiha (Eternal Mangekyō)",
   "stars": 5,
-  "hp": 150,
+  "hp": 130,
   "atk": 13,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Eternal Mangekyō",
    "text": "Immune to Genjutsu. Your Burns last 1 extra turn. When you win with your Special Jutsu, Gain 1."
@@ -308,11 +308,11 @@
    "name": "Amaterasu Blade",
    "type": "Attack",
    "cost": 3,
-   "text": "+8 damage and Burn 3 (1 turn)."
+   "text": "+7 damage and Burn 3 (1 turn)."
   },
   "secretTechnique": {
    "name": "Indra's Arrow (Partial)",
-   "text": "28 damage that ignores Armor."
+   "text": "25 damage that ignores Armor."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -327,11 +327,11 @@
     "name": "Chidori Sharp Spear",
     "type": "Counter",
     "cost": 3,
-    "text": "+10 damage and Lock Grab."
+    "text": "+9 damage and Lock Grab."
    },
    "secretTechnique": {
     "name": "Indra's Arrow",
-    "text": "36 damage that ignores Armor and Weaken."
+    "text": "32 damage that ignores Armor and Weaken."
    }
   }
  },
@@ -339,7 +339,7 @@
   "id": "sakura_p1",
   "name": "Sakura Haruno (Part I)",
   "stars": 1,
-  "hp": 75,
+  "hp": 65,
   "atk": 6,
   "maxChakra": 9,
   "nature": {
@@ -354,7 +354,7 @@
   },
   "secretTechnique": {
    "name": "Inner Sakura's Punch",
-   "text": "12 damage + Weaken 2."
+   "text": "11 damage + Weaken 2."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -366,7 +366,7 @@
   "id": "sakura_shippuden",
   "name": "Sakura Haruno",
   "stars": 3,
-  "hp": 110,
+  "hp": 95,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -377,11 +377,11 @@
    "name": "Cherry Blossom Impact",
    "type": "Attack",
    "cost": 2,
-   "text": "+7 damage and Stagger."
+   "text": "+6 damage and Stagger."
   },
   "secretTechnique": {
    "name": "Heavenly Foot of Pain",
-   "text": "20 damage + Heal 4."
+   "text": "18 damage + Heal 4."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -393,9 +393,9 @@
   "id": "sakura_war",
   "name": "Sakura Haruno (Great War)",
   "stars": 4,
-  "hp": 140,
+  "hp": 125,
   "atk": 11,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Perfect Chakra Control",
    "text": "Your Special Jutsu costs 1 less (min 1). Heal 3 whenever you win with Counter."
@@ -404,11 +404,11 @@
    "name": "Cherry Blossom Clash",
    "type": "Attack",
    "cost": 2,
-   "text": "+8 damage and Stagger."
+   "text": "+7 damage and Stagger."
   },
   "secretTechnique": {
    "name": "Shannaro! Ground Splitter",
-   "text": "24 damage + Heal 6."
+   "text": "22 damage + Heal 5."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -417,17 +417,17 @@
    "turns": 4,
    "nature": {
     "name": "Creation Rebirth",
-    "text": "Heal 5 at the end of every turn."
+    "text": "Heal 4 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Hundred Healings Haymaker",
     "type": "Attack",
     "cost": 2,
-    "text": "+9 damage. Heal 3."
+    "text": "+8 damage. Heal 3."
    },
    "secretTechnique": {
     "name": "Byakugō Haymaker",
-    "text": "30 damage + Stagger."
+    "text": "27 damage + Stagger."
    }
   }
  },
@@ -435,7 +435,7 @@
   "id": "kakashi_p1",
   "name": "Kakashi Hatake (Part I)",
   "stars": 3,
-  "hp": 110,
+  "hp": 95,
   "atk": 9,
   "maxChakra": 9,
   "nature": {
@@ -446,11 +446,11 @@
    "name": "Lightning Blade",
    "type": "Attack",
    "cost": 2,
-   "text": "+7 damage."
+   "text": "+6 damage."
   },
   "secretTechnique": {
    "name": "Summoning: Earth-Style Tracking Fangs",
-   "text": "16 damage + Paralyze + Lock Counter."
+   "text": "14 damage + Paralyze + Lock Counter."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -462,7 +462,7 @@
   "id": "kakashi_ship",
   "name": "Kakashi Hatake",
   "stars": 3,
-  "hp": 115,
+  "hp": 100,
   "atk": 10,
   "maxChakra": 9,
   "nature": {
@@ -473,11 +473,11 @@
    "name": "Lightning Hound",
    "type": "Counter",
    "cost": 2,
-   "text": "+6 damage and Paralyze."
+   "text": "+5 damage and Paralyze."
   },
   "secretTechnique": {
    "name": "Lightning Blade: Purple Lightning",
-   "text": "22 damage that ignores Armor."
+   "text": "20 damage that ignores Armor."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -492,11 +492,11 @@
     "name": "Kamui Warp",
     "type": "Grab",
     "cost": 3,
-    "text": "+7 damage and remove the opponent's Armor and Charge."
+    "text": "+6 damage and remove the opponent's Armor and Charge."
    },
    "secretTechnique": {
     "name": "Kamui: Distortion",
-    "text": "26 damage that ignores Armor and Weaken. You take Recoil 3."
+    "text": "23 damage that ignores Armor and Weaken. You take Recoil 3."
    }
   }
  },
@@ -504,7 +504,7 @@
   "id": "kakashi_dms",
   "name": "Kakashi Hatake (Double Eternal Mangekyō)",
   "stars": 4,
-  "hp": 125,
+  "hp": 110,
   "atk": 12,
   "maxChakra": 10,
   "nature": {
@@ -515,11 +515,11 @@
    "name": "Kamui Raikiri",
    "type": "Attack",
    "cost": 3,
-   "text": "+9 damage. Ignores Armor and Weaken."
+   "text": "+8 damage. Ignores Armor and Weaken."
   },
   "secretTechnique": {
    "name": "Kamui: Space-Time Flicker",
-   "text": "28 damage + Lock Grab."
+   "text": "25 damage + Lock Grab."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -534,11 +534,11 @@
     "name": "Kamui Shuriken",
     "type": "Counter",
     "cost": 3,
-    "text": "+10 damage and Stagger."
+    "text": "+9 damage and Stagger."
    },
    "secretTechnique": {
     "name": "Susano'o: Kamui Shuriken Storm",
-    "text": "34 damage that ignores Armor."
+    "text": "31 damage that ignores Armor."
    }
   }
  },
@@ -546,7 +546,7 @@
   "id": "sai",
   "name": "Sai",
   "stars": 2,
-  "hp": 85,
+  "hp": 75,
   "atk": 8,
   "maxChakra": 9,
   "nature": {
@@ -557,11 +557,11 @@
    "name": "Super Beast Scroll: Ink Lions",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage and Lock Counter."
+   "text": "+4 damage and Lock Counter."
   },
   "secretTechnique": {
    "name": "Super Beast Scroll: Ink Birds",
-   "text": "18 damage + Stagger."
+   "text": "16 damage + Stagger."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -573,7 +573,7 @@
   "id": "yamato",
   "name": "Yamato",
   "stars": 3,
-  "hp": 125,
+  "hp": 110,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -588,7 +588,7 @@
   },
   "secretTechnique": {
    "name": "Wood Style: Great Forest",
-   "text": "20 damage. If the opponent is transformed, their form ends now."
+   "text": "18 damage. If the opponent is transformed, their form ends now."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -600,7 +600,7 @@
   "id": "hinata_p1",
   "name": "Hinata Hyuga (Part I)",
   "stars": 1,
-  "hp": 80,
+  "hp": 70,
   "atk": 7,
   "maxChakra": 9,
   "nature": {
@@ -615,7 +615,7 @@
   },
   "secretTechnique": {
    "name": "Eight Trigrams: Protection Palm",
-   "text": "12 damage. You gain Armor 4 next turn."
+   "text": "11 damage. You gain Armor 4 next turn."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -627,7 +627,7 @@
   "id": "hinata_ship",
   "name": "Hinata Hyuga",
   "stars": 3,
-  "hp": 110,
+  "hp": 95,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -638,11 +638,11 @@
    "name": "Eight Trigrams: Vacuum Palm",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage and Drain 1."
+   "text": "+4 damage and Drain 1."
   },
   "secretTechnique": {
    "name": "Protection of the Eight Trigrams Sixty-Four Palms",
-   "text": "18 damage + Drain 2."
+   "text": "16 damage + Drain 2."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -657,11 +657,11 @@
     "name": "Twin Lion Strike",
     "type": "Grab",
     "cost": 2,
-    "text": "+6 damage and Drain 2."
+    "text": "+5 damage and Drain 2."
    },
    "secretTechnique": {
     "name": "Twin Lion Crushing Fist",
-    "text": "24 damage + Drain 3 + Paralyze."
+    "text": "22 damage + Drain 3 + Paralyze."
    }
   }
  },
@@ -669,7 +669,7 @@
   "id": "neji_p1",
   "name": "Neji Hyuga (Part I)",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 10,
   "maxChakra": 9,
   "nature": {
@@ -680,11 +680,11 @@
    "name": "Eight Trigrams Sixty-Four Palms",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage, Drain 2 and Paralyze."
+   "text": "+4 damage, Drain 2 and Paralyze."
   },
   "secretTechnique": {
    "name": "Eight Trigrams Palm Rotation",
-   "text": "16 damage + Stagger. You gain Armor 4 next turn."
+   "text": "14 damage + Stagger. You gain Armor 4 next turn."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -696,7 +696,7 @@
   "id": "neji_ship",
   "name": "Neji Hyuga",
   "stars": 3,
-  "hp": 115,
+  "hp": 100,
   "atk": 10,
   "maxChakra": 10,
   "nature": {
@@ -707,11 +707,11 @@
    "name": "Eight Trigrams Air Palm",
    "type": "Counter",
    "cost": 2,
-   "text": "+6 damage."
+   "text": "+5 damage."
   },
   "secretTechnique": {
    "name": "Eight Trigrams One Hundred Twenty-Eight Palms",
-   "text": "22 damage + Drain 3 + Paralyze."
+   "text": "20 damage + Drain 3 + Paralyze."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -723,7 +723,7 @@
   "id": "lee_p1",
   "name": "Rock Lee (Part I)",
   "stars": 3,
-  "hp": 110,
+  "hp": 95,
   "atk": 11,
   "maxChakra": 8,
   "nature": {
@@ -738,7 +738,7 @@
   },
   "secretTechnique": {
    "name": "Front Lotus",
-   "text": "17 damage."
+   "text": "15 damage."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -753,11 +753,11 @@
     "name": "Primary Lotus Combo",
     "type": "Grab",
     "cost": 1,
-    "text": "+5 damage."
+    "text": "+4 damage."
    },
    "secretTechnique": {
     "name": "Hidden Lotus",
-    "text": "26 damage. You take Recoil 4."
+    "text": "23 damage. You take Recoil 4."
    }
   }
  },
@@ -765,7 +765,7 @@
   "id": "lee_ship",
   "name": "Rock Lee",
   "stars": 3,
-  "hp": 120,
+  "hp": 105,
   "atk": 11,
   "maxChakra": 8,
   "nature": {
@@ -780,7 +780,7 @@
   },
   "secretTechnique": {
    "name": "Drunken Fist",
-   "text": "19 damage + Stagger."
+   "text": "17 damage + Stagger."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -795,11 +795,11 @@
     "name": "Ura Renge",
     "type": "Grab",
     "cost": 1,
-    "text": "+6 damage."
+    "text": "+5 damage."
    },
    "secretTechnique": {
     "name": "Morning Peacock",
-    "text": "30 damage + Burn 2 (2 turns). You take Recoil 4."
+    "text": "27 damage + Burn 2 (2 turns). You take Recoil 4."
    }
   }
  },
@@ -807,7 +807,7 @@
   "id": "tenten_p1",
   "name": "Tenten (Part I)",
   "stars": 1,
-  "hp": 80,
+  "hp": 70,
   "atk": 7,
   "maxChakra": 8,
   "nature": {
@@ -818,11 +818,11 @@
    "name": "Rising Twin Dragons",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage."
+   "text": "+4 damage."
   },
   "secretTechnique": {
    "name": "Twin Rising Dragons Barrage",
-   "text": "15 damage + Burn 2 (1 turn)."
+   "text": "14 damage + Burn 2 (1 turn)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -834,7 +834,7 @@
   "id": "tenten_ship",
   "name": "Tenten",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 10,
   "maxChakra": 9,
   "nature": {
@@ -845,11 +845,11 @@
    "name": "Bashōsen Gale",
    "type": "Counter",
    "cost": 2,
-   "text": "+6 damage and Burn 2 (2 turns)."
+   "text": "+5 damage and Burn 2 (2 turns)."
   },
   "secretTechnique": {
    "name": "Sealed Treasure: Kohaku Gourd",
-   "text": "20 damage + Lock Attack."
+   "text": "18 damage + Lock Attack."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -861,7 +861,7 @@
   "id": "guy",
   "name": "Might Guy",
   "stars": 4,
-  "hp": 140,
+  "hp": 125,
   "atk": 12,
   "maxChakra": 8,
   "nature": {
@@ -872,11 +872,11 @@
    "name": "Dynamic Entry",
    "type": "Attack",
    "cost": 1,
-   "text": "+5 damage. Ignores Armor."
+   "text": "+4 damage. Ignores Armor."
   },
   "secretTechnique": {
    "name": "Morning Peacock",
-   "text": "24 damage + Burn 2 (2 turns)."
+   "text": "22 damage + Burn 2 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -891,11 +891,11 @@
     "name": "Daytime Tiger",
     "type": "Attack",
     "cost": 1,
-    "text": "+10 damage. Ignores Armor and Weaken."
+    "text": "+9 damage. Ignores Armor and Weaken."
    },
    "secretTechnique": {
     "name": "Night Guy",
-    "text": "50 damage that ignores Armor and Weaken. Ends the form immediately."
+    "text": "45 damage that ignores Armor and Weaken. Ends the form immediately."
    }
   }
  },
@@ -903,7 +903,7 @@
   "id": "kiba_p1",
   "name": "Kiba Inuzuka (Part I)",
   "stars": 2,
-  "hp": 95,
+  "hp": 85,
   "atk": 9,
   "maxChakra": 8,
   "nature": {
@@ -914,11 +914,11 @@
    "name": "Fang Over Fang",
    "type": "Attack",
    "cost": 2,
-   "text": "+5 damage."
+   "text": "+4 damage."
   },
   "secretTechnique": {
    "name": "Passing Fang",
-   "text": "15 damage + Stagger."
+   "text": "14 damage + Stagger."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -930,7 +930,7 @@
   "id": "kiba_ship",
   "name": "Kiba Inuzuka",
   "stars": 3,
-  "hp": 115,
+  "hp": 100,
   "atk": 10,
   "maxChakra": 9,
   "nature": {
@@ -941,11 +941,11 @@
    "name": "Fang Over Fang",
    "type": "Attack",
    "cost": 2,
-   "text": "+7 damage."
+   "text": "+6 damage."
   },
   "secretTechnique": {
    "name": "Dynamic Marking",
-   "text": "14 damage. For the rest of the battle your Attack wins deal +2 more."
+   "text": "13 damage. For the rest of the battle your Attack wins deal +2 more."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -960,11 +960,11 @@
     "name": "Fang Wolf Fang",
     "type": "Attack",
     "cost": 2,
-    "text": "+8 damage."
+    "text": "+7 damage."
    },
    "secretTechnique": {
     "name": "Tail Chasing Fang Wolf Fang",
-    "text": "28 damage + Stagger."
+    "text": "25 damage + Stagger."
    }
   }
  },
@@ -972,7 +972,7 @@
   "id": "shino_p1",
   "name": "Shino Aburame (Part I)",
   "stars": 2,
-  "hp": 95,
+  "hp": 85,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -987,7 +987,7 @@
   },
   "secretTechnique": {
    "name": "Insect Sphere",
-   "text": "14 damage + Drain 3."
+   "text": "13 damage + Drain 3."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -999,9 +999,9 @@
   "id": "shino_ship",
   "name": "Shino Aburame",
   "stars": 3,
-  "hp": 115,
+  "hp": 100,
   "atk": 10,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Kikaichu Host",
    "text": "Every win Drains 1. You can't be Drained."
@@ -1014,7 +1014,7 @@
   },
   "secretTechnique": {
    "name": "Secret Technique: Insect Jar",
-   "text": "18 damage + Drain 4 + Paralyze."
+   "text": "16 damage + Drain 4 + Paralyze."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1026,7 +1026,7 @@
   "id": "shikamaru_p1",
   "name": "Shikamaru Nara (Part I)",
   "stars": 2,
-  "hp": 85,
+  "hp": 75,
   "atk": 8,
   "maxChakra": 9,
   "nature": {
@@ -1041,7 +1041,7 @@
   },
   "secretTechnique": {
    "name": "Shadow Neck Bind",
-   "text": "13 damage + Lock Attack + Lock Counter."
+   "text": "12 damage + Lock Attack + Lock Counter."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1053,7 +1053,7 @@
   "id": "shikamaru_ship",
   "name": "Shikamaru Nara",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -1064,11 +1064,11 @@
    "name": "Shadow Sewing",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage and Lock the basic action the opponent chose this turn."
+   "text": "+4 damage and Lock the basic action the opponent chose this turn."
   },
   "secretTechnique": {
    "name": "Shadow Imitation: Checkmate",
-   "text": "18 damage + Paralyze + Lock Attack + Lock Grab."
+   "text": "16 damage + Paralyze + Lock Attack + Lock Grab."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1080,7 +1080,7 @@
   "id": "choji_p1",
   "name": "Choji Akimichi (Part I)",
   "stars": 3,
-  "hp": 140,
+  "hp": 125,
   "atk": 9,
   "maxChakra": 9,
   "nature": {
@@ -1091,11 +1091,11 @@
    "name": "Human Boulder",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage. You gain Armor 2 next turn."
+   "text": "+5 damage. You gain Armor 2 next turn."
   },
   "secretTechnique": {
    "name": "Super Expansion Slam",
-   "text": "16 damage + Stagger."
+   "text": "14 damage + Stagger."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1110,11 +1110,11 @@
     "name": "Spiked Human Boulder",
     "type": "Attack",
     "cost": 2,
-    "text": "+7 damage and Armor 3 next turn."
+    "text": "+6 damage and Armor 3 next turn."
    },
    "secretTechnique": {
     "name": "Super Expansion Iron Fist",
-    "text": "26 damage. You take Recoil 3."
+    "text": "23 damage. You take Recoil 3."
    }
   }
  },
@@ -1122,7 +1122,7 @@
   "id": "choji_ship",
   "name": "Choji Akimichi",
   "stars": 3,
-  "hp": 150,
+  "hp": 130,
   "atk": 10,
   "maxChakra": 10,
   "nature": {
@@ -1133,11 +1133,11 @@
    "name": "Super Expansion Grab",
    "type": "Grab",
    "cost": 2,
-   "text": "+6 damage and Heal 3."
+   "text": "+5 damage and Heal 3."
   },
   "secretTechnique": {
    "name": "Super Expansion Palm Press",
-   "text": "20 damage + Paralyze."
+   "text": "18 damage + Paralyze."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1152,11 +1152,11 @@
     "name": "Butterfly Punch",
     "type": "Attack",
     "cost": 2,
-    "text": "+8 damage."
+    "text": "+7 damage."
    },
    "secretTechnique": {
     "name": "Butterfly Bullet Bombing",
-    "text": "34 damage. You take Recoil 4."
+    "text": "31 damage. You take Recoil 4."
    }
   }
  },
@@ -1164,7 +1164,7 @@
   "id": "ino_p1",
   "name": "Ino Yamanaka (Part I)",
   "stars": 1,
-  "hp": 75,
+  "hp": 65,
   "atk": 7,
   "maxChakra": 8,
   "nature": {
@@ -1179,7 +1179,7 @@
   },
   "secretTechnique": {
    "name": "Mind Body Switch",
-   "text": "10 damage + Lock Attack + Lock Grab (they can only Counter next turn)."
+   "text": "9 damage + Lock Attack + Lock Grab (they can only Counter next turn)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1191,7 +1191,7 @@
   "id": "ino_ship",
   "name": "Ino Yamanaka",
   "stars": 2,
-  "hp": 90,
+  "hp": 80,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -1206,7 +1206,7 @@
   },
   "secretTechnique": {
    "name": "Mind Transmission: Mind Body Disturbance",
-   "text": "14 damage + Genjutsu (2 turns)."
+   "text": "13 damage + Genjutsu (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1218,7 +1218,7 @@
   "id": "kurenai",
   "name": "Kurenai Yuhi",
   "stars": 2,
-  "hp": 90,
+  "hp": 80,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -1233,7 +1233,7 @@
   },
   "secretTechnique": {
    "name": "Demonic Illusion: Hell Viewing",
-   "text": "16 damage + Genjutsu (2 turns) + Weaken 3."
+   "text": "14 damage + Genjutsu (2 turns) + Weaken 3."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1245,7 +1245,7 @@
   "id": "asuma",
   "name": "Asuma Sarutobi",
   "stars": 3,
-  "hp": 120,
+  "hp": 105,
   "atk": 9,
   "maxChakra": 9,
   "nature": {
@@ -1256,11 +1256,11 @@
    "name": "Flying Swallow",
    "type": "Attack",
    "cost": 2,
-   "text": "+7 damage. Ignores Armor."
+   "text": "+6 damage. Ignores Armor."
   },
   "secretTechnique": {
    "name": "Fire Style: Burning Ash",
-   "text": "20 damage + Burn 3 (2 turns)."
+   "text": "18 damage + Burn 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1272,7 +1272,7 @@
   "id": "gaara_p1",
   "name": "Gaara (Part I)",
   "stars": 3,
-  "hp": 110,
+  "hp": 95,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -1283,11 +1283,11 @@
    "name": "Sand Coffin",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage and Lock Counter."
+   "text": "+4 damage and Lock Counter."
   },
   "secretTechnique": {
    "name": "Sand Burial",
-   "text": "18 damage + Paralyze."
+   "text": "16 damage + Paralyze."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1302,11 +1302,11 @@
     "name": "Wind Style: Infinite Sand Cyclone",
     "type": "Attack",
     "cost": 2,
-    "text": "+6 damage."
+    "text": "+5 damage."
    },
    "secretTechnique": {
     "name": "Drilling Air Bullet",
-    "text": "26 damage + Stagger."
+    "text": "23 damage + Stagger."
    }
   }
  },
@@ -1314,9 +1314,9 @@
   "id": "gaara_ship",
   "name": "Gaara",
   "stars": 4,
-  "hp": 125,
+  "hp": 110,
   "atk": 11,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Shield of Sand",
    "text": "Armor 3 every turn."
@@ -1325,11 +1325,11 @@
    "name": "Sand Waterfall Imperial Funeral",
    "type": "Grab",
    "cost": 3,
-   "text": "+8 damage and Paralyze."
+   "text": "+7 damage and Paralyze."
   },
   "secretTechnique": {
    "name": "Sand Waterfall Funeral",
-   "text": "24 damage + Lock Attack."
+   "text": "22 damage + Lock Attack."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1341,7 +1341,7 @@
   "id": "temari_p1",
   "name": "Temari (Part I)",
   "stars": 2,
-  "hp": 85,
+  "hp": 75,
   "atk": 8,
   "maxChakra": 9,
   "nature": {
@@ -1352,11 +1352,11 @@
    "name": "Wind Scythe Jutsu",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage."
+   "text": "+4 damage."
   },
   "secretTechnique": {
    "name": "Summoning: Blade Dance",
-   "text": "17 damage + Weaken 3."
+   "text": "15 damage + Weaken 3."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1368,7 +1368,7 @@
   "id": "temari_ship",
   "name": "Temari",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 10,
   "maxChakra": 10,
   "nature": {
@@ -1379,11 +1379,11 @@
    "name": "Great Sickle Weasel",
    "type": "Counter",
    "cost": 2,
-   "text": "+6 damage and Stagger."
+   "text": "+5 damage and Stagger."
   },
   "secretTechnique": {
    "name": "Summoning: Kamatari Tornado",
-   "text": "21 damage + Weaken 3."
+   "text": "19 damage + Weaken 3."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1395,7 +1395,7 @@
   "id": "kankuro_p1",
   "name": "Kankuro (Part I)",
   "stars": 2,
-  "hp": 90,
+  "hp": 80,
   "atk": 8,
   "maxChakra": 9,
   "nature": {
@@ -1410,7 +1410,7 @@
   },
   "secretTechnique": {
    "name": "Crow and Black Ant Combo",
-   "text": "15 damage + Poison 2 (2 turns)."
+   "text": "14 damage + Poison 2 (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1422,7 +1422,7 @@
   "id": "kankuro_ship",
   "name": "Kankuro",
   "stars": 2,
-  "hp": 100,
+  "hp": 90,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -1437,7 +1437,7 @@
   },
   "secretTechnique": {
    "name": "Black Secret Technique: Machine of One Thousand Machines",
-   "text": "20 damage + Poison 3 (2 turns)."
+   "text": "18 damage + Poison 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1449,9 +1449,9 @@
   "id": "chiyo",
   "name": "Chiyo",
   "stars": 2,
-  "hp": 80,
+  "hp": 70,
   "atk": 9,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Puppet Master",
    "text": "When you lose, the attacker is Poisoned 1 (1 turn)."
@@ -1464,7 +1464,7 @@
   },
   "secretTechnique": {
    "name": "White Secret Technique: Ten Puppet Collection",
-   "text": "18 damage + Poison 3 (2 turns). Heal 4."
+   "text": "16 damage + Poison 3 (2 turns). Heal 4."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1476,22 +1476,22 @@
   "id": "orochimaru_p1",
   "name": "Orochimaru (Part I)",
   "stars": 4,
-  "hp": 130,
+  "hp": 115,
   "atk": 11,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Body Shedding",
-   "text": "Once per battle, a hit that would KO you leaves you at 15 HP instead."
+   "text": "Once per battle, a hit that would KO you leaves you at 13 HP instead."
   },
   "specialJutsu": {
    "name": "Striking Shadow Snakes",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage and Poison 2 (2 turns)."
+   "text": "+4 damage and Poison 2 (2 turns)."
   },
   "secretTechnique": {
    "name": "Kusanagi Sword Thrust",
-   "text": "22 damage that ignores Armor."
+   "text": "20 damage that ignores Armor."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1506,11 +1506,11 @@
     "name": "Eight-Headed Bite",
     "type": "Grab",
     "cost": 3,
-    "text": "+8 damage and Poison 3 (2 turns)."
+    "text": "+7 damage and Poison 3 (2 turns)."
    },
    "secretTechnique": {
     "name": "Sword of Totsuka (Stolen)",
-    "text": "28 damage + Genjutsu."
+    "text": "25 damage + Genjutsu."
    }
   }
  },
@@ -1518,22 +1518,22 @@
   "id": "orochimaru_ship",
   "name": "Orochimaru",
   "stars": 4,
-  "hp": 140,
+  "hp": 125,
   "atk": 12,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Body Shedding",
-   "text": "Once per battle, a hit that would KO you leaves you at 20 HP instead."
+   "text": "Once per battle, a hit that would KO you leaves you at 18 HP instead."
   },
   "specialJutsu": {
    "name": "Hidden Shadow Snake Hands",
    "type": "Grab",
    "cost": 2,
-   "text": "+6 damage and Poison 2 (2 turns)."
+   "text": "+5 damage and Poison 2 (2 turns)."
   },
   "secretTechnique": {
    "name": "Summoning: Manda",
-   "text": "24 damage + Poison 3 (2 turns)."
+   "text": "22 damage + Poison 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1548,11 +1548,11 @@
     "name": "Eight-Headed Bite",
     "type": "Grab",
     "cost": 3,
-    "text": "+9 damage and Poison 3 (2 turns)."
+    "text": "+8 damage and Poison 3 (2 turns)."
    },
    "secretTechnique": {
     "name": "Kusanagi Eight-Fold Strike",
-    "text": "30 damage that ignores Armor."
+    "text": "27 damage that ignores Armor."
    }
   }
  },
@@ -1560,7 +1560,7 @@
   "id": "kabuto_p1",
   "name": "Kabuto Yakushi",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -1575,7 +1575,7 @@
   },
   "secretTechnique": {
    "name": "Dead Soul Technique",
-   "text": "15 damage + Heal 8."
+   "text": "14 damage + Heal 7."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1587,9 +1587,9 @@
   "id": "kabuto_sage",
   "name": "Kabuto Yakushi (Sage Mode)",
   "stars": 5,
-  "hp": 145,
+  "hp": 130,
   "atk": 12,
-  "maxChakra": 13,
+  "maxChakra": 12,
   "nature": {
    "name": "White Snake Sage",
    "text": "Heal 3 at the end of every turn. Immune to Genjutsu."
@@ -1598,11 +1598,11 @@
    "name": "Inorganic Animation",
    "type": "Counter",
    "cost": 2,
-   "text": "+7 damage and Lock Attack."
+   "text": "+6 damage and Lock Attack."
   },
   "secretTechnique": {
    "name": "Izanami",
-   "text": "The opponent is trapped in a loop: 20 damage + Genjutsu (2 turns) + Lock the action they chose this turn."
+   "text": "The opponent is trapped in a loop: 18 damage + Genjutsu (2 turns) + Lock the action they chose this turn."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1617,11 +1617,11 @@
     "name": "Sage Art: White Rage",
     "type": "Counter",
     "cost": 3,
-    "text": "+8 damage and Paralyze."
+    "text": "+7 damage and Paralyze."
    },
    "secretTechnique": {
     "name": "Sage Art: Snake Dragon",
-    "text": "30 damage + Poison 3 (2 turns)."
+    "text": "27 damage + Poison 3 (2 turns)."
    }
   }
  },
@@ -1629,7 +1629,7 @@
   "id": "jirobo",
   "name": "Jirobo",
   "stars": 3,
-  "hp": 130,
+  "hp": 115,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -1644,7 +1644,7 @@
   },
   "secretTechnique": {
    "name": "Arhat Fist",
-   "text": "17 damage + Stagger."
+   "text": "15 damage + Stagger."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1659,11 +1659,11 @@
     "name": "Curse Mark Earth Dome",
     "type": "Grab",
     "cost": 2,
-    "text": "+5 damage, Drain 2 and Gain 2."
+    "text": "+4 damage, Drain 2 and Gain 2."
    },
    "secretTechnique": {
     "name": "Arhat Fist Rampage",
-    "text": "24 damage + Stagger."
+    "text": "22 damage + Stagger."
    }
   }
  },
@@ -1671,7 +1671,7 @@
   "id": "kidomaru",
   "name": "Kidomaru",
   "stars": 2,
-  "hp": 90,
+  "hp": 80,
   "atk": 8,
   "maxChakra": 9,
   "nature": {
@@ -1682,11 +1682,11 @@
    "name": "Spider Sticky Gold",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage."
+   "text": "+4 damage."
   },
   "secretTechnique": {
    "name": "Spider War Bow: Terrible Split",
-   "text": "19 damage that ignores Armor."
+   "text": "17 damage that ignores Armor."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1701,11 +1701,11 @@
     "name": "Golden Arrow Volley",
     "type": "Counter",
     "cost": 2,
-    "text": "+6 damage."
+    "text": "+5 damage."
    },
    "secretTechnique": {
     "name": "Cursed War Bow",
-    "text": "25 damage that ignores Armor."
+    "text": "22 damage that ignores Armor."
    }
   }
  },
@@ -1713,22 +1713,22 @@
   "id": "sakon_ukon",
   "name": "Sakon and Ukon",
   "stars": 3,
-  "hp": 120,
+  "hp": 105,
   "atk": 9,
   "maxChakra": 9,
   "nature": {
    "name": "Twin Demons",
-   "text": "Your wins deal +1. Once per battle when you would be KO'd, Ukon separates: survive at 10 HP."
+   "text": "Your wins deal +1. Once per battle when you would be KO'd, Ukon separates: survive at 9 HP."
   },
   "specialJutsu": {
    "name": "Tarenken",
    "type": "Attack",
    "cost": 2,
-   "text": "+5 damage."
+   "text": "+4 damage."
   },
   "secretTechnique": {
    "name": "Parasite Demon Body",
-   "text": "16 damage + Poison 2 (3 turns)."
+   "text": "14 damage + Poison 2 (3 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1743,11 +1743,11 @@
     "name": "Multiple Tarenken",
     "type": "Attack",
     "cost": 2,
-    "text": "+6 damage."
+    "text": "+5 damage."
    },
    "secretTechnique": {
     "name": "Summoning: Rashōmon Smash",
-    "text": "24 damage + Stagger."
+    "text": "22 damage + Stagger."
    }
   }
  },
@@ -1755,7 +1755,7 @@
   "id": "tayuya",
   "name": "Tayuya",
   "stars": 2,
-  "hp": 80,
+  "hp": 70,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -1770,7 +1770,7 @@
   },
   "secretTechnique": {
    "name": "Summoning: Doki",
-   "text": "16 damage + Weaken 3."
+   "text": "14 damage + Weaken 3."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1785,11 +1785,11 @@
     "name": "Demon Flute: Phantom Sound Chains",
     "type": "Counter",
     "cost": 2,
-    "text": "+5 damage and Genjutsu."
+    "text": "+4 damage and Genjutsu."
    },
    "secretTechnique": {
     "name": "Doki Soul Feast",
-    "text": "22 damage + Drain 3."
+    "text": "20 damage + Drain 3."
    }
   }
  },
@@ -1797,7 +1797,7 @@
   "id": "kimimaro",
   "name": "Kimimaro",
   "stars": 4,
-  "hp": 130,
+  "hp": 115,
   "atk": 11,
   "maxChakra": 10,
   "nature": {
@@ -1808,11 +1808,11 @@
    "name": "Dance of the Willow",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage."
+   "text": "+5 damage."
   },
   "secretTechnique": {
    "name": "Dance of the Clematis: Flower",
-   "text": "22 damage that ignores Armor."
+   "text": "20 damage that ignores Armor."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1827,11 +1827,11 @@
     "name": "Dance of the Clematis: Vine",
     "type": "Grab",
     "cost": 2,
-    "text": "+7 damage and Lock Attack."
+    "text": "+6 damage and Lock Attack."
    },
    "secretTechnique": {
     "name": "Dance of the Seedling Fern",
-    "text": "32 damage + Paralyze."
+    "text": "29 damage + Paralyze."
    }
   }
  },
@@ -1839,22 +1839,22 @@
   "id": "zabuza",
   "name": "Zabuza Momochi",
   "stars": 3,
-  "hp": 125,
+  "hp": 110,
   "atk": 10,
   "maxChakra": 10,
   "nature": {
    "name": "Silent Killing",
-   "text": "Your first win of the battle deals +8. Your Attack wins deal +1."
+   "text": "Your first win of the battle deals +7. Your Attack wins deal +1."
   },
   "specialJutsu": {
    "name": "Hidden Mist Decapitation",
    "type": "Attack",
    "cost": 2,
-   "text": "+7 damage. Ignores Armor."
+   "text": "+6 damage. Ignores Armor."
   },
   "secretTechnique": {
    "name": "Water Style: Water Dragon Bullet",
-   "text": "22 damage + Stagger."
+   "text": "20 damage + Stagger."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1866,7 +1866,7 @@
   "id": "haku",
   "name": "Haku",
   "stars": 3,
-  "hp": 90,
+  "hp": 80,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -1881,7 +1881,7 @@
   },
   "secretTechnique": {
    "name": "Demonic Ice Mirrors",
-   "text": "18 damage + Frozen 3 (2 turns)."
+   "text": "16 damage + Frozen 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1893,7 +1893,7 @@
   "id": "anko",
   "name": "Anko Mitarashi",
   "stars": 2,
-  "hp": 95,
+  "hp": 85,
   "atk": 8,
   "maxChakra": 9,
   "nature": {
@@ -1908,7 +1908,7 @@
   },
   "secretTechnique": {
    "name": "Twin Snakes Mutual Death",
-   "text": "22 damage. You take Recoil 6."
+   "text": "20 damage. You take Recoil 5."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -1923,11 +1923,11 @@
     "name": "Many Hidden Shadow Snake Hands",
     "type": "Grab",
     "cost": 2,
-    "text": "+6 damage and Poison 2 (2 turns)."
+    "text": "+5 damage and Poison 2 (2 turns)."
    },
    "secretTechnique": {
     "name": "Cursed Snake Fang",
-    "text": "24 damage + Poison 3 (2 turns)."
+    "text": "22 damage + Poison 3 (2 turns)."
    }
   }
  },
@@ -1935,22 +1935,22 @@
   "id": "danzo",
   "name": "Danzo Shimura",
   "stars": 4,
-  "hp": 130,
+  "hp": 115,
   "atk": 11,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Izanagi",
-   "text": "Twice per battle, a hit that would KO you leaves you at 15 HP instead."
+   "text": "Twice per battle, a hit that would KO you leaves you at 13 HP instead."
   },
   "specialJutsu": {
    "name": "Wind Style: Vacuum Bullet",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage."
+   "text": "+5 damage."
   },
   "secretTechnique": {
    "name": "Reverse Four Symbols Sealing",
-   "text": "28 damage. You take Recoil 8."
+   "text": "25 damage. You take Recoil 7."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1962,7 +1962,7 @@
   "id": "obito_tobi",
   "name": "Obito Uchiha (Tobi)",
   "stars": 3,
-  "hp": 95,
+  "hp": 85,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -1977,7 +1977,7 @@
   },
   "secretTechnique": {
    "name": "Kamui Absorption",
-   "text": "16 damage + Drain 2."
+   "text": "14 damage + Drain 2."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -1989,9 +1989,9 @@
   "id": "obito_masked",
   "name": "Obito Uchiha (Masked Man)",
   "stars": 4,
-  "hp": 130,
+  "hp": 115,
   "atk": 11,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Kamui Intangibility",
    "text": "You take no damage from Attack clashes. Whenever you tie, Gain 1. Immune to Genjutsu."
@@ -2000,11 +2000,11 @@
    "name": "Kamui Phase Strike",
    "type": "Counter",
    "cost": 3,
-   "text": "+6 damage. If it loses, take no damage instead."
+   "text": "+5 damage. If it loses, take no damage instead."
   },
   "secretTechnique": {
    "name": "Wood Style: Cutting Technique",
-   "text": "24 damage + Lock Grab."
+   "text": "22 damage + Lock Grab."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2016,7 +2016,7 @@
   "id": "zetsu_white",
   "name": "Zetsu (White)",
   "stars": 1,
-  "hp": 75,
+  "hp": 65,
   "atk": 5,
   "maxChakra": 8,
   "nature": {
@@ -2031,7 +2031,7 @@
   },
   "secretTechnique": {
    "name": "White Zetsu Army Pile-On",
-   "text": "12 damage + Drain 3."
+   "text": "11 damage + Drain 3."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2043,7 +2043,7 @@
   "id": "zetsu_black",
   "name": "Zetsu (Black)",
   "stars": 2,
-  "hp": 75,
+  "hp": 65,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -2058,7 +2058,7 @@
   },
   "secretTechnique": {
    "name": "Possession",
-   "text": "12 damage + Genjutsu + Lock Attack."
+   "text": "11 damage + Genjutsu + Lock Attack."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2070,9 +2070,9 @@
   "id": "kisame",
   "name": "Kisame Hoshigaki",
   "stars": 4,
-  "hp": 155,
+  "hp": 135,
   "atk": 10,
-  "maxChakra": 14,
+  "maxChakra": 12,
   "nature": {
    "name": "Samehada",
    "text": "Every Attack win Drains 1 and you Gain 1."
@@ -2081,11 +2081,11 @@
    "name": "Water Style: Shark Bomb",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage and Drain 1."
+   "text": "+5 damage and Drain 1."
   },
   "secretTechnique": {
    "name": "Water Prison Shark Dance",
-   "text": "24 damage + Drain 4 + Paralyze."
+   "text": "22 damage + Drain 4 + Paralyze."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2100,11 +2100,11 @@
     "name": "Thousand Feeding Sharks",
     "type": "Attack",
     "cost": 2,
-    "text": "+8 damage and Drain 2."
+    "text": "+7 damage and Drain 2."
    },
    "secretTechnique": {
     "name": "Great Shark Feast",
-    "text": "30 damage + Drain 4. Heal 6."
+    "text": "27 damage + Drain 4. Heal 5."
    }
   }
  },
@@ -2112,9 +2112,9 @@
   "id": "itachi",
   "name": "Itachi Uchiha",
   "stars": 4,
-  "hp": 110,
+  "hp": 95,
   "atk": 11,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Itachi's Genius",
    "text": "Immune to Genjutsu. Your Genjutsu lasts 1 extra turn."
@@ -2123,11 +2123,11 @@
    "name": "Tsukuyomi",
    "type": "Counter",
    "cost": 3,
-   "text": "+5 damage and Genjutsu."
+   "text": "+4 damage and Genjutsu."
   },
   "secretTechnique": {
    "name": "Amaterasu",
-   "text": "20 damage + Burn 4 (2 turns)."
+   "text": "18 damage + Burn 4 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2142,11 +2142,11 @@
     "name": "Totsuka Blade",
     "type": "Grab",
     "cost": 3,
-    "text": "+8 damage, Stagger and Lock Attack."
+    "text": "+7 damage, Stagger and Lock Attack."
    },
    "secretTechnique": {
     "name": "Sword of Totsuka: Sealing",
-    "text": "30 damage + Genjutsu (2 turns) + Drain 3."
+    "text": "27 damage + Genjutsu (2 turns) + Drain 3."
    }
   }
  },
@@ -2154,9 +2154,9 @@
   "id": "deidara",
   "name": "Deidara",
   "stars": 4,
-  "hp": 105,
+  "hp": 95,
   "atk": 11,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Art Is an Explosion",
    "text": "Your wins deal +1. Your Counter wins also Burn 1 (2 turns)."
@@ -2165,11 +2165,11 @@
    "name": "C2 Dragon",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage and Burn 2 (1 turn)."
+   "text": "+4 damage and Burn 2 (1 turn)."
   },
   "secretTechnique": {
    "name": "C4 Karura",
-   "text": "24 damage that ignores Armor and Weaken."
+   "text": "22 damage that ignores Armor and Weaken."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2181,22 +2181,22 @@
   "id": "hidan",
   "name": "Hidan",
   "stars": 3,
-  "hp": 135,
+  "hp": 120,
   "atk": 9,
   "maxChakra": 9,
   "nature": {
    "name": "Jashinist Immortality",
-   "text": "Burn and Poison can't KO you. Once per battle, a hit that would KO you leaves you at 20 HP."
+   "text": "Burn and Poison can't KO you. Once per battle, a hit that would KO you leaves you at 18 HP."
   },
   "specialJutsu": {
    "name": "Scythe Blood Grab",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage. Your next Secret Technique deals +4."
+   "text": "+4 damage. Your next Secret Technique deals +4."
   },
   "secretTechnique": {
    "name": "Ritual: Death Possession Blood",
-   "text": "22 damage. You take Recoil 4."
+   "text": "20 damage. You take Recoil 4."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2211,11 +2211,11 @@
     "name": "Sacrificial Stab",
     "type": "Attack",
     "cost": 2,
-    "text": "+6 damage. You take Recoil 3, and the opponent takes it too."
+    "text": "+5 damage. You take Recoil 3, and the opponent takes it too."
    },
    "secretTechnique": {
     "name": "Ritual Heart Pierce",
-    "text": "32 damage. You take Recoil 6."
+    "text": "29 damage. You take Recoil 5."
    }
   }
  },
@@ -2223,12 +2223,12 @@
   "id": "kakuzu",
   "name": "Kakuzu",
   "stars": 4,
-  "hp": 160,
+  "hp": 140,
   "atk": 10,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Five Hearts",
-   "text": "Once per battle, a hit that would KO you leaves you at 25 HP instead. Every win deals +1."
+   "text": "Once per battle, a hit that would KO you leaves you at 22 HP instead. Every win deals +1."
   },
   "specialJutsu": {
    "name": "Earth Style: Earth Spear",
@@ -2238,7 +2238,7 @@
   },
   "secretTechnique": {
    "name": "Fire Style: Searing Migraine",
-   "text": "24 damage + Burn 3 (2 turns)."
+   "text": "22 damage + Burn 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2253,11 +2253,11 @@
     "name": "Pressure Damage",
     "type": "Attack",
     "cost": 3,
-    "text": "+9 damage + Burn 2 (2 turns)."
+    "text": "+8 damage + Burn 2 (2 turns)."
    },
    "secretTechnique": {
     "name": "Combination: Wind & Fire Pressure Damage",
-    "text": "32 damage + Burn 3 (2 turns)."
+    "text": "29 damage + Burn 3 (2 turns)."
    }
   }
  },
@@ -2265,9 +2265,9 @@
   "id": "sasori",
   "name": "Sasori",
   "stars": 3,
-  "hp": 95,
+  "hp": 85,
   "atk": 10,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Human Puppet",
    "text": "Immune to Poison and Genjutsu. When you lose, the attacker is Poisoned 1 (2 turns)."
@@ -2276,11 +2276,11 @@
    "name": "Iron Sand: Gathering Assault",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage and Poison 2 (2 turns)."
+   "text": "+4 damage and Poison 2 (2 turns)."
   },
   "secretTechnique": {
    "name": "Puppet Technique: Third Kazekage",
-   "text": "20 damage + Poison 3 (2 turns)."
+   "text": "18 damage + Poison 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2295,11 +2295,11 @@
     "name": "Iron Sand: Drizzle",
     "type": "Counter",
     "cost": 2,
-    "text": "+6 damage and Poison 3 (2 turns)."
+    "text": "+5 damage and Poison 3 (2 turns)."
    },
    "secretTechnique": {
     "name": "Red Secret Technique: Performance of a Hundred Puppets",
-    "text": "30 damage + Poison 4 (2 turns)."
+    "text": "27 damage + Poison 4 (2 turns)."
    }
   }
  },
@@ -2307,9 +2307,9 @@
   "id": "konan",
   "name": "Konan",
   "stars": 3,
-  "hp": 95,
+  "hp": 85,
   "atk": 10,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Paper Body",
    "text": "You take 2 less damage from Grab wins."
@@ -2318,11 +2318,11 @@
    "name": "Paper Shuriken",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage."
+   "text": "+4 damage."
   },
   "secretTechnique": {
    "name": "Paper Ocean",
-   "text": "20 damage + Lock Attack."
+   "text": "18 damage + Lock Attack."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2337,11 +2337,11 @@
     "name": "Dance of the Shikigami",
     "type": "Counter",
     "cost": 2,
-    "text": "+6 damage."
+    "text": "+5 damage."
    },
    "secretTechnique": {
     "name": "Six Hundred Billion Exploding Tags",
-    "text": "36 damage. You take Recoil 6."
+    "text": "32 damage. You take Recoil 5."
    }
   }
  },
@@ -2349,9 +2349,9 @@
   "id": "nagato_pain",
   "name": "Nagato (Six Paths of Pain)",
   "stars": 5,
-  "hp": 145,
+  "hp": 130,
   "atk": 12,
-  "maxChakra": 14,
+  "maxChakra": 12,
   "nature": {
    "name": "Rinnegan",
    "text": "Immune to Genjutsu. Whenever you lose to a Special Jutsu, Gain 2 (Preta Path absorbs)."
@@ -2360,11 +2360,11 @@
    "name": "Deva Path: Banshō Ten'in",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage and Lock Counter."
+   "text": "+4 damage and Lock Counter."
   },
   "secretTechnique": {
    "name": "Shinra Tensei",
-   "text": "28 damage that ignores Armor."
+   "text": "25 damage that ignores Armor."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2376,9 +2376,9 @@
   "id": "nagato_reanimated",
   "name": "Nagato (Reanimated)",
   "stars": 5,
-  "hp": 130,
+  "hp": 115,
   "atk": 12,
-  "maxChakra": 14,
+  "maxChakra": 12,
   "nature": {
    "name": "Reanimated Body",
    "text": "Immune to Poison and Genjutsu. Heal 2 at the end of every turn."
@@ -2387,11 +2387,11 @@
    "name": "Human Path: Soul Rip",
    "type": "Grab",
    "cost": 3,
-   "text": "+6 damage and Drain 3."
+   "text": "+5 damage and Drain 3."
   },
   "secretTechnique": {
    "name": "Summoning: Gedo Statue",
-   "text": "26 damage + Drain 3 + Paralyze."
+   "text": "23 damage + Drain 3 + Paralyze."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2403,7 +2403,7 @@
   "id": "suigetsu",
   "name": "Suigetsu Hozuki",
   "stars": 2,
-  "hp": 95,
+  "hp": 85,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -2414,11 +2414,11 @@
    "name": "Great Water Arm",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage."
+   "text": "+5 damage."
   },
   "secretTechnique": {
    "name": "Executioner's Blade Cleave",
-   "text": "18 damage that ignores Armor."
+   "text": "16 damage that ignores Armor."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2430,7 +2430,7 @@
   "id": "karin",
   "name": "Karin",
   "stars": 1,
-  "hp": 80,
+  "hp": 70,
   "atk": 7,
   "maxChakra": 10,
   "nature": {
@@ -2445,7 +2445,7 @@
   },
   "secretTechnique": {
    "name": "Healing Bite",
-   "text": "10 damage. Heal 12."
+   "text": "9 damage. Heal 11."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2457,7 +2457,7 @@
   "id": "jugo",
   "name": "Jugo",
   "stars": 3,
-  "hp": 140,
+  "hp": 125,
   "atk": 10,
   "maxChakra": 10,
   "nature": {
@@ -2468,11 +2468,11 @@
    "name": "Cursed Arm Cannon",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage."
+   "text": "+5 damage."
   },
   "secretTechnique": {
    "name": "Sage Art: Chakra Blast",
-   "text": "22 damage + Stagger."
+   "text": "20 damage + Stagger."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2487,11 +2487,11 @@
     "name": "Sage Art: Pile Hammer",
     "type": "Attack",
     "cost": 2,
-    "text": "+8 damage."
+    "text": "+7 damage."
    },
    "secretTechnique": {
     "name": "Sage Art: Multiple Jet Burst",
-    "text": "30 damage. You take Recoil 3."
+    "text": "27 damage. You take Recoil 3."
    }
   }
  },
@@ -2499,9 +2499,9 @@
   "id": "hashirama",
   "name": "Hashirama Senju",
   "stars": 5,
-  "hp": 145,
+  "hp": 130,
   "atk": 12,
-  "maxChakra": 14,
+  "maxChakra": 12,
   "nature": {
    "name": "Hashirama Cells",
    "text": "Heal 3 at the end of every turn."
@@ -2510,11 +2510,11 @@
    "name": "Wood Style: Deep Forest Emergence",
    "type": "Grab",
    "cost": 2,
-   "text": "+6 damage and Paralyze."
+   "text": "+5 damage and Paralyze."
   },
   "secretTechnique": {
    "name": "Wood Style: Wood Golem",
-   "text": "26 damage + Lock Attack."
+   "text": "23 damage + Lock Attack."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2529,11 +2529,11 @@
     "name": "Sage Art: Gate of the Great God",
     "type": "Grab",
     "cost": 3,
-    "text": "+9 damage and Paralyze."
+    "text": "+8 damage and Paralyze."
    },
    "secretTechnique": {
     "name": "True Several Thousand Hands",
-    "text": "36 damage + Stagger."
+    "text": "32 damage + Stagger."
    }
   }
  },
@@ -2541,9 +2541,9 @@
   "id": "tobirama",
   "name": "Tobirama Senju",
   "stars": 4,
-  "hp": 125,
+  "hp": 110,
   "atk": 11,
-  "maxChakra": 13,
+  "maxChakra": 12,
   "nature": {
    "name": "Sensory Genius",
    "text": "You can see whether the opponent can use their Special Jutsu. When you win with Counter, Gain 1 extra."
@@ -2552,11 +2552,11 @@
    "name": "Flying Thunder God Slash",
    "type": "Counter",
    "cost": 2,
-   "text": "+7 damage."
+   "text": "+6 damage."
   },
   "secretTechnique": {
    "name": "Water Style: Water Formation Wall",
-   "text": "22 damage. You gain Armor 4 next turn."
+   "text": "20 damage. You gain Armor 4 next turn."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2568,9 +2568,9 @@
   "id": "hiruzen",
   "name": "Hiruzen Sarutobi",
   "stars": 4,
-  "hp": 120,
+  "hp": 105,
   "atk": 11,
-  "maxChakra": 13,
+  "maxChakra": 12,
   "nature": {
    "name": "The Professor",
    "text": "Your Special Jutsu costs 1 less (min 1). Your wins deal +1 against a Special Jutsu."
@@ -2579,11 +2579,11 @@
    "name": "Shadow Shuriken Technique",
    "type": "Counter",
    "cost": 2,
-   "text": "+6 damage."
+   "text": "+5 damage."
   },
   "secretTechnique": {
    "name": "Reaper Death Seal",
-   "text": "28 damage + Lock Attack + Lock Grab. You take Recoil 8."
+   "text": "25 damage + Lock Attack + Lock Grab. You take Recoil 7."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2595,9 +2595,9 @@
   "id": "minato",
   "name": "Minato Namikaze",
   "stars": 4,
-  "hp": 120,
+  "hp": 105,
   "atk": 10,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Flying Thunder God",
    "text": "Whenever you tie, your next win deals +3. You can't be Locked."
@@ -2606,11 +2606,11 @@
    "name": "Rasengan",
    "type": "Attack",
    "cost": 2,
-   "text": "+7 damage."
+   "text": "+6 damage."
   },
   "secretTechnique": {
    "name": "Flying Thunder God: Second Step",
-   "text": "24 damage that ignores Armor and Weaken."
+   "text": "22 damage that ignores Armor and Weaken."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2625,11 +2625,11 @@
     "name": "Flying Raijin Rasengan",
     "type": "Counter",
     "cost": 3,
-    "text": "+9 damage."
+    "text": "+8 damage."
    },
    "secretTechnique": {
     "name": "Yang Kurama: Tailed Beast Bomb",
-    "text": "32 damage + Burn 2 (2 turns)."
+    "text": "29 damage + Burn 2 (2 turns)."
    }
   }
  },
@@ -2637,9 +2637,9 @@
   "id": "tsunade",
   "name": "Tsunade Senju",
   "stars": 4,
-  "hp": 145,
+  "hp": 130,
   "atk": 12,
-  "maxChakra": 13,
+  "maxChakra": 12,
   "nature": {
    "name": "Legendary Medic",
    "text": "Heal 2 at the end of every turn. Heal 3 more whenever you win with Attack."
@@ -2648,11 +2648,11 @@
    "name": "Strength of a Hundred Kick",
    "type": "Attack",
    "cost": 2,
-   "text": "+8 damage and Stagger."
+   "text": "+7 damage and Stagger."
   },
   "secretTechnique": {
    "name": "Summoning: Katsuyu",
-   "text": "22 damage + Heal 10."
+   "text": "20 damage + Heal 9."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2661,17 +2661,17 @@
    "turns": 4,
    "nature": {
     "name": "Creation Rebirth",
-    "text": "Heal 6 at the end of every turn."
+    "text": "Heal 5 at the end of every turn."
    },
    "specialJutsu": {
     "name": "Heaven Kick of Pain",
     "type": "Attack",
     "cost": 2,
-    "text": "+9 damage."
+    "text": "+8 damage."
    },
    "secretTechnique": {
     "name": "Byakugō Haymaker",
-    "text": "30 damage + Heal 6."
+    "text": "27 damage + Heal 5."
    }
   }
  },
@@ -2679,9 +2679,9 @@
   "id": "jiraiya",
   "name": "Jiraiya",
   "stars": 4,
-  "hp": 140,
+  "hp": 125,
   "atk": 11,
-  "maxChakra": 13,
+  "maxChakra": 12,
   "nature": {
    "name": "Super Pervert Spy",
    "text": "You can see whether the opponent can use their Special Jutsu. Every win deals +1."
@@ -2690,11 +2690,11 @@
    "name": "Toad Oil Flame Bullet",
    "type": "Attack",
    "cost": 2,
-   "text": "+5 damage and Burn 2 (2 turns)."
+   "text": "+4 damage and Burn 2 (2 turns)."
   },
   "secretTechnique": {
    "name": "Summoning: Gamabunta",
-   "text": "24 damage + Stagger."
+   "text": "22 damage + Stagger."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2709,11 +2709,11 @@
     "name": "Sage Art: Goemon",
     "type": "Attack",
     "cost": 3,
-    "text": "+8 damage and Burn 3 (2 turns)."
+    "text": "+7 damage and Burn 3 (2 turns)."
    },
    "secretTechnique": {
     "name": "Demonic Illusion: Gamarinsho",
-    "text": "30 damage + Genjutsu (2 turns)."
+    "text": "27 damage + Genjutsu (2 turns)."
    }
   }
  },
@@ -2721,9 +2721,9 @@
   "id": "raikage_a",
   "name": "A",
   "stars": 4,
-  "hp": 145,
+  "hp": 130,
   "atk": 12,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Lightning Release Armor",
    "text": "Armor 2 every turn. Your Attack wins ignore Armor."
@@ -2732,11 +2732,11 @@
    "name": "Lariat",
    "type": "Attack",
    "cost": 2,
-   "text": "+8 damage. Ignores Armor."
+   "text": "+7 damage. Ignores Armor."
   },
   "secretTechnique": {
    "name": "Double Lariat",
-   "text": "24 damage + Paralyze."
+   "text": "22 damage + Paralyze."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2748,9 +2748,9 @@
   "id": "killer_bee",
   "name": "Killer Bee",
   "stars": 4,
-  "hp": 145,
+  "hp": 130,
   "atk": 10,
-  "maxChakra": 14,
+  "maxChakra": 12,
   "nature": {
    "name": "Perfect Jinchuriki",
    "text": "Heal 2 at the end of every turn. Immune to Genjutsu."
@@ -2759,11 +2759,11 @@
    "name": "Lariat (Ink Style)",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage and Weaken 2."
+   "text": "+5 damage and Weaken 2."
   },
   "secretTechnique": {
    "name": "Eight Swords Dance",
-   "text": "24 damage that ignores Armor."
+   "text": "22 damage that ignores Armor."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2778,11 +2778,11 @@
     "name": "Tentacle Lariat",
     "type": "Attack",
     "cost": 3,
-    "text": "+8 damage and Stagger."
+    "text": "+7 damage and Stagger."
    },
    "secretTechnique": {
     "name": "Gyuki: Tailed Beast Bomb",
-    "text": "32 damage + Lock Counter."
+    "text": "29 damage + Lock Counter."
    }
   }
  },
@@ -2790,9 +2790,9 @@
   "id": "darui",
   "name": "Darui",
   "stars": 3,
-  "hp": 120,
+  "hp": 105,
   "atk": 10,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Black Lightning",
    "text": "Every Counter win also Paralyzes."
@@ -2801,11 +2801,11 @@
    "name": "Storm Release: Laser Circus",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage. Ignores Armor."
+   "text": "+4 damage. Ignores Armor."
   },
   "secretTechnique": {
    "name": "Black Lightning Panther",
-   "text": "22 damage + Paralyze."
+   "text": "20 damage + Paralyze."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2817,7 +2817,7 @@
   "id": "karui",
   "name": "Karui",
   "stars": 3,
-  "hp": 110,
+  "hp": 95,
   "atk": 9,
   "maxChakra": 9,
   "nature": {
@@ -2828,11 +2828,11 @@
    "name": "Hot Pursuit Slash",
    "type": "Attack",
    "cost": 2,
-   "text": "+5 damage."
+   "text": "+4 damage."
   },
   "secretTechnique": {
    "name": "Raging Fist Barrage",
-   "text": "17 damage + Stagger."
+   "text": "15 damage + Stagger."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2844,9 +2844,9 @@
   "id": "mei",
   "name": "Mei Terumi",
   "stars": 4,
-  "hp": 125,
+  "hp": 110,
   "atk": 11,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Two Kekkei Genkai",
    "text": "Your Burns and Poisons deal +1 each turn."
@@ -2859,7 +2859,7 @@
   },
   "secretTechnique": {
    "name": "Boil Style: Solid Fog",
-   "text": "20 damage + Poison 4 (2 turns)."
+   "text": "18 damage + Poison 4 (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2871,7 +2871,7 @@
   "id": "chojuro",
   "name": "Chojuro",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 9,
   "maxChakra": 9,
   "nature": {
@@ -2882,11 +2882,11 @@
    "name": "Hiramekarei Unleashing",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage. You gain Armor 2 next turn."
+   "text": "+5 damage. You gain Armor 2 next turn."
   },
   "secretTechnique": {
    "name": "Hiramekarei: Chakra Hammer",
-   "text": "20 damage + Stagger."
+   "text": "18 damage + Stagger."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2898,7 +2898,7 @@
   "id": "ao",
   "name": "Ao",
   "stars": 3,
-  "hp": 110,
+  "hp": 95,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -2909,11 +2909,11 @@
    "name": "Water Style: Raging Waves",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage."
+   "text": "+4 damage."
   },
   "secretTechnique": {
    "name": "Water Style: Water Shark Bomb",
-   "text": "18 damage + Weaken 3."
+   "text": "16 damage + Weaken 3."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2925,9 +2925,9 @@
   "id": "gengetsu",
   "name": "Gengetsu Hozuki",
   "stars": 3,
-  "hp": 115,
+  "hp": 100,
   "atk": 10,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Hydrification",
    "text": "You take 2 less damage from Attack wins."
@@ -2940,7 +2940,7 @@
   },
   "secretTechnique": {
    "name": "Water Style: Clam Mirage",
-   "text": "18 damage + Genjutsu (2 turns)."
+   "text": "16 damage + Genjutsu (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -2952,9 +2952,9 @@
   "id": "yagura",
   "name": "Yagura Karatachi",
   "stars": 4,
-  "hp": 125,
+  "hp": 110,
   "atk": 10,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Coral Shell",
    "text": "The first time you're hit each turn, take 2 less."
@@ -2967,7 +2967,7 @@
   },
   "secretTechnique": {
    "name": "Coral Palm",
-   "text": "22 damage + Paralyze."
+   "text": "20 damage + Paralyze."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -2982,11 +2982,11 @@
     "name": "Isobu Spin Slam",
     "type": "Attack",
     "cost": 2,
-    "text": "+7 damage."
+    "text": "+6 damage."
    },
    "secretTechnique": {
     "name": "Isobu: Tailed Beast Bomb",
-    "text": "30 damage + Lock Counter."
+    "text": "27 damage + Lock Counter."
    }
   }
  },
@@ -2994,9 +2994,9 @@
   "id": "onoki",
   "name": "Onoki",
   "stars": 4,
-  "hp": 115,
+  "hp": 100,
   "atk": 12,
-  "maxChakra": 13,
+  "maxChakra": 12,
   "nature": {
    "name": "Levitation",
    "text": "You take no damage from Attack clashes. You take 2 less damage from Grab wins."
@@ -3005,11 +3005,11 @@
    "name": "Earth Style: Light Weight Rock",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage. Your next win deals +3."
+   "text": "+4 damage. Your next win deals +3."
   },
   "secretTechnique": {
    "name": "Dust Release: Detachment of the Primitive World",
-   "text": "30 damage that ignores Armor and Weaken. You take Recoil 4."
+   "text": "27 damage that ignores Armor and Weaken. You take Recoil 4."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3021,7 +3021,7 @@
   "id": "kurotsuchi",
   "name": "Kurotsuchi",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -3036,7 +3036,7 @@
   },
   "secretTechnique": {
    "name": "Lava Style: Lava Dragon",
-   "text": "20 damage + Burn 3 (2 turns)."
+   "text": "18 damage + Burn 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3048,7 +3048,7 @@
   "id": "akatsuchi",
   "name": "Akatsuchi",
   "stars": 3,
-  "hp": 135,
+  "hp": 120,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -3059,11 +3059,11 @@
    "name": "Earth Style: Rock Golem",
    "type": "Attack",
    "cost": 2,
-   "text": "+5 damage. You gain Armor 3 next turn."
+   "text": "+4 damage. You gain Armor 3 next turn."
   },
   "secretTechnique": {
    "name": "Stone Golem Smash",
-   "text": "18 damage + Stagger."
+   "text": "16 damage + Stagger."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3075,9 +3075,9 @@
   "id": "mu",
   "name": "Mu",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 10,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Invisibility",
    "text": "Your Chakra is hidden from the opponent. You take no damage from Attack clashes."
@@ -3086,11 +3086,11 @@
    "name": "Dust Release: Detachment Cube",
    "type": "Counter",
    "cost": 3,
-   "text": "+7 damage. Ignores Armor."
+   "text": "+6 damage. Ignores Armor."
   },
   "secretTechnique": {
    "name": "Dust Release: Primitive World",
-   "text": "26 damage that ignores Armor and Weaken."
+   "text": "23 damage that ignores Armor and Weaken."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3102,9 +3102,9 @@
   "id": "obito_war",
   "name": "Obito Uchiha (Great War)",
   "stars": 5,
-  "hp": 145,
+  "hp": 130,
   "atk": 12,
-  "maxChakra": 14,
+  "maxChakra": 12,
   "nature": {
    "name": "Kamui Intangibility",
    "text": "You take no damage from Attack clashes. Whenever you tie, Gain 1. Immune to Genjutsu."
@@ -3113,11 +3113,11 @@
    "name": "Wood Style: Kamui Phase",
    "type": "Counter",
    "cost": 3,
-   "text": "+7 damage. If it loses, take no damage instead."
+   "text": "+6 damage. If it loses, take no damage instead."
   },
   "secretTechnique": {
    "name": "Kamui: Gunbai Reflection",
-   "text": "Reflects: deals damage equal to the opponent's last hit on you +16 (max 30)."
+   "text": "Reflects: deals damage equal to the opponent's last hit on you +14 (max 27)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -3132,11 +3132,11 @@
     "name": "Truth-Seeking Balls",
     "type": "Counter",
     "cost": 3,
-    "text": "+10 damage. Ignores Armor and Weaken."
+    "text": "+9 damage. Ignores Armor and Weaken."
    },
    "secretTechnique": {
     "name": "Ten-Tails: Tailed Beast Bomb",
-    "text": "38 damage."
+    "text": "34 damage."
    }
   }
  },
@@ -3144,9 +3144,9 @@
   "id": "madara_reanimated",
   "name": "Madara Uchiha (Full Reanimation)",
   "stars": 5,
-  "hp": 145,
+  "hp": 130,
   "atk": 12,
-  "maxChakra": 14,
+  "maxChakra": 12,
   "nature": {
    "name": "Endless Chakra",
    "text": "Immune to Poison. Heal 2 and Gain 1 at the end of every turn."
@@ -3155,11 +3155,11 @@
    "name": "Majestic Destroyer Flame",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage and Burn 3 (2 turns)."
+   "text": "+5 damage and Burn 3 (2 turns)."
   },
   "secretTechnique": {
    "name": "Wood Style: Wood Dragon",
-   "text": "26 damage + Drain 3."
+   "text": "23 damage + Drain 3."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -3174,11 +3174,11 @@
     "name": "Susano'o Sword Slash",
     "type": "Attack",
     "cost": 3,
-    "text": "+10 damage. Ignores Armor."
+    "text": "+9 damage. Ignores Armor."
    },
    "secretTechnique": {
     "name": "Tengai Shinsei",
-    "text": "38 damage. You take Recoil 4."
+    "text": "34 damage. You take Recoil 4."
    }
   }
  },
@@ -3186,9 +3186,9 @@
   "id": "madara_six_paths",
   "name": "Madara Uchiha (Six Paths Mode)",
   "stars": 5,
-  "hp": 155,
+  "hp": 135,
   "atk": 13,
-  "maxChakra": 15,
+  "maxChakra": 13,
   "nature": {
    "name": "Rinne-Sharingan",
    "text": "Immune to Genjutsu, Stagger and Paralyze. Every win Drains 1."
@@ -3197,11 +3197,11 @@
    "name": "Limbo: Border Jail",
    "type": "Counter",
    "cost": 3,
-   "text": "+10 damage. Ignores Armor and Weaken."
+   "text": "+9 damage. Ignores Armor and Weaken."
   },
   "secretTechnique": {
    "name": "Infinite Tsukuyomi",
-   "text": "30 damage + Genjutsu (2 turns) + Paralyze."
+   "text": "27 damage + Genjutsu (2 turns) + Paralyze."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3213,9 +3213,9 @@
   "id": "kaguya",
   "name": "Kaguya Otsutsuki",
   "stars": 5,
-  "hp": 170,
+  "hp": 150,
   "atk": 13,
-  "maxChakra": 16,
+  "maxChakra": 14,
   "nature": {
    "name": "Progenitor of Chakra",
    "text": "Immune to Genjutsu, Stagger and Paralyze. Every win Drains 1 and you Gain 1."
@@ -3224,11 +3224,11 @@
    "name": "All-Killing Ash Bones",
    "type": "Attack",
    "cost": 3,
-   "text": "+10 damage. Ignores Armor and Weaken."
+   "text": "+9 damage. Ignores Armor and Weaken."
   },
   "secretTechnique": {
    "name": "Expansive Truth-Seeking Ball",
-   "text": "38 damage + Lock Counter."
+   "text": "34 damage + Lock Counter."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3240,7 +3240,7 @@
   "id": "fu",
   "name": "Fu",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -3255,7 +3255,7 @@
   },
   "secretTechnique": {
    "name": "Chomei Wing Rush",
-   "text": "20 damage + Stagger."
+   "text": "18 damage + Stagger."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -3270,11 +3270,11 @@
     "name": "Scale Powder Storm",
     "type": "Counter",
     "cost": 2,
-    "text": "+6 damage and Weaken 3."
+    "text": "+5 damage and Weaken 3."
    },
    "secretTechnique": {
     "name": "Chomei: Tailed Beast Bomb",
-    "text": "30 damage + Stagger."
+    "text": "27 damage + Stagger."
    }
   }
  },
@@ -3282,9 +3282,9 @@
   "id": "utakata",
   "name": "Utakata",
   "stars": 4,
-  "hp": 115,
+  "hp": 100,
   "atk": 10,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Corrosive Bubbles",
    "text": "Every Counter win also Weakens 2."
@@ -3293,11 +3293,11 @@
    "name": "Soap Bubble Ninjutsu",
    "type": "Counter",
    "cost": 2,
-   "text": "+5 damage and Poison 2 (2 turns)."
+   "text": "+4 damage and Poison 2 (2 turns)."
   },
   "secretTechnique": {
    "name": "Bubble Explosion",
-   "text": "22 damage + Weaken 4."
+   "text": "20 damage + Weaken 4."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -3312,11 +3312,11 @@
     "name": "Acid Bubble Spray",
     "type": "Counter",
     "cost": 2,
-    "text": "+6 damage and Poison 3 (2 turns)."
+    "text": "+5 damage and Poison 3 (2 turns)."
    },
    "secretTechnique": {
     "name": "Saiken: Tailed Beast Bomb",
-    "text": "30 damage + Poison 3 (2 turns)."
+    "text": "27 damage + Poison 3 (2 turns)."
    }
   }
  },
@@ -3324,7 +3324,7 @@
   "id": "han",
   "name": "Han",
   "stars": 4,
-  "hp": 145,
+  "hp": 130,
   "atk": 10,
   "maxChakra": 10,
   "nature": {
@@ -3335,11 +3335,11 @@
    "name": "Steam Armored Kick",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage and Burn 2 (1 turn)."
+   "text": "+5 damage and Burn 2 (1 turn)."
   },
   "secretTechnique": {
    "name": "Steam Imp Rampage",
-   "text": "22 damage + Burn 3 (2 turns)."
+   "text": "20 damage + Burn 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -3354,11 +3354,11 @@
     "name": "Kokuo Horn Charge",
     "type": "Attack",
     "cost": 2,
-    "text": "+8 damage."
+    "text": "+7 damage."
    },
    "secretTechnique": {
     "name": "Kokuo: Tailed Beast Bomb",
-    "text": "32 damage + Burn 2 (2 turns)."
+    "text": "29 damage + Burn 2 (2 turns)."
    }
   }
  },
@@ -3366,9 +3366,9 @@
   "id": "roshi",
   "name": "Roshi",
   "stars": 4,
-  "hp": 130,
+  "hp": 115,
   "atk": 10,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Volcanic Body",
    "text": "Immune to Burn. Every Attack win Burns 1 (2 turns)."
@@ -3377,11 +3377,11 @@
    "name": "Lava Style: Rubber Ball",
    "type": "Attack",
    "cost": 2,
-   "text": "+5 damage and Burn 3 (2 turns)."
+   "text": "+4 damage and Burn 3 (2 turns)."
   },
   "secretTechnique": {
    "name": "Lava Release: Lava Chakra Mode",
-   "text": "22 damage + Burn 4 (2 turns)."
+   "text": "20 damage + Burn 4 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -3396,11 +3396,11 @@
     "name": "Lava Fist",
     "type": "Attack",
     "cost": 2,
-    "text": "+8 damage and Burn 2 (2 turns)."
+    "text": "+7 damage and Burn 2 (2 turns)."
    },
    "secretTechnique": {
     "name": "Son Goku: Tailed Beast Bomb",
-    "text": "32 damage + Burn 3 (2 turns)."
+    "text": "29 damage + Burn 3 (2 turns)."
    }
   }
  },
@@ -3408,7 +3408,7 @@
   "id": "yugito",
   "name": "Yugito Nii",
   "stars": 3,
-  "hp": 100,
+  "hp": 90,
   "atk": 9,
   "maxChakra": 10,
   "nature": {
@@ -3419,11 +3419,11 @@
    "name": "Fire Cat Claws",
    "type": "Attack",
    "cost": 2,
-   "text": "+5 damage and Burn 2 (2 turns)."
+   "text": "+4 damage and Burn 2 (2 turns)."
   },
   "secretTechnique": {
    "name": "Two-Tails Cloak Pounce",
-   "text": "20 damage + Burn 3 (2 turns)."
+   "text": "18 damage + Burn 3 (2 turns)."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -3438,11 +3438,11 @@
     "name": "Ghost Fire Fang",
     "type": "Grab",
     "cost": 2,
-    "text": "+7 damage and Burn 3 (1 turn)."
+    "text": "+6 damage and Burn 3 (1 turn)."
    },
    "secretTechnique": {
     "name": "Matatabi: Tailed Beast Bomb",
-    "text": "30 damage + Burn 3 (2 turns)."
+    "text": "27 damage + Burn 3 (2 turns)."
    }
   }
  },
@@ -3450,9 +3450,9 @@
   "id": "hanzo",
   "name": "Hanzo",
   "stars": 4,
-  "hp": 130,
+  "hp": 115,
   "atk": 10,
-  "maxChakra": 11,
+  "maxChakra": 10,
   "nature": {
    "name": "Poison Sac",
    "text": "Immune to Poison. Every win Poisons 1 (2 turns)."
@@ -3465,7 +3465,7 @@
   },
   "secretTechnique": {
    "name": "Summoning: Ibuse",
-   "text": "20 damage + Poison 4 (2 turns)."
+   "text": "18 damage + Poison 4 (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3477,7 +3477,7 @@
   "id": "iruka",
   "name": "Iruka Umino",
   "stars": 1,
-  "hp": 85,
+  "hp": 75,
   "atk": 6,
   "maxChakra": 8,
   "nature": {
@@ -3492,7 +3492,7 @@
   },
   "secretTechnique": {
    "name": "Shadow Clone Shield",
-   "text": "10 damage. You gain Armor 6 next turn."
+   "text": "9 damage. You gain Armor 6 next turn."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3504,7 +3504,7 @@
   "id": "konohamaru",
   "name": "Konohamaru Sarutobi",
   "stars": 3,
-  "hp": 95,
+  "hp": 85,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -3515,11 +3515,11 @@
    "name": "Rasengan",
    "type": "Attack",
    "cost": 2,
-   "text": "+6 damage."
+   "text": "+5 damage."
   },
   "secretTechnique": {
    "name": "Fire Style: Fire Dragon Rasengan",
-   "text": "18 damage + Burn 2 (2 turns)."
+   "text": "16 damage + Burn 2 (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3531,9 +3531,9 @@
   "id": "kushina",
   "name": "Kushina Uzumaki",
   "stars": 4,
-  "hp": 130,
+  "hp": 115,
   "atk": 10,
-  "maxChakra": 14,
+  "maxChakra": 12,
   "nature": {
    "name": "Sealing Chains",
    "text": "Your wins deal +4 against a transformed or Chakra Charged opponent."
@@ -3542,11 +3542,11 @@
    "name": "Adamantine Sealing Chains",
    "type": "Grab",
    "cost": 2,
-   "text": "+5 damage, Lock Attack and Drain 2."
+   "text": "+4 damage, Lock Attack and Drain 2."
   },
   "secretTechnique": {
    "name": "Chain Barrier",
-   "text": "22 damage. If the opponent is transformed, their form ends now; otherwise Paralyze."
+   "text": "20 damage. If the opponent is transformed, their form ends now; otherwise Paralyze."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3558,7 +3558,7 @@
   "id": "mifune",
   "name": "Mifune",
   "stars": 3,
-  "hp": 115,
+  "hp": 100,
   "atk": 11,
   "maxChakra": 9,
   "nature": {
@@ -3569,11 +3569,11 @@
    "name": "Iai Draw",
    "type": "Counter",
    "cost": 2,
-   "text": "+7 damage. Ignores Armor."
+   "text": "+6 damage. Ignores Armor."
   },
   "secretTechnique": {
    "name": "Iai: Swallow-Tail Slash",
-   "text": "22 damage + Stagger."
+   "text": "20 damage + Stagger."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3585,9 +3585,9 @@
   "id": "rasa",
   "name": "Rasa (Fourth Kazekage)",
   "stars": 4,
-  "hp": 125,
+  "hp": 110,
   "atk": 10,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Gold Dust",
    "text": "Every Grab win also Weakens 2."
@@ -3596,11 +3596,11 @@
    "name": "Gold Dust Wave",
    "type": "Grab",
    "cost": 2,
-   "text": "+6 damage and Lock Counter."
+   "text": "+5 damage and Lock Counter."
   },
   "secretTechnique": {
    "name": "Gold Dust Avalanche",
-   "text": "22 damage + Paralyze."
+   "text": "20 damage + Paralyze."
   },
   "fullChakra": {
    "kind": "chakraCharge",
@@ -3612,9 +3612,9 @@
   "id": "shisui",
   "name": "Shisui Uchiha",
   "stars": 4,
-  "hp": 115,
+  "hp": 100,
   "atk": 11,
-  "maxChakra": 12,
+  "maxChakra": 11,
   "nature": {
    "name": "Shisui of the Body Flicker",
    "text": "Whenever you tie, your next win deals +3. Immune to Genjutsu."
@@ -3623,11 +3623,11 @@
    "name": "Body Flicker Strike",
    "type": "Attack",
    "cost": 2,
-   "text": "+7 damage."
+   "text": "+6 damage."
   },
   "secretTechnique": {
    "name": "Kotoamatsukami",
-   "text": "Deals 16 damage. For the next 2 turns, the opponent can't pick the same action they picked this turn."
+   "text": "Deals 14 damage. For the next 2 turns, the opponent can't pick the same action they picked this turn."
   },
   "fullChakra": {
    "kind": "transformation",
@@ -3642,11 +3642,11 @@
     "name": "Susano'o Blade",
     "type": "Attack",
     "cost": 3,
-    "text": "+9 damage."
+    "text": "+8 damage."
    },
    "secretTechnique": {
     "name": "Susano'o: Divine Arrows",
-    "text": "32 damage that ignores Armor."
+    "text": "29 damage that ignores Armor."
    }
   }
  },
@@ -3654,7 +3654,7 @@
   "id": "shizune",
   "name": "Shizune",
   "stars": 2,
-  "hp": 85,
+  "hp": 75,
   "atk": 8,
   "maxChakra": 10,
   "nature": {
@@ -3669,7 +3669,7 @@
   },
   "secretTechnique": {
    "name": "Poison Mist",
-   "text": "14 damage + Poison 4 (2 turns)."
+   "text": "13 damage + Poison 4 (2 turns)."
   },
   "fullChakra": {
    "kind": "chakraCharge",
