@@ -56,7 +56,7 @@ function pick(id) {
 }
 
 function drawEditor() {
-  const k = KITS.find(x => x.id === cur), hasTf = !!ART[cur].tf, fc = k.fullChakra;
+  const k = KITS.find(x => x.id === cur), hasTf = false, fc = k.fullChakra || {};
   const tfLabel = fc.kind === 'transformation' ? fc.name : 'Transformation';
   $('#editor').innerHTML = `
     <div class="edHead"><h2>${esc(k.name)}</h2>

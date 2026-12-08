@@ -1,7 +1,7 @@
 {
   "name": "shinobi-vs",
   "version": "0.1.0",
-  "description": "Attack / Counter / Grab battler with the Naruto cast: Chakra, Special Jutsu, Secret Techniques and transformations",
+  "description": "Strike / Ninja Tool / Substitute battler with the Naruto cast: unique resources, Signature moves, Passives and Secret Techniques",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

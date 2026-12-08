@@ -6,8 +6,7 @@ const http = require('http');
 const { Server } = require('socket.io');
 const E = require('./src/engine');
 const AI = require('./src/ai');
-const { SHINOBI, BY_ID } = require('./src/kits');
-const KITS = require('./data/kits.json');
+const { SHINOBI, BY_ID, PUBLIC: KITS } = require('./src/kits');
 const ART = require('./data/art.json');
 const { view, actLabel, art } = require('./src/view');
 
@@ -23,8 +22,8 @@ app.get('/studio', (_, res) => res.sendFile(path.join(__dirname, 'public', 'stud
 
 const rooms = new Map();
 const newStats = () => ({ dealt: 0, hitTaken: 0, otherTaken: 0, healed: 0, biggest: 0, biggestWith: '', biggestTurn: 0, stDamage: 0,
-  wins: 0, losses: 0, clashes: 0, whiffs: 0, acts: { A: 0, C: 0, G: 0 }, skillUses: 0, skillWins: 0, stUses: 0, dodges: 0,
-  chakraGained: 0, chakraSpent: 0, streak: 0, bestStreak: 0, transformedOn: 0 });
+  wins: 0, losses: 0, clashes: 0, whiffs: 0, acts: { S: 0, T: 0, U: 0 }, skillUses: 0, skillWins: 0, stUses: 0,
+  chakraGained: 0, chakraSpent: 0, streak: 0, bestStreak: 0 });
 const code = () => { let c; do c = Math.random().toString(36).slice(2, 6).toUpperCase(); while (rooms.has(c)); return c; };
 const clampTiers = t => { let a = Math.max(1, Math.min(5, +t.min || 1)), b = Math.max(1, Math.min(5, +t.max || 5)); if (a > b) [a, b] = [b, a]; return { min: a, max: b }; };
 const allowed = (r, id) => BY_ID[id] && BY_ID[id].stars >= r.tiers.min && BY_ID[id].stars <= r.tiers.max;
@@ -57,7 +56,7 @@ function start(r) {
   r.game = E.newGame(BY_ID[r.picks[0]], BY_ID[r.picks[1]], (Math.random() * 2 ** 31) | 0);
   r.pending = [null, null]; r.rematch = [false, false]; r.reveal = null;
   r.game.stats = [newStats(), newStats()];
-  r.timeline = [{ turn: 0, hp: r.game.p.map(p => p.hp), chakra: [0, 0] }];
+  r.timeline = [{ turn: 0, hp: r.game.p.map(p => p.hp), chakra: r.game.p.map(p => p.chakra) }];
   const names = r.seats.map(x => x.name);
   r.log = [{ turn: 0, lines: [`Hajime! ${who(r.game, names, 0)} vs ${who(r.game, names, 1)}`] }];
   push(r);
@@ -66,21 +65,19 @@ function tryResolve(r) {
   const g = r.game;
   if (r.cpu && !r.pending[1]) r.pending[1] = AI.chooseActions(g)[1];
   if (!r.pending[0] || !r.pending[1]) return push(r);
-  const acts = r.pending.map(a => ({ kind: a.kind, type: a.type, ...(a.tf ? { tf: true } : {}), ...(a.slot ? { slot: a.slot } : {}) }));
+  const acts = r.pending.map(a => ({ kind: a.kind, type: a.type }));
   const turn = g.T, names = r.seats.map(s => s.name);
-  const before = { hp: g.p.map(p => Math.max(0, p.hp)), chakra: g.p.map(p => p.chakra), art: g.p.map(p => art(p)) };
-  const labels = acts.map((a, i) => actLabel(g.p[i], a));
+  const before = { hp: g.p.map(p => Math.max(0, p.hp)), chakra: g.p.map(p => p.chakra), res: g.p.map(p => p.res), art: g.p.map(p => art(p)) };
+  const labels = acts.map((a, i) => actLabel(g, i, a));
   g.events = []; g.announce = [];
-  labels.forEach((l, i) => g.events.push(`${who(g, names, i)} chose ${l.title}${l.sub && l.sub !== 'Basic' ? ` (${l.sub})` : ''}.`));
-  const spent = acts.map((a, i) => a.kind === 'skill' ? E.sjCost(g, g.p[i], g.p[1 - i], a.slot) : a.kind === 'st' ? E.RULES.ST_COST : a.kind === 'dodge' ? E.RULES.SUB_COST : a.tf ? g.p[i].chakra : 0);
+  labels.forEach((l, i) => g.events.push(`${who(g, names, i)} chose ${l.title} (${l.sub}).`));
+  const spent = acts.map((a, i) => a.kind === 'st' ? g.p[i].chakra : a.kind === 'basic' && a.type === 'U' ? E.subCost(g.p[i]) : 0);
   const out = E.resolve(g, acts);
   acts.forEach((a, i) => {
     const st = g.stats[i];
     if (a.kind === 'basic') st.acts[a.type]++;
-    if (a.kind === 'skill') { st.skillUses++; if (out.winner === i) st.skillWins++; }
+    if (a.kind === 'sig') { st.skillUses++; if (out.winner === i) st.skillWins++; }
     if (a.kind === 'st') st.stUses++;
-    if (a.kind === 'dodge') st.dodges++;
-    if (a.tf) st.transformedOn = turn;
     if (out.kind === 'win') { if (out.winner === i) { st.wins++; st.streak++; st.bestStreak = Math.max(st.bestStreak, st.streak); } else { st.losses++; st.streak = 0; } }
     else { st.streak = 0; if (out.kind === 'clash') st.clashes++; if (out.kind === 'whiff') st.whiffs++; }
     st.chakraSpent += spent[i]; st.chakraGained += Math.max(0, g.p[i].chakra - before.chakra[i] + spent[i]);
@@ -162,7 +159,7 @@ io.on('connection', sock => {
     if (!room || !room.game || room.game.over || !a) return;
     const i = seatOf(room, sock.id); if (i < 0 || room.pending[i]) return;
     if (a.turn !== room.game.T) return;
-    const want = { kind: a.kind, type: a.type, tf: !!a.tf, slot: +a.slot || 0 };
+    const want = { kind: a.kind, type: a.type };
     const legal = E.legalActions(room.game, i).find(l => E.sameAct(l, want));
     if (!legal) return sock.emit('err', 'You can’t do that this turn.');
     room.pending[i] = legal;

@@ -1,32 +1,34 @@
 # Shinobi VS
 
-A 1v1 rock-paper-scissors battler with the Naruto cast (the Shinobi Showdown roster, 109 shinobi). Each turn both players secretly pick **Attack**, **Counter** or **Grab**, their **Special Jutsu**, or their **Secret Technique**.
+A 1v1 rock-paper-scissors battler with the Naruto cast. Each turn both players secretly pick **Strike**, their **Ninja Tool**, their **Substitute**, their **Signature move** or their **Secret Technique**.
 
-- Attack beats Grab · Grab beats Counter · Counter beats Attack. A win deals your shinobi's **ATK**. Attack vs Attack is a clash: each side takes half the other's ATK.
-- **Chakra**: +1 per basic action, +1 per hit taken. Each shinobi's bar is a different size (8–14).
-- **Special Jutsu** (1–3 Chakra) wins and loses like its type, beats a basic action of the same type, and adds its bonus on a win.
-- **Secret Technique** (8 Chakra) lands no matter what unless the opponent **Substitutes** (Substitution Jutsu: a log takes the hit). Substitute costs 2 Chakra and loses to everything else.
-- **Full Chakra**: once per battle, tick Transform with a basic action. Shinobi with a transformation get its Nature, Special Jutsu, Secret Technique and ATK for 4 turns. Everyone else gets **Chakra Charge**: ×1.3 damage for 4 turns.
+- Strike beats Ninja Tool · Ninja Tool beats Substitute · Substitute beats Strike. A winning Strike or Ninja Tool deals the shinobi's **ATK**; a winning Substitute counterattacks for **1.5× ATK**. Strike vs Strike is a clash (each side takes half the other's ATK); matching Ninja Tools or Substitutes cancel out.
+- Every shinobi has their own Ninja Tool and Substitute (Kunai, Sand Shuriken, Log Substitution, Crow Clone…). Names and looks only: they all work the same.
+- **Chakra**: start with 2, +1 per Strike or Ninja Tool, +1 per hit taken. **Substitute costs Chakra**: 1, then 2, then 3… for each one in a row; it resets after a turn without one.
+- **Resource**: each shinobi has their own (Shadow Clones, Tomoe, Hundred Seal, Copy Stock, Gates, Sand, Shadow, Crows, Clay, Natural Energy), filled their own way.
+- **Signature move**: spends the resource. It counts as Strike, Ninja Tool or Substitute, beats a basic action of its own type, and has its own effect (some rewrite the matchup, like Chidori).
+- **Passive**: powers up one basic action.
+- **Secret Technique**: needs a full Chakra bar. It always hits; a Substitute halves it (Deidara's C4 Karura can't be halved). You get 1 Chakra back afterwards, so you can Substitute right after.
 - **Stars** (1–5) show how strong each shinobi is. The room host (or you, vs CPU) picks the star range allowed.
 - Win screen: **Shobu Ari!** (勝負あり). Draw: **Hikiwake!**
+
+Starter roster: Naruto, Sasuke, Sakura, Kakashi, Rock Lee, Gaara, Shikamaru, Itachi, Deidara, Jiraiya. The old 109-shinobi version is in the git history.
 
 ## Run it
 
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # CPU-vs-CPU smoke test for every shinobi
+npm test           # CPU-vs-CPU games for every pairing, with win rates
 ```
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `data/kits.json` | Every kit: stats, Nature, Special Jutsu, Secret Technique, full-Chakra mode (kept in sync with the kit sheet) |
-| `data/art.json` | Sprite paths per shinobi (base + transformation) |
+| `data/art.json` | Sprite paths per shinobi |
 | `src/engine.js` | Rules and turn resolution (`RULES` holds the global numbers) |
-| `src/parse.js` | Reads Special Jutsu / Secret Technique effect text into engine effects |
-| `src/kits.js` | Builds every kit; Natures and the few unique effects are written by hand here |
+| `src/kits.js` | Every kit: stats, Ninja Tool / Substitute names, resource, Signature, Passive, Secret Technique (text + effects) |
 | `src/ai.js` | CPU: one-turn lookahead solved as a zero-sum game |
 | `src/view.js` | What each player may see, action buttons, turn reveal |
 | `server.js` | Express + Socket.IO: CPU games, rooms, star-tier restrictions, rematches |

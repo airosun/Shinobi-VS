@@ -17,9 +17,9 @@
   <!-- Home -->
   <section id="home" class="screen">
     <div class="hero">
-      <div class="rps"><span class="A">Attack</span><i>beats</i><span class="G">Grab</span><i>beats</i><span class="C">Counter</span><i>beats</i><span class="A">Attack</span></div>
+      <div class="rps"><span class="S">Strike</span><i>beats</i><span class="T">Ninja Tool</span><i>beats</i><span class="U">Substitute</span><i>beats</i><span class="S">Strike</span></div>
       <h2>Read your opponent. Win the exchange.</h2>
-      <p>109 shinobi, from Part I genin to the Sage of Six Paths. Each has a Nature, a Special Jutsu, a Secret Technique and a full-Chakra transformation. Both players lock in at once, then the scrolls flip.</p>
+      <p>Every shinobi has their own resource, a Signature move that spends it, a Passive that powers up one basic action, and a Secret Technique for a full Chakra bar. Both players lock in at once, then the scrolls flip.</p>
     </div>
     <div class="homeCard scroll">
       <label class="nameField"><span>Your name</span><input id="name" maxlength="16" placeholder="Shinobi"></label>
@@ -30,10 +30,10 @@
       <div class="joinRow"><input id="code" maxlength="4" placeholder="ROOM CODE"><button id="joinBtn" class="ghost">Join room</button></div>
     </div>
     <div class="rulesStrip">
-      <div><b>ATK</b><span>damage for winning an exchange</span></div>
-      <div><b>1–3</b><span>Chakra per Special Jutsu: it beats a basic action of its own type</span></div>
-      <div><b>8</b><span>Chakra for a Secret Technique: unstoppable unless they Substitute</span></div>
-      <div><b>Full</b><span>Chakra to transform, or Chakra Charge, once per battle</span></div>
+      <div><b>ATK</b><span>damage for a winning Strike or Ninja Tool; a winning Substitute counters for 1.5×</span></div>
+      <div><b>1, 2, 3…</b><span>Chakra per Substitute: each one in a row costs 1 more</span></div>
+      <div><b>Own</b><span>resource per shinobi, spent on their Signature move</span></div>
+      <div><b>Full</b><span>Chakra for a Secret Technique: it always hits, a Substitute halves it</span></div>
     </div>
   </section>
 
@@ -45,7 +45,7 @@
       <button id="randomBtn" class="randomBtn">🎲 Random</button>
       <input id="search" placeholder="Search shinobi…">
       <select id="starFilter"><option value="">All stars</option><option value="1">★</option><option value="2">★★</option><option value="3">★★★</option><option value="4">★★★★</option><option value="5">★★★★★</option></select>
-      <select id="typeFilter"><option value="">All Jutsu types</option><option>Attack</option><option>Counter</option><option>Grab</option></select>
+      <select id="typeFilter"><option value="">All Signature types</option><option>Strike</option><option>Ninja Tool</option><option>Substitute</option></select>
     </div>
     <div id="grid"></div>
   </section>
@@ -66,9 +66,6 @@
         <div id="status"></div>
       </div>
       <div class="side" id="oppSide"></div>
-    </div>
-    <div id="tfPick" class="row center hidden">
-      <label class="tfToggle"><input type="checkbox" id="tfBox"> <b id="tfName">Transform</b> <small id="tfSub">spend all your Chakra with this turn's basic action (once per battle)</small></label>
     </div>
     <div id="actions"></div>
     <div id="after" class="row center hidden">
@@ -95,11 +92,12 @@
 
 <dialog id="how" class="scrollDlg">
   <h2>How to play</h2>
-  <p>Each turn, both players secretly pick an action. <b class="A">Attack</b> beats <b class="G">Grab</b>, <b class="G">Grab</b> beats <b class="C">Counter</b>, <b class="C">Counter</b> beats <b class="A">Attack</b>. Winning an exchange deals your shinobi's <b>ATK</b>. Attack vs Attack is a clash: each side takes half the other's ATK. Counter vs Counter or Grab vs Grab whiffs.</p>
-  <p>Basic actions and taking hits build <b>Chakra</b>. Each shinobi's bar is a different size. You can spend Chakra on your <b>Special Jutsu</b> (1–3 Chakra). It wins and loses like its type, beats a basic action of the same type, and adds its bonus on a win.</p>
-  <p>Or spend 8 Chakra on your <b>Secret Technique</b>, which lands no matter what unless your opponent <b>Substitutes</b>: a log takes the hit instead. Substitute costs 2 Chakra, is only offered when your opponent has 8+ Chakra, and loses to everything else. Run your Chakra dry and you can't Substitute.</p>
-  <p>With a <b>full</b> Chakra bar you can tick <b>Transform</b> alongside a basic action. Your shinobi takes on their transformation's Nature, Special Jutsu, Secret Technique and ATK for 4 turns. Shinobi without a transformation enter <b>Chakra Charge</b> instead: same kit, ×1.3 damage for 4 turns. It only works once per battle.</p>
-  <p><b>Nature</b> is your passive. <b>Genjutsu</b> switches it off for a turn and blocks your Special Jutsu and Secret Technique.</p>
+  <p>Each turn, both players secretly pick an action. <b class="S">Strike</b> beats <b class="T">Ninja Tool</b>, <b class="T">Ninja Tool</b> beats <b class="U">Substitute</b>, <b class="U">Substitute</b> beats <b class="S">Strike</b>. A winning Strike or Ninja Tool deals your shinobi's <b>ATK</b>; a winning Substitute counterattacks for <b>1.5× ATK</b>. Strike vs Strike is a clash: each side takes half the other's ATK. Matching Ninja Tools or Substitutes cancel out.</p>
+  <p>Every shinobi has their own Ninja Tool and Substitute (Kunai, Sand Shuriken, Log Substitution, Crow Clone…). The names and looks differ, but they all work the same way.</p>
+  <p><b>Chakra</b>: +1 for each Strike or Ninja Tool and +1 for each hit you take. Everyone starts with 2. <b>Substitute costs Chakra</b>: 1, then 2, then 3… for each one in a row. It goes back to 1 after a turn without a Substitute. Run dry and you can't Substitute.</p>
+  <p>Each shinobi has a unique <b>resource</b> (Shadow Clones, Gates, Sand, Clay…) that fills its own way. Spend it on their <b>Signature move</b>, which counts as Strike, Ninja Tool or Substitute, beats a basic action of its own type, and has its own effect.</p>
+  <p>With a <b>full</b> Chakra bar, use your <b>Secret Technique</b>. It always hits, no matter what your opponent picked, but a Substitute halves it. Afterwards you get 1 Chakra back, so you can Substitute straight away.</p>
+  <p>Each shinobi's <b>Passive</b> powers up one of their basic actions. That shows you the game they want to play, and tells your opponent what to look out for.</p>
   <button onclick="this.closest('dialog').close()">Got it</button>
 </dialog>
 

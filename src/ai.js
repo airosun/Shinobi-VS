@@ -2,19 +2,16 @@
 'use strict';
 const E = require('./engine');
 const CHAKRA_VALUE = 2.2;   // HP the CPU thinks 1 Chakra is worth
+const RES_VALUE = 1.5;      // HP per sixth of a full resource bar
 
 function score(p, o, g) {
-  const T = g.T;
-  let s = p.hp + CHAKRA_VALUE * p.chakra + 0.8 * p.charge - 0.8 * p.weaken;
+  let s = p.hp + CHAKRA_VALUE * p.chakra + RES_VALUE * p.res / Math.max(1, p.maxRes) * 6;
   for (const b of p.burns) s -= b.x * b.left;
-  if (E.active(p, 'stagger', T)) s -= 3;
-  if (E.active(p, 'paralyze', T)) s -= 2;
-  if (E.active(p, 'genjutsu', T)) s -= 4;
-  for (const k of ['lockA', 'lockC', 'lockG']) if (E.active(p, k, T)) s -= 3;
-  const ar = E.active(p, 'armor', T); if (ar) s += 0.8 * ar.v;
-  if (p.form) s += 9 * Math.max(0, p.form.until - T + 1);        // turns of transformation left
-  else if (!p.formUsed) s += 3;                                    // a transformation still in hand
-  if (p.mem.copySJ) s += 3;
+  for (const t of ['S', 'T', 'U']) if (E.locked(p, t, g.T)) s -= 3;
+  if (p.forced && p.forced.T >= g.T) s -= 4;
+  if (p.buff && p.buff.until >= g.T) s += 4 * (p.buff.until - g.T + 1);
+  if (p.chakra >= p.maxChakra) s += 6;                   // a Secret Technique in hand
+  s -= 0.8 * p.subStreak;                                // the next Substitute costs more
   return s;
 }
 function evaluate(g) {
