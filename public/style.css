@@ -310,3 +310,5 @@ dialog::backdrop { background: #000a; }
 .copied { font-size: 11px; color: #d9c2ff; margin-top: 2px; }
 .face.front .sigTag { font-size: 9px; letter-spacing: .12em; color: #d9c2ff; }
 .tag.Ninja { background: var(--T); }
+.res-youth { --res: #3ccf5a; } .res-byakugan { --res: #e6e2ff; } .res-scroll { --res: #f0c060; } .res-ash { --res: #a59a92; } .res-calorie { --res: #ff9f43; }
+.res-mind { --res: #ffd23f; } .res-illusion { --res: #e0457b; } .res-akamaru { --res: #f4efe6; } .res-lion { --res: #6aa8ff; } .res-bug { --res: #6b8f4e; }

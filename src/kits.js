@@ -2,7 +2,7 @@
 // Passive (boosts one basic action) and Secret Technique. Text is what players see; the hooks are what the engine runs.
 'use strict';
 const E = require('./engine');
-const { S, T, U, addRes, heal, burn, lock, force, gain, announce, ustat } = E;
+const { S, T, U, addRes, heal, burn, lock, force, gain, announce, ustat, drain, sealSig } = E;
 
 const basic = (c, t) => c.act && c.act.kind === 'basic' && c.act.type === t;
 const usedType = (c, t) => c.act && c.act.type === t && c.act.kind !== 'st';
@@ -10,7 +10,7 @@ const low = p => p.hp < p.maxHp / 2;
 
 const KITS = [
   {
-    id: 'naruto_ship', name: 'Naruto Uzumaki', stars: 4, hp: 150, atk: 11, chakra: 10,
+    id: 'naruto_ship', name: 'Naruto Uzumaki', hp: 150, atk: 11, chakra: 10,
     moves: { S: 'Strike', T: 'Kunai', U: 'Multi Shadow Clone Substitution' },
     res: { name: 'Shadow Clones', icon: 'clone', max: 3, text: '+1 each turn you use Strike (max 3).',
       gain: c => basic(c, S) ? 1 : 0 },
@@ -22,7 +22,7 @@ const KITS = [
     st: { name: 'Rasenshuriken', dmg: 34, text: '34 damage.' },
   },
   {
-    id: 'sasuke_ship', name: 'Sasuke Uchiha', stars: 4, hp: 140, atk: 12, chakra: 9,
+    id: 'sasuke_ship', name: 'Sasuke Uchiha', hp: 140, atk: 12, chakra: 9,
     moves: { S: 'Strike', T: 'Windmill Shuriken & Wire', U: 'Log Substitution' },
     res: { name: 'Tomoe', icon: 'tomoe', max: 3, text: '+1 each turn you take a hit (max 3).',
       gain: c => c.hit ? 1 : 0 },
@@ -33,7 +33,7 @@ const KITS = [
     st: { name: 'Kirin', dmg: 36, text: '36 damage.' },
   },
   {
-    id: 'sakura_shippuden', name: 'Sakura Haruno', stars: 3, hp: 150, atk: 11, chakra: 10,
+    id: 'sakura_shippuden', name: 'Sakura Haruno', hp: 150, atk: 11, chakra: 10,
     moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
     res: { name: 'Hundred Seal', icon: 'seal', max: 6, text: '+1 at the end of every turn (max 6).',
       gain: () => 1 },
@@ -46,7 +46,7 @@ const KITS = [
       dmg: c => { const n = c.me.res; c.me.res = 0; if (n) ustat(c.g, c.me, 'Seals poured into Cherry Blossom Impact', n); return 20 + 2 * n; } },
   },
   {
-    id: 'kakashi_ship', name: 'Kakashi Hatake', stars: 4, hp: 145, atk: 12, chakra: 10,
+    id: 'kakashi_ship', name: 'Kakashi Hatake', hp: 145, atk: 12, chakra: 10,
     moves: { S: 'Strike', T: 'Kunai', U: 'Lightning Clone' },
     res: { name: 'Copy Stock', icon: 'eye', max: 2, text: '+1 each time your opponent uses their Signature move (max 2).',
       gain: c => c.oppAct.kind === 'sig' ? 1 : 0 },
@@ -57,7 +57,7 @@ const KITS = [
     st: { name: 'Kamui', dmg: 32, text: '32 damage.' },
   },
   {
-    id: 'lee_ship', name: 'Rock Lee', stars: 3, hp: 150, atk: 12, chakra: 8,
+    id: 'lee_ship', name: 'Rock Lee', hp: 145, atk: 12, chakra: 8,
     moves: { S: 'Strike', T: 'Nunchaku', U: 'Afterimage Dodge' },
     res: { name: 'Gates', icon: 'gate', max: 8, text: '+1 each turn you use Strike (max 8). Each open Gate gives Strike wins +1. From 4 Gates on, take 1 damage per Gate past 3 every turn.',
       gain: c => basic(c, S) ? 1 : 0,
@@ -68,7 +68,7 @@ const KITS = [
     st: { name: 'Morning Peacock', text: '24 damage, +2 per open Gate.', dmg: c => 24 + 2 * c.me.res },
   },
   {
-    id: 'gaara_ship', name: 'Gaara', stars: 4, hp: 150, atk: 11, chakra: 10,
+    id: 'gaara_ship', name: 'Gaara', hp: 150, atk: 11, chakra: 10,
     moves: { S: 'Strike', T: 'Sand Shuriken', U: 'Sand Clone' },
     res: { name: 'Sand', icon: 'sand', max: 5, text: '+1 at the end of every turn (max 5).', gain: () => 1 },
     sig: { name: 'Sand Coffin', type: T, cost: 3, text: "Ninja Tool. +3 damage, and on a win the opponent can't Strike next turn.", bonus: 3,
@@ -78,7 +78,7 @@ const KITS = [
     st: { name: 'Sand Waterfall Funeral', dmg: 34, text: '34 damage.' },
   },
   {
-    id: 'shikamaru_ship', name: 'Shikamaru Nara', stars: 3, hp: 150, atk: 11, chakra: 9,
+    id: 'shikamaru_ship', name: 'Shikamaru Nara', hp: 155, atk: 11, chakra: 9,
     moves: { S: 'Strike', T: 'Chakra Blades', U: 'Log Substitution' },
     res: { name: 'Shadow', icon: 'shadow', max: 4, text: '+1 each turn you use a Ninja Tool (max 4).', gain: c => basic(c, T) ? 1 : 0 },
     sig: { name: 'Shadow Possession', type: T, cost: 2, text: 'Ninja Tool. +2 damage, and on a win the opponent must repeat the action they just lost with next turn.', bonus: 2,
@@ -87,7 +87,7 @@ const KITS = [
     st: { name: 'Shadow Neck Bind', dmg: 30, text: '30 damage.' },
   },
   {
-    id: 'itachi', name: 'Itachi Uchiha', stars: 5, hp: 130, atk: 12, chakra: 9,
+    id: 'itachi', name: 'Itachi Uchiha', hp: 130, atk: 12, chakra: 9,
     moves: { S: 'Strike', T: 'Shuriken', U: 'Crow Clone' },
     res: { name: 'Crows', icon: 'crow', max: 3, text: '+1 each turn you use Substitute (max 3).', gain: c => basic(c, U) ? 1 : 0 },
     sig: { name: 'Tsukuyomi', type: U, cost: 3, text: "Substitute-type (no Chakra cost). On a win, the opponent can't use the action they picked for 2 turns.",
@@ -97,7 +97,7 @@ const KITS = [
     st: { name: 'Amaterasu', text: '26 damage and Burn 4 for 3 turns.', dmg: 26, rider: c => burn(c.g, c.opp, 4, 3, c.me, 'Amaterasu') },
   },
   {
-    id: 'deidara', name: 'Deidara', stars: 4, hp: 145, atk: 11, chakra: 10,
+    id: 'deidara', name: 'Deidara', hp: 150, atk: 11, chakra: 10,
     moves: { S: 'Strike', T: 'Clay Spiders', U: 'Clay Clone' },
     res: { name: 'Clay', icon: 'clay', max: 5, start: 5, text: 'Starts full (5). +1 each turn you use Substitute.', gain: c => basic(c, U) ? 1 : 0 },
     sig: { name: 'C1 Birds', type: T, cost: 2, text: 'Ninja Tool. +6 damage. If it loses, the birds still explode for 4.', bonus: 6,
@@ -107,7 +107,7 @@ const KITS = [
     st: { name: 'C4 Karura', dmg: 32, unhalvable: true, text: "32 damage. Microscopic bombs: Substitute can't halve it." },
   },
   {
-    id: 'jiraiya', name: 'Jiraiya', stars: 5, hp: 150, atk: 11, chakra: 10,
+    id: 'jiraiya', name: 'Jiraiya', hp: 150, atk: 11, chakra: 10,
     moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
     res: { name: 'Natural Energy', icon: 'toad', max: 6, text: "+2 at the end of each turn you weren't hit (max 6).", gain: c => c.hit ? 0 : 2 },
     sig: { name: 'Sage Mode', type: S, cost: 6, text: 'Strike. Enter Sage Mode for 3 turns (this one included): every win deals +4.',
@@ -115,12 +115,117 @@ const KITS = [
     passive: { name: 'Toad Summons', boosts: T, text: 'Kunai wins also heal 4.', onWin: c => { if (usedType(c, T)) heal(c.g, c.me, 4, 'Toad Summons'); } },
     st: { name: 'Toad Oil Flame Bullet', text: '30 damage and Burn 3 for 2 turns.', dmg: 30, rider: c => burn(c.g, c.opp, 3, 2, c.me, 'Toad Oil Flame Bullet') },
   },
+  // ---------- batch 2 ----------
+  {
+    id: 'guy', name: 'Might Guy', hp: 140, atk: 11, chakra: 9,
+    moves: { S: 'Strike', T: 'Nunchaku', U: 'Log Substitution' },
+    res: { name: 'Youth', icon: 'youth', max: 4, text: '+1 each turn you win an exchange (max 4).', gain: c => c.res === 'win' ? 1 : 0 },
+    sig: { name: 'Evening Elephant', type: S, cost: 3, safeFrom: [U],
+      text: "Strike that Substitute can't beat (it just cancels out). +5 damage.", bonus: 5 },
+    passive: { name: 'Taijutsu Master', boosts: S, text: 'In a Strike clash you deal your full ATK instead of half.', clashFull: true },
+    st: { name: 'Night Guy', text: '42 damage. Opening the Gate of Death costs you 10 HP.', dmg: 42,
+      rider: c => E.selfDmg(c.g, c.me, 10, 'Gate of Death') },
+  },
+  {
+    id: 'neji_ship', name: 'Neji Hyuga', hp: 145, atk: 11, chakra: 9,
+    moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
+    res: { name: 'Byakugan', icon: 'byakugan', max: 4, text: '+1 each turn your opponent uses Substitute (max 4).',
+      gain: c => c.oppAct.kind !== 'st' && c.oppAct.type === U ? 1 : 0 },
+    sig: { name: 'Vacuum Palm', type: T, cost: 2, text: 'Ninja Tool. +3 damage and the opponent loses 2 Chakra.', bonus: 3,
+      onWin: c => drain(c.g, c.opp, 2, 'Vacuum Palm') },
+    passive: { name: 'Gentle Fist', boosts: S, text: 'Strike wins make the opponent lose 1 Chakra.',
+      onWin: c => { if (usedType(c, S) && drain(c.g, c.opp, 1, 'Gentle Fist')) ustat(c.g, c.me, 'Chakra sealed by Gentle Fist'); } },
+    st: { name: 'Eight Trigrams Sixty-Four Palms', text: '30 damage and the opponent loses 4 Chakra.', dmg: 30,
+      rider: c => drain(c.g, c.opp, 4, 'Sixty-Four Palms') },
+  },
+  {
+    id: 'tenten_ship', name: 'Tenten', hp: 140, atk: 12, chakra: 9,
+    moves: { S: 'Strike', T: 'Shuriken Volley', U: 'Log Substitution' },
+    res: { name: 'Weapon Scrolls', icon: 'scroll', max: 5, text: '+1 each turn you use a Ninja Tool (max 5).', gain: c => basic(c, E.T) ? 1 : 0 },
+    sig: { name: 'Rising Twin Dragons', type: T, cost: 3, text: 'Ninja Tool. +8 damage.', bonus: 8 },
+    passive: { name: 'Weapon Mistress', boosts: T, text: "Your Ninja Tool beats the opponent's basic Ninja Tool instead of cancelling out.", prio: T },
+    st: { name: 'Banana Fan: Coil of Fire', text: '28 damage and Burn 3 for 2 turns.', dmg: 28, rider: c => burn(c.g, c.opp, 3, 2, c.me, 'Coil of Fire') },
+  },
+  {
+    id: 'asuma', name: 'Asuma Sarutobi', hp: 145, atk: 11, chakra: 10,
+    moves: { S: 'Strike', T: 'Chakra Blades', U: 'Log Substitution' },
+    res: { name: 'Ash', icon: 'ash', max: 4, text: '+1 each turn you use Strike (max 4).', gain: c => basic(c, S) ? 1 : 0 },
+    sig: { name: 'Ash Cloud', type: T, cost: 3, text: 'Ninja Tool. +2 damage, and on a win Burn 3 for 3 turns.', bonus: 2,
+      onWin: c => burn(c.g, c.opp, 3, 3, c.me, 'Ash Cloud') },
+    passive: { name: 'Flying Swallow', boosts: S, text: 'Strike wins deal +2, and your Strike clashes deal +2.',
+      winBonus: c => usedType(c, S) ? 2 : 0, clashBonus: 2 },
+    st: { name: 'Wind Blade Spiral', dmg: 34, text: '34 damage.' },
+  },
+  {
+    id: 'choji_ship', name: 'Choji Akimichi', hp: 155, atk: 11, chakra: 10,
+    moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
+    res: { name: 'Calories', icon: 'calorie', max: 6, text: '+1 each turn you use Strike and +1 each turn you take a hit (max 6).',
+      gain: c => (basic(c, S) ? 1 : 0) + (c.hit ? 1 : 0) },
+    sig: { name: 'Human Boulder', type: S, cost: 3, loseReduce: 6, text: 'Strike. +6 damage. If it loses, you take 6 less.', bonus: 6 },
+    passive: { name: 'Partial Expansion', boosts: S, text: 'Strike wins deal +1 for every 2 Calories stored.',
+      winBonus: c => usedType(c, S) ? Math.floor(c.me.res / 2) : 0 },
+    st: { name: 'Butterfly Bullet Bombing', text: '36 damage. Burning that much chakra costs you 8 HP.', dmg: 36,
+      rider: c => E.selfDmg(c.g, c.me, 8, 'Butterfly Mode') },
+  },
+  {
+    id: 'ino_ship', name: 'Ino Yamanaka', hp: 145, atk: 11, chakra: 9,
+    moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
+    res: { name: 'Mind Focus', icon: 'mind', max: 4, text: '+1 each turn you use a Ninja Tool or Substitute (max 4).',
+      gain: c => basic(c, E.T) || basic(c, U) ? 1 : 0 },
+    sig: { name: 'Mind Body Switch', type: U, cost: 2, text: "Substitute-type (no Chakra cost). On a win, the opponent can't use their Signature move for 2 turns.",
+      onWin: c => sealSig(c.g, c.opp, 2, 'Mind Body Switch') },
+    passive: { name: 'Poison Flowers', boosts: T, text: 'Ninja Tool wins also Poison 3 for 2 turns.',
+      onWin: c => { if (usedType(c, E.T)) burn(c.g, c.opp, 3, 2, c.me, 'Poison Flowers', 'poison'); } },
+    st: { name: 'Mind Destruction', text: '28 damage and the opponent loses all of their resource.', dmg: 28,
+      rider: c => { if (c.opp.res) { const n = c.opp.res; c.opp.res = 0; E.emit(c.g, `${E.nameOf(c.opp)} loses all ${n} ${c.opp.f.res.name} (Mind Destruction).`); } } },
+  },
+  {
+    id: 'kurenai', name: 'Kurenai Yuhi', hp: 145, atk: 11, chakra: 9,
+    moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
+    res: { name: 'Illusion', icon: 'illusion', max: 4, text: '+1 each turn your opponent uses Strike (max 4).',
+      gain: c => c.oppAct.kind !== 'st' && c.oppAct.type === S ? 1 : 0 },
+    sig: { name: 'Demonic Illusion: Hell Viewing', type: U, cost: 3, text: "Substitute-type (no Chakra cost). +4 damage, and on a win the opponent can't Strike next turn.", bonus: 4,
+      onWin: c => lock(c.g, c.opp, S, 1, 'Hell Viewing') },
+    passive: { name: 'Genjutsu Mastery', boosts: U, text: "Substitute wins make the opponent's next Substitute cost 1 more Chakra.",
+      onWin: c => { if (usedType(c, U)) { c.opp.subStreak++; E.emit(c.g, `${E.nameOf(c.opp)}'s next ${c.opp.f.moves.U} costs 1 more Chakra (Genjutsu Mastery).`); } } },
+    st: { name: 'Tree Binding Death', text: "30 damage, and the opponent can't Substitute next turn.", dmg: 30, rider: c => lock(c.g, c.opp, U, 1, 'Tree Binding Death') },
+  },
+  {
+    id: 'kiba_ship', name: 'Kiba Inuzuka', hp: 135, atk: 11, chakra: 9,
+    moves: { S: 'Strike', T: 'Smoke Bomb', U: 'Log Substitution' },
+    res: { name: 'Akamaru', icon: 'akamaru', max: 4, text: '+1 at the end of every turn (max 4).', gain: () => 1 },
+    sig: { name: 'Fang Over Fang', type: S, cost: 4, text: 'Strike. +5 damage. If it loses, Akamaru still bites for 4.', bonus: 5,
+      onLose: c => { E.emit(c.g, 'Akamaru bites anyway!'); E.selfDmg(c.g, c.opp, 4, 'Akamaru', c.me); } },
+    passive: { name: 'Beast Mimicry', boosts: S, text: 'Strike wins deal +2, or +4 if you also won last turn.',
+      winBonus: c => { if (!usedType(c, S)) return 0; const h = c.me.hist[c.me.hist.length - 1]; return h && h.res === 'win' ? 4 : 2; } },
+    st: { name: 'Fang Wolf Fang', dmg: 34, text: '34 damage.' },
+  },
+  {
+    id: 'hinata_ship', name: 'Hinata Hyuga', hp: 135, atk: 11, chakra: 9,
+    moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
+    res: { name: 'Lion Chakra', icon: 'lion', max: 4, text: '+1 each turn you use Strike or Substitute (max 4).',
+      gain: c => basic(c, S) || basic(c, U) ? 1 : 0 },
+    sig: { name: 'Protective Sixty-Four Palms', type: U, cost: 3, loseHalf: true,
+      text: 'Substitute-type (no Chakra cost). +4 damage on a win; if it loses, you take half damage.', bonus: 4 },
+    passive: { name: 'Byakugan', boosts: U, text: 'Your Substitutes cost 1 less Chakra (never less than 1).', subDiscount: 1 },
+    st: { name: 'Twin Lion Fists', text: '32 damage and the opponent loses 2 Chakra.', dmg: 32, rider: c => drain(c.g, c.opp, 2, 'Twin Lion Fists') },
+  },
+  {
+    id: 'shino_ship', name: 'Shino Aburame', hp: 140, atk: 11, chakra: 9,
+    moves: { S: 'Strike', T: 'Kunai', U: 'Insect Clone' },
+    res: { name: 'Kikaichū', icon: 'bug', max: 4, text: '+1 at the end of every turn (max 4).', gain: () => 1 },
+    sig: { name: 'Parasitic Swarm', type: T, cost: 4, text: 'Ninja Tool. +3 damage, and on a win the insects deal 3 for 3 turns.', bonus: 3,
+      onWin: c => burn(c.g, c.opp, 3, 3, c.me, 'Parasitic Swarm', 'insects') },
+    passive: { name: 'Chakra-Eating Bugs', boosts: U, text: 'Substitute wins make the opponent lose 2 Chakra.',
+      onWin: c => { if (usedType(c, U)) drain(c.g, c.opp, 2, 'Chakra-Eating Bugs'); } },
+    st: { name: 'Insect Sphere', text: '30 damage and the opponent loses 3 Chakra.', dmg: 30, rider: c => drain(c.g, c.opp, 3, 'Insect Sphere') },
+  },
 ];
 
 // what the client sees (no functions)
 const TYPE_NAME = { S: 'Strike', T: 'Ninja Tool', U: 'Substitute' };
 const publicKit = k => ({
-  id: k.id, name: k.name, stars: k.stars, hp: k.hp, atk: k.atk, maxChakra: k.chakra, moves: k.moves,
+  id: k.id, name: k.name, hp: k.hp, atk: k.atk, maxChakra: k.chakra, moves: k.moves,
   resource: { name: k.res.name, icon: k.res.icon, max: k.res.max, start: k.res.start || 0, text: k.res.text },
   signature: { name: k.sig.name, type: TYPE_NAME[k.sig.type], cost: k.sig.cost, spendAll: !!k.sig.spendAll, copy: !!k.sig.copy, text: k.sig.text },
   passive: { name: k.passive.name, boosts: TYPE_NAME[k.passive.boosts], text: k.passive.text },

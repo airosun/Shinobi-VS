@@ -34,7 +34,7 @@ function ustat(g, p, key, n = 1) { const st = stat(g, p); if (!st || !n) return;
 function makePlayer(f) {
   const r = f.res;
   return { f, hp: f.hp, maxHp: f.hp, chakra: RULES.START_CHAKRA, maxChakra: f.chakra, res: r.start || 0, maxRes: r.max,
-    subStreak: 0, locks: {}, forced: null, burns: [], buff: null, mem: {}, hist: [], dmgTurn: 0, hitTurn: false };
+    subStreak: 0, sigLock: 0, locks: {}, forced: null, burns: [], buff: null, mem: {}, hist: [], dmgTurn: 0, hitTurn: false };
 }
 function clonePlayer(p) {
   return { ...p, locks: { ...p.locks }, forced: p.forced && { ...p.forced }, burns: p.burns.map(b => ({ ...b })), buff: p.buff && { ...p.buff },
@@ -66,9 +66,20 @@ function selfDmg(g, p, n, why, owner) {
   if (owner && owner !== p) ustat(g, owner, `${why} damage dealt`, n); else ustat(g, p, `${why} taken`, n);
   emit(g, `${nameOf(p)} takes ${n} damage (${why}).`);
 }
-function burn(g, p, x, turns, owner, why) {
-  p.burns.push({ x, left: turns, start: g.T + 1, by: g.p.indexOf(owner) });
-  emit(g, `${nameOf(p)} is Burned: ${x} damage at the end of the next ${turns > 1 ? turns + ' turns' : 'turn'}${why ? ` (${why})` : ''}.`);
+const DOT = { burn: ['Burned', 'Burn'], poison: ['Poisoned', 'Poison'], insects: ['infested', 'Insects'] };
+function burn(g, p, x, turns, owner, why, kind = 'burn') {
+  p.burns.push({ x, left: turns, start: g.T + 1, by: g.p.indexOf(owner), kind });
+  emit(g, `${nameOf(p)} is ${DOT[kind][0]}: ${x} damage at the end of the next ${turns > 1 ? turns + ' turns' : 'turn'}${why ? ` (${why})` : ''}.`);
+}
+function drain(g, p, n, why) {
+  const t = Math.min(n, p.chakra); if (!t) return 0; p.chakra -= t;
+  emit(g, `${nameOf(p)} loses ${t} Chakra${why ? ` (${why})` : ''}.`);
+  return t;
+}
+// sealed: can't use their Signature move for N turns, starting next turn
+function sealSig(g, p, turns, why) {
+  p.sigLock = Math.max(p.sigLock || 0, g.T + turns);
+  emit(g, `${nameOf(p)} can't use ${p.f.sig.name} for ${turns > 1 ? turns + ' turns' : 'next turn'}${why ? ` (${why})` : ''}.`);
 }
 // lock: can't pick any action of that type (basic or Signature) for N turns, starting next turn
 function lock(g, p, type, turns, why) {
@@ -81,7 +92,7 @@ function force(g, p, type, why) {
   emit(g, `${nameOf(p)} is forced to use ${TYPE[type]} again next turn${why ? ` (${why})` : ''}.`);
 }
 const locked = (p, type, T_) => (p.locks[type] || 0) >= T_;
-const subCost = p => RULES.SUB_COST_START + p.subStreak;
+const subCost = p => Math.max(1, RULES.SUB_COST_START + p.subStreak - (p.f.passive.subDiscount || 0));
 
 // ---------- actions ----------
 // { kind: 'basic', type: S|T|U } · { kind: 'sig', type } · { kind: 'st', type: 'ST' }
@@ -92,13 +103,14 @@ function sigOf(p, o) {
 }
 // a copied Signature keeps its type, matchups and effects; anything that scaled with the owner's resource uses copyBonus
 function copyOf(s) {
-  return { name: s.name, type: s.type, beats: s.beats, losesTo: s.losesTo, text: s.text, copied: true,
+  return { name: s.name, type: s.type, beats: s.beats, losesTo: s.losesTo, safeFrom: s.safeFrom, loseReduce: s.loseReduce, loseHalf: s.loseHalf, text: s.text, copied: true,
     bonus: s.copyBonus !== undefined ? s.copyBonus : s.bonus, onUse: s.copyOnUse || (s.spendAll ? null : s.onUse), onWin: s.onWin, onLose: s.onLose };
 }
 function sigCost(p) { return p.f.sig.cost; }
 function sigReady(g, p, o) {
   const s = p.f.sig;
   if (p.res < s.cost) return `Needs ${s.cost} ${p.f.res.name}`;
+  if ((p.sigLock || 0) >= g.T) return 'Sealed';
   if (s.copy && (!o || o.f.sig.copy)) return 'Nothing to copy';
   return null;
 }
@@ -125,7 +137,8 @@ function beats(x, xs, y, ys) {
   if (ys && ys.losesTo && ys.losesTo.includes(x.type)) return true;
   if (xs && xs.losesTo && xs.losesTo.includes(y.type)) return false;
   if (ys && ys.beats && ys.beats.includes(x.type)) return false;     // an explicit matchup beats the default one
-  if (x.type === y.type) return x.kind === 'sig' && y.kind !== 'sig';
+  if (ys && ys.safeFrom && ys.safeFrom.includes(x.type)) return false; // e.g. Evening Elephant can't be beaten by Substitute
+  if (x.type === y.type) return (x.kind === 'sig' && y.kind !== 'sig') || (x.kind === 'basic' && y.kind === 'basic' && !!x.prio && !y.prio);
   const list = xs && xs.beats ? xs.beats : [BEATS[x.type]];
   return list.includes(y.type);
 }
@@ -143,7 +156,11 @@ function hit(g, att, def, o) {
     if (pa.winBonus) add(pa.name, pa.winBonus(c) || 0);
     if (att.buff && att.buff.until >= g.T) add(att.buff.name, att.buff.bonus);
   }
+  if (o.clash && att.f.passive.clashFull) add(att.f.passive.name, att.f.atk - d);
+  if (o.clash && att.f.passive.clashBonus) add(att.f.passive.name, att.f.passive.clashBonus);
   if (o.clash && def.f.passive.clashImmune) { parts.push(`blocked by ${def.f.passive.name}`); d = 0; }
+  if (o.win && o.dSig && o.dSig.loseReduce) { const v = Math.min(Math.max(0, d), o.dSig.loseReduce); if (v) { d -= v; parts.push(`−${v} ${o.dSig.name}`); } }
+  if (o.win && o.dSig && o.dSig.loseHalf) { const v = Math.floor(Math.max(0, d) / 2); if (v) { d -= v; parts.push(`−${v} ${o.dSig.name}`); } }
   if (o.win && def.f.passive.takeMod) { const b = d; d = def.f.passive.takeMod({ g, me: def, opp: att, act: o.dAct, oppAct: o.aAct }, d); if (d !== b) parts.push(`−${b - d} ${def.f.passive.name}`); }
   if (o.st && o.halved) { const b = d; d = Math.floor(d * RULES.ST_SUB_MULT); parts.push(`halved by Substitution (−${b - d})`); }
   d = Math.max(0, Math.round(d));
@@ -165,6 +182,7 @@ function resolve(g, acts) {
   const Tn = g.T, P = g.p, res = ['tie', 'tie'];
   acts = acts.map(a => ({ ...a }));
   const sigs = [0, 1].map(i => acts[i].kind === 'sig' ? sigOf(P[i], P[1 - i]) : null);
+  for (let i = 0; i < 2; i++) if (acts[i].kind === 'basic' && P[i].f.passive.prio === acts[i].type) acts[i].prio = true;
   for (let i = 0; i < 2; i++) { P[i].dmgTurn = 0; P[i].hitTurn = false; }
   // ---- pay costs ----
   for (let i = 0; i < 2; i++) {
@@ -210,7 +228,7 @@ function resolve(g, acts) {
     emit(g, `${actName(W, wa, L)} beats ${actName(L, la, W)}: ${nameOf(W)} wins the exchange.`);
     const cW = { g, me: W, opp: L, act: wa, oppAct: la, T: Tn }, cL = { g, me: L, opp: W, act: la, oppAct: wa, T: Tn };
     const base = wa.type === U ? Math.ceil(W.f.atk * RULES.SUB_MULT) : W.f.atk;
-    hit(g, W, L, { base, win: true, aAct: wa, dAct: la, sig: ws, label: actName(W, wa, L) });
+    hit(g, W, L, { base, win: true, aAct: wa, dAct: la, sig: ws, dSig: ls, label: actName(W, wa, L) });
     if (ws && ws.onWin) ws.onWin(cW);
     if (ls && ls.onLose) ls.onLose(cL);
     if (W.f.passive.onWin) W.f.passive.onWin(cW);
@@ -229,7 +247,7 @@ function resolve(g, acts) {
   // ---- end of turn ----
   for (let i = 0; i < 2; i++) {
     const p = P[i];
-    for (const b of p.burns) if (b.start <= Tn && b.left > 0 && p.hp > 0) { selfDmg(g, p, b.x, 'Burn', b.by >= 0 ? P[b.by] : null); b.left--; }
+    for (const b of p.burns) if (b.start <= Tn && b.left > 0 && p.hp > 0) { selfDmg(g, p, b.x, DOT[b.kind || 'burn'][1], b.by >= 0 ? P[b.by] : null); b.left--; }
     p.burns = p.burns.filter(b => b.left > 0);
   }
   for (let i = 0; i < 2; i++) {
@@ -248,5 +266,5 @@ function resolve(g, acts) {
   return { winner, kind };
 }
 
-module.exports = { copyOf, RULES, S, T, U, BEATS, TYPE, makeRng, emit, announce, nameOf, ustat, gain, addRes, heal, selfDmg, burn, lock, force, locked, subCost,
+module.exports = { copyOf, drain, sealSig, DOT, RULES, S, T, U, BEATS, TYPE, makeRng, emit, announce, nameOf, ustat, gain, addRes, heal, selfDmg, burn, lock, force, locked, subCost,
   sigOf, sigCost, sigReady, sigType, newGame, cloneGame, legalActions, sameAct, beats, hit, actName, resolve };

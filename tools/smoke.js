@@ -20,5 +20,5 @@ for (const a of SHINOBI) for (const b of SHINOBI) for (let k = 0; k < N; k++) {
 }
 const pg = x => (x / games).toFixed(2);
 console.log(`${games} games, avg ${(turns / games).toFixed(1)} turns, per game: ${pg(sts)} Secret Techniques, ${pg(sigs)} Signatures, ${pg(subs)} Substitutes, ${errors} errors`);
-for (const s of SHINOBI) console.log(`  ${s.name.padEnd(16)} ${s.stars}★  ${(100 * rec[s.id][0] / rec[s.id][1]).toFixed(0)}%`);
+for (const s of SHINOBI) console.log(`  ${s.name.padEnd(18)} ${(100 * rec[s.id][0] / rec[s.id][1]).toFixed(0)}%`);
 if (errors) process.exit(1);

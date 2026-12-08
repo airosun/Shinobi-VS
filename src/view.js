@@ -8,10 +8,12 @@ function art(p) { const a = ART[p.f.id] || {}; return { img: a.front, v: 'base' 
 
 function effectList(p, g) {
   const Tn = g.T, out = [];
-  if (p.burns.length) {
-    const total = p.burns.reduce((a, b) => a + b.x * b.left, 0), per = p.burns.reduce((a, b) => a + b.x, 0);
-    out.push({ id: 'burn', debuff: true, n: per, tip: `Burn: ${p.burns.map(b => `${b.x} × ${b.left} turn${b.left > 1 ? 's' : ''}`).join(', ')} (${total} total)` });
+  for (const kind of Object.keys(E.DOT)) {
+    const bs = p.burns.filter(b => (b.kind || 'burn') === kind); if (!bs.length) continue;
+    const total = bs.reduce((a, b) => a + b.x * b.left, 0), per = bs.reduce((a, b) => a + b.x, 0);
+    out.push({ id: kind, debuff: true, n: per, tip: `${E.DOT[kind][1]}: ${bs.map(b => `${b.x} × ${b.left} turn${b.left > 1 ? 's' : ''}`).join(', ')} (${total} total)` });
   }
+  if ((p.sigLock || 0) >= Tn) out.push({ id: 'sealed', debuff: true, tip: `Mind Body Switch: can't use ${p.f.sig.name}${p.sigLock > Tn ? ` for ${p.sigLock - Tn + 1} turns` : ' this turn'}` });
   for (const t of ['S', 'T', 'U']) if (E.locked(p, t, Tn)) {
     const left = p.locks[t] - Tn + 1;
     out.push({ id: 'lock', debuff: true, n: TYPE[t][0], tip: `Can't use ${TYPE[t]}${left > 1 ? ` for ${left} turns` : ' this turn'}` });
@@ -24,7 +26,7 @@ function effectList(p, g) {
 function side(g, i) {
   const p = g.p[i], o = g.p[1 - i], f = p.f, s = E.sigOf(p, o);
   return {
-    id: f.id, name: f.name, stars: f.stars, art: art(p), hp: Math.max(0, p.hp), maxHp: p.maxHp, atk: f.atk,
+    id: f.id, name: f.name, art: art(p), hp: Math.max(0, p.hp), maxHp: p.maxHp, atk: f.atk,
     chakra: p.chakra, maxChakra: p.maxChakra, stReady: p.chakra >= p.maxChakra,
     res: { name: f.res.name, icon: f.res.icon, n: p.res, max: p.maxRes },
     subCost: E.subCost(p), subStreak: p.subStreak, moves: f.moves,

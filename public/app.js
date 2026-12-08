@@ -6,14 +6,13 @@ const socket = io({ auth: { pid: PID }, reconnectionDelayMax: 3000 });
 const $ = s => document.querySelector(s);
 const TYPE = { S: 'Strike', T: 'Ninja Tool', U: 'Substitute', ST: 'Secret Technique' };
 const wait = ms => new Promise(r => setTimeout(r, ms));
-let KITS = [], BY = {}, ART = {}, PORT = {}, myPick = null, tiers = { min: 1, max: 5 }, isHost = true;
+let KITS = [], BY = {}, ART = {}, PORT = {}, myPick = null;
 let shown = null, lastStats = null, animating = false, queued = null, lastAnimTurn = 0, logTurnsShown = 0, hajime = false;
 
 const screens = ['home', 'select', 'battle'];
 const show = id => { const was = $('#' + id).classList.contains('hidden'); screens.forEach(s => $('#' + s).classList.toggle('hidden', s !== id)); if (was) window.scrollTo(0, 0); };
 const nameVal = () => $('#name').value.trim() || 'Shinobi';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const stars = n => `<span class="stars s${n}">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
 const typeTag = t => `<span class="tag ${t}">${t}</span>`;
 // a sprite with a fallback (a transformation whose art hasn't been added yet shows the base sprite)
 // portrait framing from the Portrait Studio: zoom + focus per shinobi, per variant (base / tf), per place it's shown
@@ -32,7 +31,7 @@ $('#createBtn').onclick = () => socket.emit('create', { name: nameVal() });
 $('#joinBtn').onclick = () => socket.emit('join', { name: nameVal(), code: $('#code').value });
 $('#howBtn').onclick = () => $('#how').showModal();
 $('#randomBtn').onclick = () => { myPick = 'random'; socket.emit('pick', { random: true }); renderGrid(); };
-$('#search').oninput = renderGrid; $('#typeFilter').onchange = renderGrid; $('#starFilter').onchange = renderGrid;
+$('#search').oninput = renderGrid; $('#typeFilter').onchange = renderGrid;
 $('#statsBtn').onclick = () => { if (lastStats) { renderStats(lastStats); $('#statsDlg').showModal(); } };
 $('#rematchBtn').onclick = () => socket.emit('rematch');
 $('#newBtn').onclick = () => { myPick = null; socket.emit('newShinobi'); };
@@ -56,7 +55,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#logBox
 function resetBattle() { shown = null; queued = null; animating = false; lastAnimTurn = 0; logTurnsShown = 0; hajime = false; $('#log').innerHTML = ''; }
 
 // ---------- shinobi select ----------
-const inTier = k => k.stars >= tiers.min && k.stars <= tiers.max;
 function kitBlock(k) {
   const sg = k.signature, r = k.resource;
   return `<div class="kit">
@@ -69,17 +67,16 @@ function kitBlock(k) {
 }
 function renderGrid() {
   $('#randomBtn').classList.toggle('picked', myPick === 'random');
-  const q = $('#search').value.toLowerCase(), t = $('#typeFilter').value, s = +$('#starFilter').value;
-  const list = KITS.filter(k => (!q || k.name.toLowerCase().includes(q) || k.passive.name.toLowerCase().includes(q) || k.signature.name.toLowerCase().includes(q)) && (!t || k.signature.type === t) && (!s || k.stars === s));
+  const q = $('#search').value.toLowerCase(), t = $('#typeFilter').value;
+  const list = KITS.filter(k => (!q || k.name.toLowerCase().includes(q) || k.passive.name.toLowerCase().includes(q) || k.signature.name.toLowerCase().includes(q)) && (!t || k.signature.type === t));
   $('#grid').innerHTML = list.map(k => `
-    <div class="card scroll ${myPick === k.id ? 'picked' : ''} ${inTier(k) ? '' : 'out'}" data-id="${k.id}">
+    <div class="card scroll ${myPick === k.id ? 'picked' : ''}" data-id="${k.id}">
       <div class="cardTop"><div class="sprite">${ART[k.id] ? spr(ART[k.id].front, null, 'pimg', frame(k.id, 'base', 'card')) : ''}</div>
-        <div class="cardHead"><h3>${esc(k.name)}</h3>${stars(k.stars)}
+        <div class="cardHead"><h3>${esc(k.name)}</h3>
           <div class="statline"><span><b>${k.hp}</b> HP</span><span><b>${k.atk}</b> ATK</span><span><b>${k.maxChakra}</b> Chakra</span></div></div></div>
       ${kitBlock(k)}
     </div>`).join('') || '<div class="empty">No shinobi match.</div>';
   document.querySelectorAll('#grid .card').forEach(c => c.onclick = () => {
-    if (c.classList.contains('out')) return alert(`Outside this room's star range (${tiers.min}★–${tiers.max}★).`);
     confirmPick(c.dataset.id);
   });
 }
@@ -87,7 +84,7 @@ function confirmPick(id) {
   const k = BY[id], a = ART[id];
   let m = $('#confirm'); if (!m) { m = document.createElement('div'); m.id = 'confirm'; document.body.appendChild(m); }
   m.innerHTML = `<div class="cpanel scroll">
-    <div class="chead"><div><h2>${esc(k.name)}</h2>${stars(k.stars)}</div><button class="ghost" id="cClose">✕</button></div>
+    <div class="chead"><div><h2>${esc(k.name)}</h2></div><button class="ghost" id="cClose">✕</button></div>
     <div class="cbody">
       <div class="cprev"><div class="cbig">${spr(a.front, null, 'pimg', frame(id, 'base', 'confirm'))}</div></div>
       <div class="cside"><div class="statline big"><span><b>${k.hp}</b> HP</span><span><b>${k.atk}</b> ATK</span><span><b>${k.maxChakra}</b> Chakra</span></div>
@@ -100,15 +97,6 @@ function confirmPick(id) {
   $('#cOk').onclick = () => { close(); myPick = id; socket.emit('pick', { id }); renderGrid(); };
   document.addEventListener('keydown', key); m.classList.remove('hidden'); $('#cOk').focus();
 }
-function drawTiers(l) {
-  tiers = l.tiers; isHost = l.host;
-  const opt = (v, sel) => [1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === sel ? 'selected' : ''}>${n}★</option>`).join('');
-  $('#tierBox').innerHTML = isHost
-    ? `<span>Stars allowed</span><select id="tMin">${opt(1, tiers.min)}</select><span>to</span><select id="tMax">${opt(5, tiers.max)}</select>`
-    : `<span>Stars allowed: <b>${tiers.min}★–${tiers.max}★</b></span>`;
-  if (isHost) $('#tMin').onchange = $('#tMax').onchange = () => socket.emit('tiers', { min: +$('#tMin').value, max: +$('#tMax').value });
-}
-
 socket.on('err', m => alert(m));
 // short message at the bottom of the screen (e.g. your opponent left)
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
@@ -122,11 +110,11 @@ const wake = () => { if (document.visibilityState === 'visible' && !socket.conne
 document.addEventListener('visibilitychange', wake); window.addEventListener('focus', wake); window.addEventListener('online', wake);
 socket.on('noRoom', () => { if (!inMatch()) return; setConn(''); myPick = null; resetBattle(); show('home'); alert('That battle is no longer available (the server may have restarted). Start a new one from here.'); });
 socket.on('lobby', l => {
-  resetBattle(); show('select'); drawTiers(l);
+  resetBattle(); show('select');
   if (l.myPick !== myPick) myPick = l.myPick || null;
   renderGrid();
   const others = l.players.map(p => p ? `${esc(p.name)}${p.picked ? ' ✓' : ''}` : '<i>waiting…</i>').join(' vs ');
-  $('#lobbyInfo').innerHTML = l.cpu ? 'Choose your shinobi. The CPU picks at random within the star range.' : `Room <b>${l.code}</b> · ${others} · share the code with a friend`;
+  $('#lobbyInfo').innerHTML = l.cpu ? 'Choose your shinobi. The CPU picks at random.' : `Room <b>${l.code}</b> · ${others} · share the code with a friend`;
 });
 
 // ---------- side panels ----------
@@ -144,7 +132,7 @@ function kitHTML(s, key) {
     <div><b>${esc(k.secretTechnique.name)}</b> <span class="tag ST">Secret</span> <span class="kt">${k.maxChakra} Chakra</span><div>${esc(k.secretTechnique.text)}</div></div>
   </details>`;
 }
-const EFX = { burn: '🔥', lock: '🔒', charge: '↑', forced: '🕸' };
+const EFX = { burn: '🔥', poison: '☠', insects: '🐞', lock: '🔒', charge: '↑', forced: '🕸', sealed: '🌀' };
 const resPips = r => `<div class="resBar res-${r.icon}" title="${esc(r.name)}: ${r.n}/${r.max}">${Array.from({ length: r.max }, (_, i) => `<i class="${i < r.n ? 'on' : ''}"></i>`).join('')}</div>`;
 function sideHTML(s, player, mine) {
   const pct = 100 * s.hp / s.maxHp;
@@ -154,7 +142,7 @@ function sideHTML(s, player, mine) {
   const fx = s.effects.map(e => `<span class="fx ${e.debuff ? 'bad' : 'good'} fx-${e.id}" title="${esc(e.tip)}">${EFX[e.id] || '•'}${e.n !== undefined ? `<b>${esc(e.n)}</b>` : ''}</span>`).join('');
   return `
     <div class="pname">${esc(player)}${mine ? ' (you)' : ''}</div>
-    <div class="cname">${esc(s.name)} ${stars(s.stars)}</div>
+    <div class="cname">${esc(s.name)}</div>
     <div class="who"><div class="pwrap ${s.effects.map(e => 'has-' + e.id).join(' ')}">${spr(s.art.img, s.art.fallback, 'portrait pimg', frame(s.id, s.art.v, 'battle'))}<div class="fxs">${fx}</div></div></div>
     <div class="atkTag">ATK <b>${s.atk}</b></div>
     ${kitHTML(s, mine ? 'me' : 'opp')}

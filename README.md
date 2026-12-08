@@ -9,10 +9,9 @@ A 1v1 rock-paper-scissors battler with the Naruto cast. Each turn both players s
 - **Signature move**: spends the resource. It counts as Strike, Ninja Tool or Substitute, beats a basic action of its own type, and has its own effect (some rewrite the matchup, like Chidori).
 - **Passive**: powers up one basic action.
 - **Secret Technique**: needs a full Chakra bar. It always hits; a Substitute halves it (Deidara's C4 Karura can't be halved). You get 1 Chakra back afterwards, so you can Substitute right after.
-- **Stars** (1–5) show how strong each shinobi is. The room host (or you, vs CPU) picks the star range allowed.
 - Win screen: **Shobu Ari!** (勝負あり). Draw: **Hikiwake!**
 
-Starter roster: Naruto, Sasuke, Sakura, Kakashi, Rock Lee, Gaara, Shikamaru, Itachi, Deidara, Jiraiya. The old 109-shinobi version is in the git history.
+Roster: Naruto, Sasuke, Sakura, Kakashi, Rock Lee, Gaara, Shikamaru, Itachi, Deidara, Jiraiya (batch 1); Might Guy, Neji, Tenten, Asuma, Choji, Ino, Kurenai, Kiba, Hinata, Shino (batch 2). The old 109-shinobi version is in the git history.
 
 ## Run it
 
@@ -31,7 +30,7 @@ npm test           # CPU-vs-CPU games for every pairing, with win rates
 | `src/kits.js` | Every kit: stats, Ninja Tool / Substitute names, resource, Signature, Passive, Secret Technique (text + effects) |
 | `src/ai.js` | CPU: one-turn lookahead solved as a zero-sum game |
 | `src/view.js` | What each player may see, action buttons, turn reveal |
-| `server.js` | Express + Socket.IO: CPU games, rooms, star-tier restrictions, rematches |
+| `server.js` | Express + Socket.IO: CPU games, rooms, rematches |
 | `public/` | Client; sprites in `public/sprites/battle/` (copied from Shinobi Showdown) |
 
 ## Portrait Studio

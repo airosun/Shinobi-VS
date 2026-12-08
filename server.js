@@ -25,12 +25,11 @@ const newStats = () => ({ dealt: 0, hitTaken: 0, otherTaken: 0, healed: 0, bigge
   wins: 0, losses: 0, clashes: 0, whiffs: 0, acts: { S: 0, T: 0, U: 0 }, skillUses: 0, skillWins: 0, stUses: 0,
   chakraGained: 0, chakraSpent: 0, streak: 0, bestStreak: 0 });
 const code = () => { let c; do c = Math.random().toString(36).slice(2, 6).toUpperCase(); while (rooms.has(c)); return c; };
-const clampTiers = t => { let a = Math.max(1, Math.min(5, +t.min || 1)), b = Math.max(1, Math.min(5, +t.max || 5)); if (a > b) [a, b] = [b, a]; return { min: a, max: b }; };
-const allowed = (r, id) => BY_ID[id] && BY_ID[id].stars >= r.tiers.min && BY_ID[id].stars <= r.tiers.max;
-const randomPick = r => { const pool = SHINOBI.filter(s => allowed(r, s.id)); return pool[(Math.random() * pool.length) | 0].id; };
+const allowed = (r, id) => !!BY_ID[id];
+const randomPick = () => SHINOBI[(Math.random() * SHINOBI.length) | 0].id;
 
 function newRoom(cpu) {
-  const r = { code: code(), cpu, seats: [null, null], picks: [null, null], random: [false, false], tiers: { min: 1, max: 5 }, game: null, pending: [null, null], log: [], rematch: [false, false], reveal: null };
+  const r = { code: code(), cpu, seats: [null, null], picks: [null, null], random: [false, false], game: null, pending: [null, null], log: [], rematch: [false, false], reveal: null };
   rooms.set(r.code, r);
   return r;
 }
@@ -38,7 +37,7 @@ function seatOf(r, id) { return r.seats.findIndex(s => s && s.id === id); }
 function resetPicks(r) { r.game = null; r.picks = [null, null]; r.random = [false, false]; r.log = []; r.reveal = null; }
 
 function lobby(r, i = 0) {
-  return { code: r.code, cpu: r.cpu, host: i === 0, tiers: r.tiers, players: r.seats.map((s, k) => s && { name: s.name, picked: !!r.picks[k], away: !!s.away }), myPick: r.random[i] ? 'random' : r.picks[i] };
+  return { code: r.code, cpu: r.cpu, host: i === 0, players: r.seats.map((s, k) => s && { name: s.name, picked: !!r.picks[k], away: !!s.away }), myPick: r.random[i] ? 'random' : r.picks[i] };
 }
 function push(r) {
   r.seats.forEach((s, i) => {
@@ -139,17 +138,10 @@ io.on('connection', sock => {
     r.seats[free] = { id: sock.id, pid, name: nm(name, `Player ${free + 1}`) };
     push(r);
   });
-  // star-tier restrictions: set by the room host (or by you in a CPU game) before the battle
-  sock.on('tiers', t => {
-    if (!room || room.game || seatOf(room, sock.id) !== 0) return;
-    room.tiers = clampTiers(t || {});
-    room.picks = room.picks.map((p, i) => p && !room.random[i] && !allowed(room, p) ? null : p);
-    push(room);
-  });
   sock.on('pick', ({ id, random }) => {
     if (!room || room.game) return;
     const i = seatOf(room, sock.id); if (i < 0) return;
-    if (!random && !allowed(room, id)) return sock.emit('err', `That shinobi is outside this room's star range (${room.tiers.min}★–${room.tiers.max}★).`);
+    if (!random && !allowed(room, id)) return sock.emit('err', 'Unknown shinobi.');
     if (random) id = randomPick(room);
     room.picks[i] = id; room.random[i] = !!random;
     if (room.cpu) room.picks[1] = randomPick(room);
