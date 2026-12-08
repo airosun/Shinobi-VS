@@ -33,6 +33,10 @@ npm test           # CPU-vs-CPU games for every pairing, with win rates
 | `server.js` | Express + Socket.IO: CPU games, rooms, rematches |
 | `public/` | Client; sprites in `public/sprites/battle/` (copied from Shinobi Showdown) |
 
+## Win rates
+
+`/winrates` is a spreadsheet of every shinobi's win rate (Overall tab) and every matchup (Matchups tab), from CPU-vs-CPU games run each time the server starts, so new shinobi appear after every deploy. **Download** gives a CSV that opens in Excel. `WINRATE_GAMES` (default 20) sets the games per ordered pair.
+
 ## Portrait Studio
 
 `/studio` frames every portrait: zoom and focus for each shinobi, separately for each place a portrait appears (battle panel, face icon on reveal cards and the battle report, select card, confirm preview) and separately for transformations. Drag a preview to move the focus, pinch (touch screen or trackpad) or scroll to zoom, then Save. Portraits always use the full, uncropped sprite, so zooming out never hits a cut-off edge; unframed portraits get a default worked out from each sprite's face box (`data/art.json`, shared logic in `public/frame.js`).

@@ -312,3 +312,4 @@ dialog::backdrop { background: #000a; }
 .tag.Ninja { background: var(--T); }
 .res-youth { --res: #3ccf5a; } .res-byakugan { --res: #e6e2ff; } .res-scroll { --res: #f0c060; } .res-ash { --res: #a59a92; } .res-calorie { --res: #ff9f43; }
 .res-mind { --res: #ffd23f; } .res-illusion { --res: #e0457b; } .res-akamaru { --res: #f4efe6; } .res-lion { --res: #6aa8ff; } .res-bug { --res: #6b8f4e; }
+.navLink { margin-left: auto; margin-right: 8px; text-decoration: none; display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid var(--line); border-radius: 9px; color: inherit; }
