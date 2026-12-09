@@ -4,14 +4,14 @@ A 1v1 rock-paper-scissors battler with the Naruto cast. Each turn both players s
 
 - Strike beats Ninja Tool · Ninja Tool beats Substitute · Substitute beats Strike. A winning Strike or Ninja Tool deals the shinobi's **ATK**; a winning Substitute counterattacks for **1.5× ATK**. Strike vs Strike is a clash (each side takes half the other's ATK); matching Ninja Tools or Substitutes cancel out.
 - Every shinobi has their own Ninja Tool and Substitute (Kunai, Sand Shuriken, Log Substitution, Crow Clone…). Names and looks only: they all work the same.
-- **Chakra**: start with 2, +1 per Strike or Ninja Tool, +1 per hit taken. **Substitute costs Chakra**: 1, then 2, then 3… for each one in a row; it resets after a turn without one.
+- **Chakra**: start with 2, +1 per Strike or Ninja Tool, +1 per hit taken. **Substitute costs Chakra**: 1, then 2, then 3… for each one in a row; it resets after a turn without one. Hits taken on a turn you Substitute give no Chakra, so every Substitute costs its full price.
 - **Resource**: each shinobi has their own (Shadow Clones, Tomoe, Hundred Seal, Copy Stock, Gates, Sand, Shadow, Crows, Clay, Natural Energy), filled their own way.
 - **Signature move**: spends the resource. It counts as Strike, Ninja Tool or Substitute, beats a basic action of its own type, and has its own effect (some rewrite the matchup, like Chidori).
 - **Passive**: powers up one basic action.
 - **Secret Technique**: needs a full Chakra bar. It always hits; a Substitute halves it (Deidara's C4 Karura can't be halved). You get 1 Chakra back afterwards, so you can Substitute right after.
 - Win screen: **Shobu Ari!** (勝負あり). Draw: **Hikiwake!**
 
-Roster: Naruto, Sasuke, Sakura, Kakashi, Rock Lee, Gaara, Shikamaru, Itachi, Deidara, Jiraiya (batch 1); Might Guy, Neji, Tenten, Asuma, Choji, Ino, Kurenai, Kiba, Hinata, Shino (batch 2); Tsunade, Orochimaru, Kabuto, Kisame, Sasori, Pain, Konan, Tobi, Zetsu (batch 3). The old 109-shinobi version is in the git history.
+Roster: Naruto, Sasuke, Sakura, Kakashi, Rock Lee, Gaara, Shikamaru, Itachi, Deidara, Jiraiya (batch 1); Might Guy, Neji, Tenten, Asuma, Choji, Ino, Kurenai, Kiba, Hinata, Shino (batch 2); Tsunade, Orochimaru, Kabuto, Kisame, Sasori, Pain, Konan, Tobi, Zetsu (batch 3); A, Mei, Ōnoki, Killer Bee, Yugito, Yagura, Rōshi, Han, Utakata, Fū, Obito (War), Madara (batch 4). The old 109-shinobi version is in the git history.
 
 ## Run it
 

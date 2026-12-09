@@ -172,7 +172,9 @@ function hit(g, att, def, o) {
     if (o.st) a.stDamage += d;
   }
   emit(g, `${nameOf(att)}'s ${o.label} deals ${d} to ${nameOf(def)}${parts.length ? ` (${o.base} base ${parts.join(' ')})` : ''}.`);
-  if (d > 0) gain(g, def, RULES.HIT_CHAKRA, true);
+  // no Chakra for a hit taken while Substituting: every Substitute costs its full price, even when it loses
+  const subbing = o.dAct && o.dAct.kind === 'basic' && o.dAct.type === U;
+  if (d > 0 && !subbing) gain(g, def, RULES.HIT_CHAKRA, true);
   return d;
 }
 const actName = (p, a, o) => a.kind === 'st' ? p.f.st.name : a.kind === 'sig' ? (sigOf(p, o) || p.f.sig).name : p.f.moves[a.type];
