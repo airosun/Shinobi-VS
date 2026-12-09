@@ -462,12 +462,12 @@ const KITS = [
   },
   // Naruto versions (the Shippuden kit above is the one shown first)
   {
-    id: 'naruto_p1', name: 'Naruto Uzumaki (Part I)', group: 'naruto', form: 'Part I', hp: 150, atk: 10, chakra: 10,
+    id: 'naruto_p1', name: 'Naruto Uzumaki (Part I)', group: 'naruto', form: 'Part I', hp: 125, atk: 9, chakra: 10,
     moves: { S: 'Strike', T: 'Kunai', U: 'Shadow Clone Substitution' },
     res: { name: 'Nine-Tails Chakra', icon: 'kurama', max: 4, text: '+1 each turn you take a hit (max 4).', gain: c => c.hit ? 1 : 0 },
     sig: { name: 'Uzumaki Barrage', type: S, cost: 2, text: 'Strike. +5 damage.', bonus: 5 },
     passive: { name: 'Underdog', boosts: S, text: 'Strike wins deal +4 while you are below 50% HP.', winBonus: c => usedType(c, S) && low(c.me) ? 4 : 0 },
-    st: { name: 'Rasengan', dmg: 30, text: '30 damage.' },
+    st: { name: 'Rasengan', dmg: 26, text: '26 damage.' },
   },
   {
     id: 'naruto_sage', name: 'Naruto Uzumaki (Sage Mode)', group: 'naruto', form: 'Sage Mode', hp: 140, atk: 12, chakra: 10,
@@ -498,13 +498,13 @@ const KITS = [
   },
   // Sasuke versions
   {
-    id: 'sasuke_p1', name: 'Sasuke Uchiha (Part I)', group: 'sasuke', form: 'Part I', hp: 145, atk: 11, chakra: 9,
+    id: 'sasuke_p1', name: 'Sasuke Uchiha (Part I)', group: 'sasuke', form: 'Part I', hp: 120, atk: 10, chakra: 9,
     moves: { S: 'Strike', T: 'Windmill Shuriken', U: 'Log Substitution' },
     res: { name: 'Sharingan', icon: 'tomoe', max: 3, text: '+1 each turn you take a hit (max 3).', gain: c => c.hit ? 1 : 0 },
     sig: { name: 'Lion Combo', type: S, cost: 2, text: 'Strike. +5 damage.', bonus: 5 },
     passive: { name: 'Fireball Combo', boosts: T, text: 'Ninja Tool wins set fire to the shuriken: Burn 2 for 2 turns.',
       onWin: c => { if (usedType(c, E.T)) burn(c.g, c.opp, 2, 2, c.me, 'Fireball Combo'); } },
-    st: { name: 'Chidori', dmg: 32, text: '32 damage.' },
+    st: { name: 'Chidori', dmg: 28, text: '28 damage.' },
   },
   {
     id: 'sasuke_ms', name: 'Sasuke Uchiha (Mangekyō Sharingan)', group: 'sasuke', form: 'Mangekyō Sharingan', hp: 145, atk: 12, chakra: 10,
@@ -536,12 +536,12 @@ const KITS = [
   },
   // Sakura versions
   {
-    id: 'sakura_p1', name: 'Sakura Haruno (Part I)', group: 'sakura', form: 'Part I', hp: 150, atk: 11, chakra: 10,
+    id: 'sakura_p1', name: 'Sakura Haruno (Part I)', group: 'sakura', form: 'Part I', hp: 115, atk: 9, chakra: 10,
     moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
     res: { name: 'Inner Sakura', icon: 'inner', max: 4, text: '+1 each turn you take a hit (max 4).', gain: c => c.hit ? 1 : 0 },
     sig: { name: 'Inner Sakura Rage', type: S, cost: 2, text: 'Strike. +7 damage.', bonus: 7 },
     passive: { name: 'Book Smarts', boosts: T, text: 'Ninja Tool wins deal +3.', winBonus: c => usedType(c, E.T) ? 3 : 0 },
-    st: { name: 'Inner Sakura Unleashed', dmg: 32, text: '32 damage.' },
+    st: { name: 'Inner Sakura Unleashed', dmg: 24, text: '24 damage.' },
   },
   {
     id: 'sakura_war', name: 'Sakura Haruno (Great War)', group: 'sakura', form: 'Great War', hp: 135, atk: 11, chakra: 10,
@@ -555,13 +555,13 @@ const KITS = [
   },
   // Kakashi versions
   {
-    id: 'kakashi_p1', name: 'Kakashi Hatake (Part I)', group: 'kakashi', form: 'Part I', hp: 145, atk: 12, chakra: 9,
+    id: 'kakashi_p1', name: 'Kakashi Hatake (Part I)', group: 'kakashi', form: 'Part I', hp: 130, atk: 10, chakra: 9,
     moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
     res: { name: 'Ninja Hounds', icon: 'eye', max: 4, text: '+1 at the end of every turn (max 4).', gain: () => 1 },
     sig: { name: 'Summoning: Ninja Hounds', type: T, cost: 2, text: "Ninja Tool. +2 damage, and on a win the opponent can't Strike next turn.", bonus: 2,
       onWin: c => lock(c.g, c.opp, S, 1, 'Ninja Hounds') },
     passive: { name: 'Sharingan Copy', boosts: U, text: 'Substitute wins deal +3.', winBonus: c => usedType(c, U) ? 3 : 0 },
-    st: { name: 'Lightning Blade', dmg: 32, text: '32 damage.' },
+    st: { name: 'Lightning Blade', dmg: 28, text: '28 damage.' },
   },
   {
     id: 'kakashi_dms', name: 'Kakashi Hatake (Double Mangekyō)', group: 'kakashi', form: 'Double Eternal Mangekyō', hp: 145, atk: 12, chakra: 11,
