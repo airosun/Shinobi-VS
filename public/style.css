@@ -313,3 +313,7 @@ dialog::backdrop { background: #000a; }
 .res-youth { --res: #3ccf5a; } .res-byakugan { --res: #e6e2ff; } .res-scroll { --res: #f0c060; } .res-ash { --res: #a59a92; } .res-calorie { --res: #ff9f43; }
 .res-mind { --res: #ffd23f; } .res-illusion { --res: #e0457b; } .res-akamaru { --res: #f4efe6; } .res-lion { --res: #6aa8ff; } .res-bug { --res: #6b8f4e; }
 .navLink { margin-left: auto; margin-right: 8px; text-decoration: none; display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid var(--line); border-radius: 9px; color: inherit; }
+.res-byakugo { --res: #b04bd8; } .res-snake { --res: #8fbf4a; } .res-data { --res: #8ad0ff; } .res-shark { --res: #4a8fd8; } .res-puppet { --res: #c0705a; }
+.res-rinnegan { --res: #b9a3ff; } .res-paper { --res: #f2eadc; } .res-spiral { --res: #f08a2c; } .res-spore { --res: #d8e6c8; }
+.topNav { margin-left: auto; margin-right: 8px; display: flex; gap: 6px; flex-wrap: wrap; } .topNav .navLink { margin: 0; }
+@media (max-width: 600px) { header { flex-wrap: wrap; gap: 6px; } .topNav { order: 3; width: 100%; margin: 0; } .topNav .navLink { padding: 6px 10px; font-size: 13px; } }

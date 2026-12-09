@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shinobi Dex · Shinobi VS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png">
+<style>
+  .dex { max-width: 1200px; margin: 0 auto; padding: 16px; }
+  .dexBar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; align-items: center; }
+  .dexBar input, .dexBar select { padding: 9px 12px; }
+  .dexBar input { flex: 1 1 200px; }
+  .dexCount { color: var(--muted); font-size: 13px; }
+  .dexGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .dexCard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px; cursor: pointer; text-align: center; transition: transform .15s, border-color .15s; }
+  .dexCard:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .dexCard .pic { height: 150px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; border-radius: 8px; background: radial-gradient(circle at 50% 70%, #3a2a1a, #120c08); }
+  .dexCard .pic img { max-height: 145px; max-width: 100%; object-fit: contain; }
+  .dexCard h3 { margin: 8px 0 2px; font-size: 14px; }
+  .dexCard .mini { font-size: 11px; color: var(--muted); }
+  #detail { position: fixed; inset: 0; background: #000a; display: none; align-items: center; justify-content: center; z-index: 50; padding: 12px; }
+  #detail.on { display: flex; }
+  .dPanel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; max-width: 760px; width: 100%; max-height: 92vh; overflow: auto; padding: 16px; }
+  .dHead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .dHead h2 { margin: 0; font-family: var(--display); font-weight: 400; }
+  .dBody { display: grid; grid-template-columns: 220px 1fr; gap: 16px; margin-top: 10px; }
+  .dPic { height: 300px; display: flex; align-items: flex-end; justify-content: center; border-radius: 10px; background: radial-gradient(circle at 50% 70%, #3a2a1a, #120c08); overflow: hidden; }
+  .dPic img { max-height: 290px; max-width: 100%; object-fit: contain; }
+  .dRow { margin: 8px 0; line-height: 1.4; }
+  .dRow b { margin-right: 4px; }
+  .kt { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+  .dWr { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .dWr a { color: var(--accent); }
+  .dNav { display: flex; justify-content: space-between; margin-top: 14px; }
+  @media (max-width: 600px) { .dBody { grid-template-columns: 1fr; } .dPic { height: 220px; } .dPic img { max-height: 210px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px"><img class="logo" src="img/konoha-orange.png" alt="">Shinobi <span>Dex</span></a></h1>
+  <a class="ghost navLink" href="/">⟵ Back to game</a>
+</header>
+<main class="dex">
+  <div class="dexBar">
+    <input id="q" placeholder="Search name, resource, move…">
+    <select id="type"><option value="">All Signature types</option><option>Strike</option><option>Ninja Tool</option><option>Substitute</option></select>
+    <select id="boost"><option value="">Any Passive</option><option value="Strike">Passive boosts Strike</option><option value="Ninja Tool">Passive boosts Ninja Tool</option><option value="Substitute">Passive boosts Substitute</option></select>
+    <select id="sort"><option value="roster">Roster order</option><option value="name">Name</option><option value="hp">HP</option><option value="atk">ATK</option><option value="chakra">Chakra</option><option value="wr">Win rate</option></select>
+    <span class="dexCount" id="count"></span>
+  </div>
+  <div class="dexGrid" id="grid"></div>
+</main>
+<div id="detail"><div class="dPanel" id="dPanel"></div></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const typeTag = t => `<span class="tag ${esc(t)}">${esc(t)}</span>`;
+let KITS = [], ART = {}, WR = {}, shown = [];
+const img = (id, cls = '') => { const a = ART[id]; return a ? `<img class="${cls}" src="sprites/${a.front}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''; };
+const cost = k => k.signature.spendAll ? `all ${k.resource.name}` : `${k.signature.cost} ${k.resource.name}`;
+function draw() {
+  const q = $('#q').value.trim().toLowerCase(), t = $('#type').value, b = $('#boost').value, so = $('#sort').value;
+  shown = KITS.filter(k => (!t || k.signature.type === t) && (!b || k.passive.boosts === b) &&
+    (!q || [k.name, k.resource.name, k.signature.name, k.passive.name, k.secretTechnique.name, k.moves.T, k.moves.U].some(x => x.toLowerCase().includes(q))));
+  const key = { name: k => k.name, hp: k => -k.hp, atk: k => -k.atk, chakra: k => -k.maxChakra, wr: k => -(WR[k.id] ?? 0) }[so];
+  if (key) shown.sort((x, y) => { const a = key(x), c = key(y); return typeof a === 'string' ? a.localeCompare(c) : a - c; });
+  $('#count').textContent = `${shown.length} of ${KITS.length} shinobi`;
+  $('#grid').innerHTML = shown.map((k, i) => `<div class="dexCard" data-i="${i}"><div class="pic">${img(k.id)}</div><h3>${esc(k.name)}</h3>
+    <div class="mini">${k.hp} HP · ${k.atk} ATK · ${k.maxChakra} Chakra</div><div class="mini">${esc(k.signature.name)} ${typeTag(k.signature.type)}</div></div>`).join('');
+  document.querySelectorAll('.dexCard').forEach(c => c.onclick = () => open(+c.dataset.i));
+}
+function open(i) {
+  const k = shown[i]; if (!k) return;
+  location.hash = k.id;
+  $('#dPanel').innerHTML = `<div class="dHead"><h2>${esc(k.name)}</h2><button class="ghost" id="dClose">✕</button></div>
+    <div class="dBody"><div class="dPic">${img(k.id)}</div><div>
+      <div class="statline big"><span><b>${k.hp}</b> HP</span><span><b>${k.atk}</b> ATK</span><span><b>${k.maxChakra}</b> Chakra</span></div>
+      <div class="dRow"><b>${esc(k.resource.name)}</b><span class="kt">Resource · max ${k.resource.max}</span><div>${esc(k.resource.text)}</div></div>
+      <div class="dRow"><b>${esc(k.signature.name)}</b>${typeTag(k.signature.type)} <span class="kt">${esc(cost(k))}</span><div>${esc(k.signature.text)}</div></div>
+      <div class="dRow"><b>${esc(k.passive.name)}</b><span class="kt">Passive · ${esc(k.passive.boosts)}</span><div>${esc(k.passive.text)}</div></div>
+      <div class="dRow"><b>${esc(k.secretTechnique.name)}</b><span class="tag ST">Secret</span> <span class="kt">${k.maxChakra} Chakra</span><div>${esc(k.secretTechnique.text)}</div></div>
+      <div class="dRow"><span class="kt">Strike</span>${esc(k.moves.S)} · <span class="kt">Ninja Tool</span>${esc(k.moves.T)} · <span class="kt">Substitute</span>${esc(k.moves.U)}</div>
+      ${WR[k.id] !== undefined ? `<div class="dWr">CPU-vs-CPU win rate: <b>${(100 * WR[k.id]).toFixed(1)}%</b> · <a href="/winrates">all win rates</a></div>` : ''}
+      <div class="dWr"><a href="/studio#${esc(k.id)}">Edit framing in the Studio</a></div>
+    </div></div>
+    <div class="dNav"><button class="ghost" id="dPrev" ${i ? '' : 'disabled'}>← Prev</button><button class="ghost" id="dNext" ${i < shown.length - 1 ? '' : 'disabled'}>Next →</button></div>`;
+  $('#detail').classList.add('on');
+  $('#dClose').onclick = close; $('#dPrev').onclick = () => open(i - 1); $('#dNext').onclick = () => open(i + 1);
+}
+function close() { $('#detail').classList.remove('on'); history.replaceState(null, '', location.pathname); }
+$('#detail').onclick = e => { if (e.target.id === 'detail') close(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+['#q', '#type', '#boost', '#sort'].forEach(s => $(s).addEventListener('input', draw));
+Promise.all([fetch('/api/kits').then(r => r.json()), fetch('/api/winrates').then(r => r.json()).catch(() => null)]).then(([d, w]) => {
+  KITS = d.kits; ART = d.art;
+  if (w && w.result) w.result.rows.forEach(r => WR[r.id] = r.winRate);
+  draw();
+  const want = location.hash.slice(1), i = shown.findIndex(k => k.id === want); if (i >= 0) open(i);
+});
+</script>
+</body>
+</html>

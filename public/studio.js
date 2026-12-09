@@ -28,9 +28,9 @@ $('#key').value = localStorage.getItem('svs-studio-key') || '';
 $('#key').addEventListener('change', checkKey); checkKey();
 async function checkKey() {
   const k = $('#key').value.trim(); localStorage.setItem('svs-studio-key', k);
-  const st = $('#keyState'); if (!k) { st.textContent = 'enter the key to save'; st.className = ''; return; }
+  const st = $('#keyState'); if (!k) { st.textContent = 'enter the password to save'; st.className = ''; return; }
   const r = await fetch('/api/studio/check', { headers: { 'x-studio-key': k } }).catch(() => null);
-  st.textContent = r && r.ok ? '✓ key accepted' : '✗ wrong key'; st.className = r && r.ok ? 'ok' : 'bad';
+  st.textContent = r && r.ok ? '✓ password accepted' : '✗ wrong password'; st.className = r && r.ok ? 'ok' : 'bad';
 }
 
 Promise.all([fetch('/api/kits').then(r => r.json()), fetch('/api/portraits').then(r => r.json())]).then(([k, p]) => {
@@ -131,7 +131,7 @@ function wire(c) {
   });
 }
 async function save() {
-  const k = $('#key').value.trim(); if (!k) { alert('Enter the studio key first.'); $('#key').focus(); return; }
+  const k = $('#key').value.trim(); if (!k) { alert('Enter the password first.'); $('#key').focus(); return; }
   const id = cur, body = norm(DRAFT[id], id);
   $('#saveMsg').textContent = 'Saving…';
   const r = await fetch('/api/portraits/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'x-studio-key': k }, body: JSON.stringify(body) }).catch(() => null);

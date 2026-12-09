@@ -11,7 +11,7 @@ A 1v1 rock-paper-scissors battler with the Naruto cast. Each turn both players s
 - **Secret Technique**: needs a full Chakra bar. It always hits; a Substitute halves it (Deidara's C4 Karura can't be halved). You get 1 Chakra back afterwards, so you can Substitute right after.
 - Win screen: **Shobu Ari!** (勝負あり). Draw: **Hikiwake!**
 
-Roster: Naruto, Sasuke, Sakura, Kakashi, Rock Lee, Gaara, Shikamaru, Itachi, Deidara, Jiraiya (batch 1); Might Guy, Neji, Tenten, Asuma, Choji, Ino, Kurenai, Kiba, Hinata, Shino (batch 2). The old 109-shinobi version is in the git history.
+Roster: Naruto, Sasuke, Sakura, Kakashi, Rock Lee, Gaara, Shikamaru, Itachi, Deidara, Jiraiya (batch 1); Might Guy, Neji, Tenten, Asuma, Choji, Ino, Kurenai, Kiba, Hinata, Shino (batch 2); Tsunade, Orochimaru, Kabuto, Kisame, Sasori, Pain, Konan, Tobi, Zetsu (batch 3). The old 109-shinobi version is in the git history.
 
 ## Run it
 
@@ -32,6 +32,10 @@ npm test           # CPU-vs-CPU games for every pairing, with win rates
 | `src/view.js` | What each player may see, action buttons, turn reveal |
 | `server.js` | Express + Socket.IO: CPU games, rooms, rematches |
 | `public/` | Client; sprites in `public/sprites/battle/` (copied from Shinobi Showdown) |
+
+## Shinobi Dex
+
+`/dex` shows every shinobi's art, stats and full kit, with search, filters by Signature type and Passive, and sorting (including by win rate).
 
 ## Win rates
 

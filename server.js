@@ -23,6 +23,7 @@ app.get('/studio', (_, res) => res.sendFile(path.join(__dirname, 'public', 'stud
 const winrates = require('./src/winrates');
 winrates.mount(app);
 app.get('/winrates', (_, res) => res.sendFile(path.join(__dirname, 'public', 'winrates.html')));
+app.get('/dex', (_, res) => res.sendFile(path.join(__dirname, 'public', 'dex.html')));
 
 const rooms = new Map();
 const newStats = () => ({ dealt: 0, hitTaken: 0, otherTaken: 0, healed: 0, biggest: 0, biggestWith: '', biggestTurn: 0, stDamage: 0,
