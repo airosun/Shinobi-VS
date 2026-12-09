@@ -302,7 +302,7 @@ const KITS = [
     st: { name: 'Kamui: Dimension Swap', text: '28 damage and the opponent loses 3 Chakra.', dmg: 28, rider: c => drain(c.g, c.opp, 3, 'Dimension Swap') },
   },
   {
-    id: 'zetsu_black', name: 'Zetsu', hp: 145, atk: 11, chakra: 9,
+    id: 'zetsu_white', name: 'Zetsu', hp: 145, atk: 11, chakra: 9,
     moves: { S: 'Strike', T: 'Kunai', U: 'White Zetsu Clone' },
     res: { name: 'Spores', icon: 'spore', max: 4, text: '+1 at the end of every turn (max 4).', gain: () => 1 },
     sig: { name: 'Spore Clones', type: T, cost: 3, text: 'Ninja Tool. +2 damage, and on a win steal 3 Chakra.', bonus: 2,

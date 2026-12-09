@@ -317,3 +317,34 @@ dialog::backdrop { background: #000a; }
 .res-rinnegan { --res: #b9a3ff; } .res-paper { --res: #f2eadc; } .res-spiral { --res: #f08a2c; } .res-spore { --res: #d8e6c8; }
 .topNav { margin-left: auto; margin-right: 8px; display: flex; gap: 6px; flex-wrap: wrap; } .topNav .navLink { margin: 0; }
 @media (max-width: 600px) { header { flex-wrap: wrap; gap: 6px; } .topNav { order: 3; width: 100%; margin: 0; } .topNav .navLink { padding: 6px 10px; font-size: 13px; } }
+
+/* ---------- home layout ---------- */
+#home { max-width: 1100px; margin: 0 auto; padding: 0 14px 24px; box-sizing: border-box; }
+.homeCard { width: 100%; box-sizing: border-box; }
+.homeCard *, .homeCard *::before, .homeCard *::after { box-sizing: border-box; min-width: 0; }
+.homeCard input { width: 100%; max-width: 100%; }
+.nameField { display: grid; gap: 6px; }
+.joinRow input { width: auto; flex: 1 1 0; min-width: 0; }
+.joinRow .ghost { flex: 0 0 auto; white-space: nowrap; }
+.rulesStrip { padding: 0; box-sizing: border-box; }
+@media (min-width: 900px) {
+  #home { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-areas: "hero card" "rules rules"; gap: 18px 28px; align-items: center; padding-top: 18px; }
+  #home .hero { grid-area: hero; text-align: left; padding: 10px 0; }
+  #home .hero .rps { justify-content: flex-start; }
+  #home .hero p { margin: 0; }
+  #home .homeCard { grid-area: card; margin: 0; max-width: none; }
+  #home .rulesStrip { grid-area: rules; max-width: none; margin: 6px 0 0; }
+}
+@media (max-width: 600px) {
+  #home { padding: 0 10px 18px; }
+  .hero { padding: 14px 4px 10px; }
+  .hero h2 { font-size: 24px; margin: 10px 0 6px; }
+  .hero p { font-size: 14px; }
+  .rps { gap: 4px 6px; }
+  .rps span { font-size: 13px; padding: 4px 10px; }
+  .homeCard { padding: 14px; gap: 10px; margin: 6px auto; }
+  .mode { padding: 12px 14px; }
+  .rulesStrip { gap: 8px; margin: 14px auto 0; }
+  .rulesStrip div { padding: 10px 8px; }
+  .rulesStrip b { font-size: 20px; }
+}
