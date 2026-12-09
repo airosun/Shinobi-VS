@@ -35,11 +35,7 @@ npm test           # CPU-vs-CPU games for every pairing, with win rates
 
 ## Shinobi Dex
 
-`/dex` shows every shinobi's art, stats and full kit, with search, filters by Signature type and Passive, and sorting (including by win rate).
-
-## Win rates
-
-`/winrates` is a spreadsheet of every shinobi's win rate (Overall tab) and every matchup (Matchups tab), from CPU-vs-CPU games run each time the server starts, so new shinobi appear after every deploy. **Download** gives a CSV that opens in Excel. `WINRATE_GAMES` (default 20) sets the games per ordered pair.
+`/dex` shows every shinobi's art, stats and full kit, with search, filters by Signature type and Passive, and sorting .
 
 ## Portrait Studio
 

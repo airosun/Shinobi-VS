@@ -19,10 +19,6 @@ app.get('/api/kits', (_, res) => res.json({ kits: KITS, art: ART, rules: E.RULES
 const studioStore = require('./src/studio').mountStudio(app, new Set(KITS.map(k => k.id)));
 if (studioStore.kind === 'memory' && process.env.NODE_ENV === 'production') console.warn('DATABASE_URL is not set: portrait framing is kept in memory and lost on restart.');
 app.get('/studio', (_, res) => res.sendFile(path.join(__dirname, 'public', 'studio.html')));
-// Win rates: recalculated from CPU-vs-CPU games every time the server starts, so new shinobi show up after each deploy
-const winrates = require('./src/winrates');
-winrates.mount(app);
-app.get('/winrates', (_, res) => res.sendFile(path.join(__dirname, 'public', 'winrates.html')));
 app.get('/dex', (_, res) => res.sendFile(path.join(__dirname, 'public', 'dex.html')));
 
 const rooms = new Map();
@@ -174,4 +170,4 @@ io.on('connection', sock => {
 });
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => { console.log(`Shinobi VS listening on ${PORT}`); winrates.start(); });
+server.listen(PORT, () => console.log(`Shinobi VS listening on ${PORT}`));

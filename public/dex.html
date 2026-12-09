@@ -46,7 +46,7 @@
     <input id="q" placeholder="Search name, resource, move…">
     <select id="type"><option value="">All Signature types</option><option>Strike</option><option>Ninja Tool</option><option>Substitute</option></select>
     <select id="boost"><option value="">Any Passive</option><option value="Strike">Passive boosts Strike</option><option value="Ninja Tool">Passive boosts Ninja Tool</option><option value="Substitute">Passive boosts Substitute</option></select>
-    <select id="sort"><option value="roster">Roster order</option><option value="name">Name</option><option value="hp">HP</option><option value="atk">ATK</option><option value="chakra">Chakra</option><option value="wr">Win rate</option></select>
+    <select id="sort"><option value="roster">Roster order</option><option value="name">Name</option><option value="hp">HP</option><option value="atk">ATK</option><option value="chakra">Chakra</option></select>
     <span class="dexCount" id="count"></span>
   </div>
   <div class="dexGrid" id="grid"></div>
@@ -56,14 +56,14 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const typeTag = t => `<span class="tag ${esc(t)}">${esc(t)}</span>`;
-let KITS = [], ART = {}, WR = {}, shown = [];
+let KITS = [], ART = {}, shown = [];
 const img = (id, cls = '') => { const a = ART[id]; return a ? `<img class="${cls}" src="sprites/${a.front}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''; };
 const cost = k => k.signature.spendAll ? `all ${k.resource.name}` : `${k.signature.cost} ${k.resource.name}`;
 function draw() {
   const q = $('#q').value.trim().toLowerCase(), t = $('#type').value, b = $('#boost').value, so = $('#sort').value;
   shown = KITS.filter(k => (!t || k.signature.type === t) && (!b || k.passive.boosts === b) &&
     (!q || [k.name, k.resource.name, k.signature.name, k.passive.name, k.secretTechnique.name, k.moves.T, k.moves.U].some(x => x.toLowerCase().includes(q))));
-  const key = { name: k => k.name, hp: k => -k.hp, atk: k => -k.atk, chakra: k => -k.maxChakra, wr: k => -(WR[k.id] ?? 0) }[so];
+  const key = { name: k => k.name, hp: k => -k.hp, atk: k => -k.atk, chakra: k => -k.maxChakra }[so];
   if (key) shown.sort((x, y) => { const a = key(x), c = key(y); return typeof a === 'string' ? a.localeCompare(c) : a - c; });
   $('#count').textContent = `${shown.length} of ${KITS.length} shinobi`;
   $('#grid').innerHTML = shown.map((k, i) => `<div class="dexCard" data-i="${i}"><div class="pic">${img(k.id)}</div><h3>${esc(k.name)}</h3>
@@ -81,7 +81,6 @@ function open(i) {
       <div class="dRow"><b>${esc(k.passive.name)}</b><span class="kt">Passive · ${esc(k.passive.boosts)}</span><div>${esc(k.passive.text)}</div></div>
       <div class="dRow"><b>${esc(k.secretTechnique.name)}</b><span class="tag ST">Secret</span> <span class="kt">${k.maxChakra} Chakra</span><div>${esc(k.secretTechnique.text)}</div></div>
       <div class="dRow"><span class="kt">Strike</span>${esc(k.moves.S)} · <span class="kt">Ninja Tool</span>${esc(k.moves.T)} · <span class="kt">Substitute</span>${esc(k.moves.U)}</div>
-      ${WR[k.id] !== undefined ? `<div class="dWr">CPU-vs-CPU win rate: <b>${(100 * WR[k.id]).toFixed(1)}%</b> · <a href="/winrates">all win rates</a></div>` : ''}
       <div class="dWr"><a href="/studio#${esc(k.id)}">Edit framing in the Studio</a></div>
     </div></div>
     <div class="dNav"><button class="ghost" id="dPrev" ${i ? '' : 'disabled'}>← Prev</button><button class="ghost" id="dNext" ${i < shown.length - 1 ? '' : 'disabled'}>Next →</button></div>`;
@@ -92,9 +91,8 @@ function close() { $('#detail').classList.remove('on'); history.replaceState(nul
 $('#detail').onclick = e => { if (e.target.id === 'detail') close(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 ['#q', '#type', '#boost', '#sort'].forEach(s => $(s).addEventListener('input', draw));
-Promise.all([fetch('/api/kits').then(r => r.json()), fetch('/api/winrates').then(r => r.json()).catch(() => null)]).then(([d, w]) => {
+fetch('/api/kits').then(r => r.json()).then(d => {
   KITS = d.kits; ART = d.art;
-  if (w && w.result) w.result.rows.forEach(r => WR[r.id] = r.winRate);
   draw();
   const want = location.hash.slice(1), i = shown.findIndex(k => k.id === want); if (i >= 0) open(i);
 });

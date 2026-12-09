@@ -405,7 +405,7 @@ const KITS = [
     st: { name: 'Seven-Tails Swarm', text: '28 damage, and insects deal 3 for 2 turns.', dmg: 28, rider: c => burn(c.g, c.opp, 3, 2, c.me, 'Seven-Tails Swarm', 'insects') },
   },
   {
-    id: 'obito_war', name: 'Obito Uchiha', hp: 150, atk: 12, chakra: 11,
+    id: 'obito_ten_tails', name: 'Obito Uchiha (Ten-Tails Jinchūriki)', hp: 150, atk: 12, chakra: 11,
     moves: { S: 'Strike', T: 'Gunbai', U: 'Kamui Phase' },
     res: { name: 'Truth-Seeking Balls', icon: 'tsb', max: 4, text: '+1 at the end of every turn (max 4).', gain: () => 1 },
     sig: { name: 'Truth-Seeking Barrage', type: T, cost: 3, text: "Ninja Tool. +4 damage, and on a win the opponent can't Substitute next turn.", bonus: 4,

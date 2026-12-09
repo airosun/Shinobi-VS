@@ -1472,5 +1472,15 @@
    0.3148,
    0.6296
   ]
+ },
+ "obito_ten_tails": {
+  "front": "battle/obito-ten-tails.webp",
+  "w": 290,
+  "h": 440,
+  "box": [
+   0.6533,
+   0.2576,
+   0.5153
+  ]
  }
 }
