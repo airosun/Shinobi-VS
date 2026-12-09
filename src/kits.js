@@ -293,7 +293,7 @@ const KITS = [
       dmg: c => { const n = c.me.res; c.me.res = 0; return 30 + n; } },
   },
   {
-    id: 'obito_tobi', name: 'Tobi', hp: 135, atk: 10, chakra: 9,
+    id: 'obito_tobi', name: 'Tobi', group: 'obito', form: 'Tobi', hp: 135, atk: 10, chakra: 9,
     moves: { S: 'Flailing Strike', T: 'Wobbly Shuriken', U: 'Tobi Dodge' },
     res: { name: 'Good Boy Points', icon: 'goodboy', max: 4, text: '+1 each turn you lose an exchange or get hit (max 4). Being a good boy pays off.',
       gain: c => c.res === 'lose' || c.hit ? 1 : 0 },
@@ -305,7 +305,7 @@ const KITS = [
     st: { name: "Tobi's Big Surprise", text: '28 damage, and you gain 2 Good Boy Points.', dmg: 28, rider: c => addRes(c.g, c.me, 2, 'Big Surprise') },
   },
   {
-    id: 'obito_war', name: 'Obito Uchiha (Great War)', hp: 135, atk: 11, chakra: 10,
+    id: 'obito_war', name: 'Obito Uchiha (Great War)', group: 'obito', form: 'Great War', groupDefault: true, hp: 135, atk: 11, chakra: 10,
     moves: { S: 'Strike', T: 'Kunai', U: 'Kamui Phase' },
     res: { name: 'Kamui', icon: 'spiral', max: 3, text: '+1 each turn you use Substitute (max 3).', gain: c => basic(c, U) ? 1 : 0 },
     sig: { name: 'Kamui Ambush', type: U, cost: 3, text: 'Substitute-type (no Chakra cost). +6 damage.', bonus: 6 },
@@ -417,7 +417,7 @@ const KITS = [
     st: { name: 'Seven-Tails Swarm', text: '28 damage, and insects deal 3 for 2 turns.', dmg: 28, rider: c => burn(c.g, c.opp, 3, 2, c.me, 'Seven-Tails Swarm', 'insects') },
   },
   {
-    id: 'obito_ten_tails', name: 'Obito Uchiha (Ten-Tails Jinchūriki)', hp: 150, atk: 12, chakra: 11,
+    id: 'obito_ten_tails', name: 'Obito Uchiha (Ten-Tails Jinchūriki)', group: 'obito', form: 'Ten-Tails Jinchūriki', hp: 150, atk: 12, chakra: 11,
     moves: { S: 'Strike', T: 'Gunbai', U: 'Kamui Phase' },
     res: { name: 'Truth-Seeking Balls', icon: 'tsb', max: 4, text: '+1 at the end of every turn (max 4).', gain: () => 1 },
     sig: { name: 'Truth-Seeking Barrage', type: T, cost: 3, text: "Ninja Tool. +4 damage, and on a win the opponent can't Substitute next turn.", bonus: 4,
@@ -442,7 +442,7 @@ const KITS = [
 // what the client sees (no functions)
 const TYPE_NAME = { S: 'Strike', T: 'Ninja Tool', U: 'Substitute' };
 const publicKit = k => ({
-  id: k.id, name: k.name, hp: k.hp, atk: k.atk, maxChakra: k.chakra, moves: k.moves,
+  id: k.id, name: k.name, group: k.group || k.id, form: k.form || null, groupDefault: !!k.groupDefault, hp: k.hp, atk: k.atk, maxChakra: k.chakra, moves: k.moves,
   resource: { name: k.res.name, icon: k.res.icon, max: k.res.max, start: k.res.start || 0, text: k.res.text },
   signature: { name: k.sig.name, type: TYPE_NAME[k.sig.type], cost: k.sig.cost, spendAll: !!k.sig.spendAll, copy: !!k.sig.copy, text: k.sig.text },
   passive: { name: k.passive.name, boosts: TYPE_NAME[k.passive.boosts], text: k.passive.text },

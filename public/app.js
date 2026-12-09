@@ -65,37 +65,58 @@ function kitBlock(k) {
     <div class="fc"><span class="kt">Ninja Tool:</span> ${esc(k.moves.T)} · <span class="kt">Substitute:</span> ${esc(k.moves.U)}</div>
   </div>`;
 }
+// Versions of the same shinobi (e.g. the three Obitos) share one card; the version is picked on the confirm screen.
+function groups() {
+  const out = [], seen = {};
+  for (const k of KITS) {
+    if (!seen[k.group]) { seen[k.group] = { key: k.group, forms: [] }; out.push(seen[k.group]); }
+    seen[k.group].forms.push(k);
+  }
+  for (const g of out) g.main = g.forms.find(f => f.groupDefault) || g.forms[0];
+  return out;
+}
+const kitMatches = (k, q, t) => (!q || [k.name, k.passive.name, k.signature.name, k.resource.name, k.secretTechnique.name].some(x => x.toLowerCase().includes(q))) && (!t || k.signature.type === t);
 function renderGrid() {
   $('#randomBtn').classList.toggle('picked', myPick === 'random');
   const q = $('#search').value.toLowerCase(), t = $('#typeFilter').value;
-  const list = KITS.filter(k => (!q || k.name.toLowerCase().includes(q) || k.passive.name.toLowerCase().includes(q) || k.signature.name.toLowerCase().includes(q)) && (!t || k.signature.type === t));
-  $('#grid').innerHTML = list.map(k => `
-    <div class="card scroll ${myPick === k.id ? 'picked' : ''}" data-id="${k.id}">
-      <div class="cardTop"><div class="sprite">${ART[k.id] ? spr(ART[k.id].front, null, 'pimg', frame(k.id, 'base', 'card')) : ''}</div>
-        <div class="cardHead"><h3>${esc(k.name)}</h3>
-          <div class="statline"><span><b>${k.hp}</b> HP</span><span><b>${k.atk}</b> ATK</span><span><b>${k.maxChakra}</b> Chakra</span></div></div></div>
-      ${kitBlock(k)}
-    </div>`).join('') || '<div class="empty">No shinobi match.</div>';
+  const list = groups().filter(g => g.forms.some(k => kitMatches(k, q, t)));
+  $('#grid').innerHTML = list.map(g => {
+    const picked = g.forms.find(f => f.id === myPick), show = picked || g.main, n = g.forms.length;
+    return `<div class="card scroll pickCard ${picked ? 'picked' : ''}" data-group="${esc(g.key)}">
+      <div class="sprite">${ART[show.id] ? spr(ART[show.id].front, null, 'pimg', frame(show.id, 'base', 'card')) : ''}</div>
+      ${n > 1 ? `<span class="formCount" title="${n} versions">${n}</span>` : ''}
+      <h3>${esc(show.name)}</h3>
+    </div>`;
+  }).join('') || '<div class="empty">No shinobi match.</div>';
   document.querySelectorAll('#grid .card').forEach(c => c.onclick = () => {
-    confirmPick(c.dataset.id);
+    const g = groups().find(x => x.key === c.dataset.group);
+    const cur = g.forms.find(f => f.id === myPick);
+    // open on the version that matches the search/filter, else the one already picked, else the default
+    const match = g.forms.filter(k => kitMatches(k, q, t));
+    confirmPick((cur || (match.includes(g.main) ? g.main : match[0]) || g.main).id, g);
   });
 }
-function confirmPick(id) {
+function confirmPick(id, g) {
+  g = g || groups().find(x => x.forms.some(f => f.id === id));
   const k = BY[id], a = ART[id];
   let m = $('#confirm'); if (!m) { m = document.createElement('div'); m.id = 'confirm'; document.body.appendChild(m); }
+  const picker = g && g.forms.length > 1 ? `<label class="formPick"><span>Version</span><select id="cForm">${
+    g.forms.map(f => `<option value="${esc(f.id)}" ${f.id === id ? 'selected' : ''}>${esc(f.form || f.name)}${f.groupDefault ? '' : ''}</option>`).join('')}</select></label>` : '';
   m.innerHTML = `<div class="cpanel scroll">
     <div class="chead"><div><h2>${esc(k.name)}</h2></div><button class="ghost" id="cClose">✕</button></div>
+    ${picker}
     <div class="cbody">
-      <div class="cprev"><div class="cbig">${spr(a.front, null, 'pimg', frame(id, 'base', 'confirm'))}</div></div>
+      <div class="cprev"><div class="cbig">${a ? spr(a.front, null, 'pimg', frame(id, 'base', 'confirm')) : ''}</div></div>
       <div class="cside"><div class="statline big"><span><b>${k.hp}</b> HP</span><span><b>${k.atk}</b> ATK</span><span><b>${k.maxChakra}</b> Chakra</span></div>
         ${kitBlock(k)}
       </div></div>
-    <div class="cfoot"><button class="ghost" id="cCancel">Cancel</button><button class="primary" id="cOk">Choose ${esc(k.name)}</button></div></div>`;
+    <div class="cfoot"><button class="ghost" id="cCancel">Back</button><button class="primary" id="cOk">Choose ${esc(k.name)}</button></div></div>`;
   const close = () => { m.classList.add('hidden'); document.removeEventListener('keydown', key); };
-  const key = e => { if (e.key === 'Escape') close(); if (e.key === 'Enter') $('#cOk').click(); };
+  const key = e => { if (e.key === 'Escape') close(); if (e.key === 'Enter' && e.target.tagName !== 'SELECT') $('#cOk').click(); };
   $('#cClose').onclick = $('#cCancel').onclick = close; m.onclick = e => { if (e.target === m) close(); };
   $('#cOk').onclick = () => { close(); myPick = id; socket.emit('pick', { id }); renderGrid(); };
-  document.addEventListener('keydown', key); m.classList.remove('hidden'); $('#cOk').focus();
+  if ($('#cForm')) $('#cForm').onchange = e => { document.removeEventListener('keydown', key); confirmPick(e.target.value, g); };
+  document.addEventListener('keydown', key); m.classList.remove('hidden'); ($('#cForm') || $('#cOk')).focus();
 }
 socket.on('err', m => alert(m));
 // short message at the bottom of the screen (e.g. your opponent left)
