@@ -172,6 +172,8 @@ function hit(g, att, def, o) {
     if (o.st) a.stDamage += d;
   }
   emit(g, `${nameOf(att)}'s ${o.label} deals ${d} to ${nameOf(def)}${parts.length ? ` (${o.base} base ${parts.join(' ')})` : ''}.`);
+  // Hidan's Curse Ritual: while it lasts, the attacker takes half of what they deal to him
+  if (d > 0 && (def.mem.linkUntil || 0) >= g.T && att !== def) selfDmg(g, att, Math.ceil(d / 2), 'Curse Ritual', def);
   // no Chakra for a hit taken while Substituting: every Substitute costs its full price, even when it loses
   const subbing = o.dAct && o.dAct.kind === 'basic' && o.dAct.type === U;
   if (d > 0 && !subbing) gain(g, def, RULES.HIT_CHAKRA, true);
@@ -261,6 +263,7 @@ function resolve(g, acts) {
     p.hist.push({ kind: acts[i].kind, type: acts[i].type, res: res[i], T: Tn });
     if (p.hist.length > 6) p.hist.shift();
   }
+  for (let i = 0; i < 2; i++) { const p = P[i]; if (p.hp <= 0 && p.f.res.onKO) p.f.res.onKO({ g, me: p, opp: P[1 - i], T: Tn }); }
   const ko0 = P[0].hp <= 0, ko1 = P[1].hp <= 0;
   if (ko0 || ko1) { g.over = true; g.winner = ko0 && ko1 ? -1 : ko0 ? 1 : 0; }
   g.T++;

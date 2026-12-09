@@ -363,3 +363,4 @@ dialog::backdrop { background: #000a; }
 .formPick span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; opacity: .7; }
 .formPick select { flex: 1; max-width: 320px; padding: 8px 10px; font-size: 15px; }
 @media (max-width: 600px) { #grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; } .pickCard .sprite { width: 72px; height: 72px; } .pickCard h3 { font-size: 12px; } }
+.res-ritual { --res: #c2202c; } .res-heart { --res: #e0607a; } .res-kurama { --res: #ff7a1a; } .res-sixpaths { --res: #f5e27a; } .res-inner { --res: #ff8ab8; }

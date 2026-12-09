@@ -1482,5 +1482,25 @@
    0.2576,
    0.5153
   ]
+ },
+ "naruto_sopm": {
+  "front": "battle/naruto-sage-of-six-paths.webp",
+  "w": 258,
+  "h": 440,
+  "box": [
+   0.5007,
+   0.2894,
+   0.5789
+  ]
+ },
+ "sasuke_rinne": {
+  "front": "battle/sasuke-rinne-sharingan.webp",
+  "w": 173,
+  "h": 440,
+  "box": [
+   0.5494,
+   0.4313,
+   0.8627
+  ]
  }
 }
