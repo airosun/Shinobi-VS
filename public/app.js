@@ -219,13 +219,20 @@ function sideHTML(s, player, mine) {
     <div class="subTag">${esc(s.moves.U)}: <b>${s.subCost} Chakra</b>${s.subStreak ? ` (${s.subStreak} in a row)` : ''}</div>`;
 }
 function drawSides(st) { $('#meSide').innerHTML = sideHTML(st.me, st.names[st.seat], !st.spectating); $('#oppSide').innerHTML = sideHTML(st.opp, st.names[1 - st.seat], false); }
-function floatNum(el, diff) {
+function floatNum(el, diff, slot = '') {
   if (!diff) return; const hp = el.querySelector('.hp'); if (!hp) return;
-  const f = document.createElement('div'); f.className = 'floatNum ' + (diff < 0 ? 'loss' : 'gain'); f.textContent = (diff > 0 ? '+' : '−') + Math.abs(diff);
+  const f = document.createElement('div'); f.className = 'floatNum ' + (diff < 0 ? 'loss' : 'gain') + (slot ? ' ' + slot : ''); f.textContent = (diff > 0 ? '+' : '−') + Math.abs(diff);
   hp.parentNode.insertBefore(f, hp); setTimeout(() => f.remove(), 1900);
 }
+// a turn can both hurt and heal: show both numbers, but the bar moves once (to the final HP)
+function hpFloats(el, from, to) {
+  const net = to.hp - from.hp, dmg = to.dmgTurn || 0;
+  const heal = Math.max(to.healTurn || 0, net + Math.min(dmg, from.hp)); // also catches revives (Kakuzu's hearts)
+  if (dmg > 0 && heal > 0) { floatNum(el, -dmg, 'pairL'); floatNum(el, heal, 'pairR'); }
+  else floatNum(el, net);
+}
 function animateBars(el, from, to) {
-  floatNum(el, to.hp - from.hp);
+  hpFloats(el, from, to);
   const pct = 100 * to.hp / to.maxHp, fill = el.querySelector('.hp .fill'), ghost = el.querySelector('.hp .ghost');
   fill.className = `fill ${pct <= 30 ? 'low' : pct <= 60 ? 'mid' : ''}`;
   fill.style.width = pct + '%'; ghost.style.width = pct + '%';

@@ -31,7 +31,7 @@ function effectList(p, g) {
 function side(g, i) {
   const p = g.p[i], o = g.p[1 - i], f = p.f, s = E.sigOf(p, o);
   return {
-    id: f.id, name: f.name, art: art(p), hp: Math.max(0, p.hp), maxHp: p.maxHp, atk: f.atk,
+    id: f.id, name: f.name, art: art(p), hp: Math.max(0, p.hp), maxHp: p.maxHp, dmgTurn: p.dmgTurn || 0, healTurn: p.healTurn || 0, atk: f.atk,
     chakra: p.chakra, maxChakra: p.maxChakra, stReady: p.chakra >= p.maxChakra,
     res: { name: f.res.name, icon: f.res.icon, n: p.res, max: p.maxRes },
     subCost: E.subCost(p), subStreak: p.subStreak, moves: f.moves,

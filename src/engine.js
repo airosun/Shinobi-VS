@@ -37,11 +37,11 @@ function ustat(g, p, key, n = 1) { const st = stat(g, p); if (!st || !n) return;
 function makePlayer(f) {
   const r = f.res;
   return { f, hp: f.hp, maxHp: f.hp, chakra: RULES.START_CHAKRA, maxChakra: f.chakra, res: r.start || 0, maxRes: r.max,
-    subStreak: 0, sigLock: 0, locks: {}, forced: null, burns: [], buff: null, mem: {}, hist: [], dmgTurn: 0, hitTurn: false };
+    subStreak: 0, sigLock: 0, locks: {}, forced: null, burns: [], buff: null, mem: {}, hist: [], dmgTurn: 0, healTurn: 0, hitTurn: false };
 }
 function clonePlayer(p) {
   return { ...p, locks: { ...p.locks }, forced: p.forced && { ...p.forced }, burns: p.burns.map(b => ({ ...b })), buff: p.buff && { ...p.buff },
-    mem: { ...p.mem }, hist: p.hist.slice(-4), dmgTurn: 0, hitTurn: false };
+    mem: { ...p.mem }, hist: p.hist.slice(-4), dmgTurn: 0, healTurn: 0, hitTurn: false };
 }
 function newGame(fA, fB, seed) { return { T: 1, p: [makePlayer(fA), makePlayer(fB)], rng: makeRng(seed), over: false, winner: null }; }
 function cloneGame(g) { return { T: g.T, p: [clonePlayer(g.p[0]), clonePlayer(g.p[1])], rng: g.rng, over: g.over, winner: g.winner, sim: true }; }
@@ -58,7 +58,7 @@ function addRes(g, p, n, why) {
   if (p.res !== b) emit(g, `${nameOf(p)} ${p.res > b ? 'gains' : 'loses'} ${Math.abs(p.res - b)} ${p.f.res.name}${why ? ` (${why})` : ''}: ${p.res}/${p.maxRes}.`);
 }
 function heal(g, p, n, why) {
-  if (p.hp <= 0 || n <= 0) return; const b = p.hp; p.hp = Math.min(p.maxHp, p.hp + n);
+  if (p.hp <= 0 || n <= 0) return; const b = p.hp; p.hp = Math.min(p.maxHp, p.hp + n); p.healTurn = (p.healTurn || 0) + p.hp - b;
   const st = stat(g, p); if (st) st.healed += p.hp - b;
   if (p.hp > b) { emit(g, `${nameOf(p)} heals ${p.hp - b} HP${why ? ` (${why})` : ''}.`); if (why) ustat(g, p, `HP healed (${why})`, p.hp - b); }
 }
@@ -190,7 +190,7 @@ function resolve(g, acts) {
   acts = acts.map(a => ({ ...a }));
   const sigs = [0, 1].map(i => acts[i].kind === 'sig' ? sigOf(P[i], P[1 - i]) : null);
   for (let i = 0; i < 2; i++) if (acts[i].kind === 'basic' && P[i].f.passive.prio === acts[i].type) acts[i].prio = true;
-  for (let i = 0; i < 2; i++) { P[i].dmgTurn = 0; P[i].hitTurn = false; }
+  for (let i = 0; i < 2; i++) { P[i].dmgTurn = 0; P[i].healTurn = 0; P[i].hitTurn = false; }
   // ---- pay costs ----
   for (let i = 0; i < 2; i++) {
     const p = P[i], o = P[1 - i], a = acts[i];
