@@ -1502,5 +1502,45 @@
    0.4313,
    0.8627
   ]
+ },
+ "obito_kid": {
+  "front": "battle/obito-kid.webp",
+  "w": 197,
+  "h": 440,
+  "box": [
+   0.5457,
+   0.2122,
+   0.3797
+  ]
+ },
+ "obito_rampage": {
+  "front": "battle/obito-rampaging.webp",
+  "w": 287,
+  "h": 440,
+  "box": [
+   0.6237,
+   0.1456,
+   0.2606
+  ]
+ },
+ "rin": {
+  "front": "battle/rin.webp",
+  "w": 199,
+  "h": 440,
+  "box": [
+   0.407,
+   0.2101,
+   0.3759
+  ]
+ },
+ "tobi_war": {
+  "front": "battle/tobi-great-war.webp",
+  "w": 288,
+  "h": 440,
+  "box": [
+   0.4271,
+   0.1451,
+   0.2597
+  ]
  }
 }
