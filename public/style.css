@@ -425,3 +425,12 @@ button.small { font-size: 12px; padding: 4px 10px; }
 .mac { position: relative; display: inline-block; line-height: 1; }
 .mac::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: .72em; height: .085em; border-radius: .05em; background: currentColor; }
 .mac.up::after { bottom: .9em; left: 20%; right: 20%; }
+
+/* status durations + tooltips */
+.fxT { font-size: 9px; font-weight: 800; line-height: 1; margin-left: 3px; padding: 2px 3px; border-radius: 4px; background: #ffffff1a; color: #f2e6d2; }
+.fx-ritual { color: #ff3048; border-color: #e0102a !important; }
+.tipPop { position: absolute; z-index: 9999; background: #120c08f2; color: #f2e6d2; border: 1px solid #c79a5a; border-radius: 8px; padding: 6px 9px; font-size: 12px; line-height: 1.35; box-shadow: 0 6px 18px #000a; pointer-events: none; }
+/* Jashin Ritual: red aura (like burn's orange one) */
+.pwrap.has-ritual { border-color: #b3122a; box-shadow: inset 0 -40px 34px -14px #e0102acc, 0 0 18px #e0102a88; }
+.pwrap.has-ritual .portrait { filter: drop-shadow(0 0 6px #ff2a3f) drop-shadow(0 0 14px #b3122a); animation: ritualAura 1.5s ease-in-out infinite; }
+@keyframes ritualAura { 50% { filter: drop-shadow(0 0 9px #ff4a5c) drop-shadow(0 0 22px #e0102a); } }

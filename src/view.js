@@ -11,15 +11,18 @@ function effectList(p, g) {
   for (const kind of Object.keys(E.DOT)) {
     const bs = p.burns.filter(b => (b.kind || 'burn') === kind); if (!bs.length) continue;
     const total = bs.reduce((a, b) => a + b.x * b.left, 0), per = bs.reduce((a, b) => a + b.x, 0);
-    out.push({ id: kind, debuff: true, n: per, tip: `${E.DOT[kind][1]}: ${bs.map(b => `${b.x} × ${b.left} turn${b.left > 1 ? 's' : ''}`).join(', ')} (${total} total)` });
+    const t = Math.max(...bs.map(b => b.left + Math.max(0, (b.start || 0) - Tn)));
+    out.push({ id: kind, debuff: true, n: per, t, tip: `${E.DOT[kind][1]}: takes ${per} damage at the end of each turn for ${t} more turn${t > 1 ? 's' : ''}${bs.length > 1 ? ` (${bs.map(b => `${b.x} × ${b.left}`).join(' + ')})` : ''}, ${total} total.` });
   }
-  if ((p.sigLock || 0) >= Tn) out.push({ id: 'sealed', debuff: true, tip: `Mind Body Switch: can't use ${p.f.sig.name}${p.sigLock > Tn ? ` for ${p.sigLock - Tn + 1} turns` : ' this turn'}` });
+  if ((p.mem.linkUntil || 0) >= Tn) { const t = p.mem.linkUntil - Tn + 1;
+    out.push({ id: 'ritual', t, tip: `Jashin Ritual: whoever hits ${p.f.name} takes half that damage too. ${t} turn${t > 1 ? 's' : ''} left (this one included).` }); }
+  if ((p.sigLock || 0) >= Tn) out.push({ id: 'sealed', debuff: true, t: p.sigLock - Tn + 1, tip: `Mind Body Switch: can't use ${p.f.sig.name}${p.sigLock > Tn ? ` for ${p.sigLock - Tn + 1} turns` : ' this turn'}` });
   for (const t of ['S', 'T', 'U']) if (E.locked(p, t, Tn)) {
     const left = p.locks[t] - Tn + 1;
-    out.push({ id: 'lock', type: t, debuff: true, tip: `Can't use ${TYPE[t]}${left > 1 ? ` for ${left} turns` : ' this turn'}` });
+    out.push({ id: 'lock', type: t, debuff: true, t: left, tip: `Can't use ${TYPE[t]}${left > 1 ? ` for ${left} turns` : ' this turn'}` });
   }
-  if (p.forced && p.forced.T === Tn) out.push({ id: 'forced', debuff: true, tip: `Shadow Possession: must use ${TYPE[p.forced.type]} this turn` });
-  if (p.buff && p.buff.until >= Tn) out.push({ id: 'charge', n: p.buff.bonus, tip: `${p.buff.name}: wins deal +${p.buff.bonus} (${p.buff.until - Tn + 1} turn${p.buff.until > Tn ? 's' : ''} left)` });
+  if (p.forced && p.forced.T === Tn) out.push({ id: 'forced', debuff: true, t: 1, tip: `Shadow Possession: must use ${TYPE[p.forced.type]} this turn` });
+  if (p.buff && p.buff.until >= Tn) out.push({ id: 'charge', n: p.buff.bonus, t: p.buff.until - Tn + 1, tip: `${p.buff.name}: wins deal +${p.buff.bonus} (${p.buff.until - Tn + 1} turn${p.buff.until > Tn ? 's' : ''} left)` });
   return out;
 }
 

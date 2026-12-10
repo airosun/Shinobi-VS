@@ -182,6 +182,7 @@ const ICON = {
   poison: svg('<path fill="currentColor" d="M12 3c2.9 4.1 6 7.6 6 11.2A6 6 0 0 1 6 14.2C6 10.6 9.1 7.1 12 3z"/><circle cx="10" cy="14.5" r="1.7" fill="#e9d7ff"/><circle cx="13.6" cy="17.4" r="1.1" fill="#e9d7ff"/><circle cx="17.5" cy="4.5" r="1.6" fill="currentColor"/><circle cx="20" cy="8.3" r="1" fill="currentColor"/>'),
   insects: svg('<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 5.5 7.2 3.2M15 5.5l1.8-2.3M7.5 11H3.8M16.5 11h3.7M7.6 15l-3 2.4M16.4 15l3 2.4"/></g><ellipse cx="12" cy="8" rx="3.2" ry="2.6" fill="currentColor"/><ellipse cx="12" cy="14.6" rx="4.6" ry="5.8" fill="currentColor"/><path d="M12 9.3v11" stroke="#1a2b12" stroke-width="1.2"/><circle cx="10" cy="13" r=".9" fill="#1a2b12"/><circle cx="14" cy="16" r=".9" fill="#1a2b12"/>'),
   // other effects
+  ritual: svg('<circle cx="12" cy="12" r="9.6" fill="#000" stroke="#e0102a" stroke-width="2.2"/><path d="M6.4 8.6h11.2L12 18.2z" fill="none" stroke="#e0102a" stroke-width="1.8" stroke-linejoin="round"/>'),
   charge: svg('<path fill="currentColor" d="M12 3 19 11h-4.5v9h-5v-9H5z"/>'),
   forced: svg('<g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="9"/><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></g>'),
   sealed: svg('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 12.5c.8 0 1.2-.6 1-1.2-.3-1-1.6-1.3-2.4-.6-1.2 1-.8 3 .6 3.6 2 .8 4.1-.8 4-3-.1-2.9-3-4.6-5.6-3.6-3.3 1.3-4 5.6-1.6 8 2.8 2.9 8 2 9.4-1.8"/>'),
@@ -193,14 +194,15 @@ const ICON = {
 };
 const EFX = ICON;
 const actIcon = t => `<span class="aico a-${t}">${ICON[t] || ''}</span>`;
-const fxBody = e => e.id === 'lock' ? `<span class="lockPair">${ICON[e.type] || ''}${ICON.lock}</span>` : `${ICON[e.id] || '•'}${e.n !== undefined ? `<b>${esc(e.n)}</b>` : ''}`;
+const fxBody = e => (e.id === 'lock' ? `<span class="lockPair">${ICON[e.type] || ''}${ICON.lock}</span>` : `${ICON[e.id] || '•'}${e.n !== undefined ? `<b>${esc(e.n)}</b>` : ''}`)
+  + (e.t ? `<span class="fxT" title="turns left">${esc(e.t)}t</span>` : '');
 const resPips = r => `<div class="resBar res-${r.icon}" title="${esc(r.name)}: ${r.n}/${r.max}">${Array.from({ length: r.max }, (_, i) => `<i class="${i < r.n ? 'on' : ''}"></i>`).join('')}</div>`;
 function sideHTML(s, player, mine) {
   const pct = 100 * s.hp / s.maxHp;
   const ch = `<div class="chakra ${s.chakra >= s.maxChakra ? 'full ready' : ''}"><div class="cfill" style="width:${100 * s.chakra / s.maxChakra}%"></div>${
         Array.from({ length: s.maxChakra }, (_, i) => { const n = i + 1, last = n === s.maxChakra;
           return `<i class="dot ${last ? 'max' : ''} ${n <= s.chakra ? 'on' : ''}" style="left:${100 * n / s.maxChakra}%" ${last ? 'title="Full Chakra: Secret Technique"' : ''}></i>`; }).join('')}</div>`;
-  const fx = s.effects.map(e => `<span class="fx ${e.debuff ? 'bad' : 'good'} fx-${e.id}${e.type ? ' a-' + e.type : ''}" title="${esc(e.tip)}">${fxBody(e)}</span>`).join('');
+  const fx = s.effects.map(e => `<span class="fx ${e.debuff ? 'bad' : 'good'} fx-${e.id}${e.type ? ' a-' + e.type : ''}" data-tip="${esc(e.tip)}" tabindex="0" role="button" aria-label="${esc(e.tip)}">${fxBody(e)}</span>`).join('');
   return `
     <div class="pname">${esc(player)}${mine ? ' (you)' : ''}</div>
     <div class="cname">${esc(s.name)}</div>
@@ -401,3 +403,21 @@ function renderStats(st) {
     <h3 class="sh">Shinobi mechanics</h3><div class="mechs">${[0, 1].map(i => mech(P[idx[i]], sides[i], names[i])).join('')}</div>
     <h3 class="sh">Action mix</h3><div class="mixes"><div><div class="small">${esc(names[0])}</div>${mix(P[me])}</div><div><div class="small">${esc(names[1])}</div>${mix(P[op])}</div></div>`;
 }
+
+// status tooltips: hover on desktop, tap on touch screens
+(() => {
+  const pop = document.createElement('div'); pop.className = 'tipPop'; pop.hidden = true; document.body.appendChild(pop);
+  let cur = null, timer = 0;
+  const show = el => { cur = el; pop.textContent = el.dataset.tip; pop.hidden = false;
+    const r = el.getBoundingClientRect(), w = Math.min(260, innerWidth - 16); pop.style.maxWidth = w + 'px';
+    const pr = pop.getBoundingClientRect();
+    pop.style.left = Math.max(8, Math.min(innerWidth - pr.width - 8, r.left + r.width / 2 - pr.width / 2)) + 'px';
+    pop.style.top = (r.top - pr.height - 8 >= 4 ? r.top - pr.height - 8 : r.bottom + 8) + scrollY + 'px';
+    clearTimeout(timer); timer = setTimeout(hide, 4000); };
+  const hide = () => { pop.hidden = true; cur = null; };
+  document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('[data-tip]'); if (el) show(el); });
+  document.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('[data-tip]'); if (el && !el.contains(e.relatedTarget)) hide(); });
+  document.addEventListener('click', e => { const el = e.target.closest('[data-tip]'); if (el) { e.stopPropagation(); if (cur === el && !pop.hidden && matchMedia('(hover: none)').matches) hide(); else show(el); } else hide(); }, true);
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.tip) { e.preventDefault(); show(e.target); } if (e.key === 'Escape') hide(); });
+  addEventListener('scroll', hide, { passive: true });
+})();
