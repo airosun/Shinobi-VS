@@ -29,26 +29,47 @@ const code = () => { let c; do c = Math.random().toString(36).slice(2, 6).toUppe
 const allowed = (r, id) => !!BY_ID[id];
 const randomPick = () => SHINOBI[(Math.random() * SHINOBI.length) | 0].id;
 
-function newRoom(cpu) {
-  const r = { code: code(), cpu, seats: [null, null], picks: [null, null], random: [false, false], game: null, pending: [null, null], log: [], rematch: [false, false], reveal: null };
+// A PvP room starts in a lobby: everyone joins the line, the host begins, and the first two in line play.
+// Everyone else in the room spectates. A CPU room skips the lobby.
+const MAX_MEMBERS = 8;
+function newRoom(cpu, m) {
+  const r = { code: code(), cpu, members: [m], hostPid: m.pid, phase: cpu ? 'select' : 'lobby', seats: cpu ? [m, { cpu: true, name: 'CPU' }] : [null, null],
+    picks: [null, null], random: [false, false], game: null, pending: [null, null], log: [], rematch: [false, false], reveal: null };
   rooms.set(r.code, r);
   return r;
 }
-function seatOf(r, id) { return r.seats.findIndex(s => s && s.id === id); }
-function resetPicks(r) { r.game = null; r.picks = [null, null]; r.random = [false, false]; r.log = []; r.reveal = null; }
-
-function lobby(r, i = 0) {
-  return { code: r.code, cpu: r.cpu, host: i === 0, players: r.seats.map((s, k) => s && { name: s.name, picked: !!r.picks[k], away: !!s.away }), myPick: r.random[i] ? 'random' : r.picks[i] };
+const sockOf = m => m && !m.cpu && m.id && io.sockets.sockets.get(m.id);
+function resetPicks(r) { r.game = null; r.picks = [null, null]; r.random = [false, false]; r.log = []; r.reveal = null; r.pending = [null, null]; r.rematch = [false, false]; }
+function roomMsg(r, me) {
+  return { code: r.code, phase: r.phase, host: me.pid === r.hostPid,
+    members: r.members.map(m => ({ name: m.name, away: !!m.away, host: m.pid === r.hostPid, me: m === me, seat: r.seats.indexOf(m) })),
+    players: r.seats.map((s, k) => s && { name: s.name, picked: !!r.picks[k] }) };
+}
+function selectMsg(r, i) {
+  return { code: r.code, cpu: r.cpu, watching: Math.max(0, r.members.length - 2), players: r.seats.map((s, k) => s && { name: s.name, picked: !!r.picks[k], away: !!s.away }),
+    myPick: r.random[i] ? 'random' : r.picks[i] };
 }
 function push(r) {
-  r.seats.forEach((s, i) => {
-    if (!s || s.cpu) return;
-    const sock = s.id && io.sockets.sockets.get(s.id);
-    if (!sock) return;
-    if (!r.game) sock.emit('lobby', lobby(r, i));
-    else sock.emit('state', { ...view(r.game, i, r.pending, r.reveal), log: r.log.slice(-300), names: r.seats.map(x => x && x.name), code: r.code, cpu: r.cpu,
+  for (const m of r.members) {
+    const sock = sockOf(m); if (!sock) continue;
+    const i = r.seats.indexOf(m);
+    if (r.phase === 'lobby' || (r.phase === 'select' && i < 0)) { sock.emit('room', roomMsg(r, m)); continue; }
+    if (r.phase === 'select') { sock.emit('lobby', selectMsg(r, i)); continue; }
+    const spec = i < 0, v = view(r.game, spec ? 0 : i, r.pending, r.reveal);
+    if (spec) v.actions = [];
+    sock.emit('state', { ...v, spectating: spec, log: r.log.slice(-300), names: r.seats.map(x => x && x.name), code: r.code, cpu: r.cpu,
+      watching: Math.max(0, r.members.length - 2),
       away: r.seats.map(x => !!(x && x.away)), rematch: r.rematch, stats: r.game.over ? { players: r.game.stats, timeline: r.timeline, turns: r.game.T - 1 } : null });
-  });
+  }
+}
+function notifyAll(r, text, except) { for (const m of r.members) { const s = m !== except && sockOf(m); if (s) s.emit('notice', text); } }
+// back to the lobby; the loser of the last match (or player 2 on a draw) goes to the back of the line
+function toLobby(r) {
+  if (r.game && r.game.over && !r.cpu) {
+    const loser = r.seats[r.game.winner === 0 ? 1 : r.game.winner === 1 ? 0 : 1];
+    const k = r.members.indexOf(loser); if (k >= 0) { r.members.splice(k, 1); r.members.push(loser); }
+  }
+  r.phase = 'lobby'; r.seats = [null, null]; resetPicks(r);
 }
 const who = (g, names, i) => E.nameOf(g.p[0]) === E.nameOf(g.p[1]) ? `${names[i]}'s ${E.nameOf(g.p[i])}` : E.nameOf(g.p[i]);
 function start(r) {
@@ -59,6 +80,7 @@ function start(r) {
   r.timeline = [{ turn: 0, hp: r.game.p.map(p => p.hp), chakra: r.game.p.map(p => p.chakra) }];
   const names = r.seats.map(x => x.name);
   r.log = [{ turn: 0, lines: [`Hajime! ${who(r.game, names, 0)} vs ${who(r.game, names, 1)}`] }];
+  r.phase = 'battle';
   push(r);
 }
 function tryResolve(r) {
@@ -95,62 +117,70 @@ function tryResolve(r) {
   push(r);
 }
 
-// Players are identified by a per-browser id (pid), so a reload or a sleeping phone drops you back into your game.
+// Players are identified by a per-browser id (pid), so a reload or a sleeping phone drops you back into your room.
 const GRACE_CPU = 30 * 60e3, GRACE_PVP = 5 * 60e3;
-function roomOfPid(pid) { if (!pid) return null; for (const r of rooms.values()) if (r.seats.some(s => s && s.pid === pid)) return r; return null; }
-function dropSeat(r, i) {
-  const s = r.seats[i]; if (s && s.timer) clearTimeout(s.timer);
-  r.seats[i] = null;
-  if (r.seats.every(x => !x || x.cpu)) { r.seats.forEach(x => x && x.timer && clearTimeout(x.timer)); rooms.delete(r.code); }
-  else { resetPicks(r); push(r); }
+function roomOfPid(pid) { if (!pid) return null; for (const r of rooms.values()) if (r.members.some(m => m.pid === pid)) return r; return null; }
+function dropMember(r, m) {
+  if (m.timer) clearTimeout(m.timer);
+  const k = r.members.indexOf(m); if (k < 0) return;
+  r.members.splice(k, 1);
+  if (!r.members.length || r.cpu) { rooms.delete(r.code); return; }
+  if (r.hostPid === m.pid) r.hostPid = r.members[0].pid;
+  const seat = r.seats.indexOf(m);
+  if (seat >= 0) {
+    const live = r.phase === 'battle' && r.game && !r.game.over;
+    r.phase = 'lobby'; r.seats = [null, null]; resetPicks(r);
+    notifyAll(r, live ? `${m.name} left the match. Back to the lobby.` : `${m.name} left the room. Back to the lobby.`);
+  } else notifyAll(r, `${m.name} left the room.`);
+  push(r);
 }
 
 io.on('connection', sock => {
   const pid = String((sock.handshake.auth && sock.handshake.auth.pid) || '').slice(0, 64) || null;
   let room = roomOfPid(pid);
-  if (room) { const s = room.seats.find(x => x && x.pid === pid); if (s.timer) { clearTimeout(s.timer); s.timer = null; } s.id = sock.id; s.away = false; push(room); }
+  if (room) { const m = room.members.find(x => x.pid === pid); if (m.timer) { clearTimeout(m.timer); m.timer = null; } m.id = sock.id; m.away = false; push(room); }
   else sock.emit('noRoom');
-  const leave = () => {
-    if (!room) return;
-    const r = room, i = seatOf(r, sock.id); room = null;
-    if (i < 0) return;
-    // tell a human opponent why they're back at shinobi select
-    const other = r.seats[1 - i], os = other && !other.cpu && other.id && io.sockets.sockets.get(other.id);
-    if (os) os.emit('notice', r.game && !r.game.over ? `${r.seats[i].name} left the match.` : `${r.seats[i].name} left the room.`);
-    dropSeat(r, i);
-  };
+  const me = () => room && room.members.find(x => x.id === sock.id);
+  const seat = () => { const m = me(); return m ? room.seats.indexOf(m) : -1; };
+  const leave = () => { if (!room) return; const r = room, m = me(); room = null; if (m) dropMember(r, m); };
   const away = () => {
-    if (!room) return;
-    const r = room, i = seatOf(r, sock.id); if (i < 0) return;
-    const s = r.seats[i]; s.away = true; s.id = null;
-    s.timer = setTimeout(() => { if (r.seats[i] === s && s.away) dropSeat(r, i); }, r.cpu ? GRACE_CPU : GRACE_PVP);
+    const m = me(); if (!m) return;
+    const r = room; m.away = true; m.id = null;
+    m.timer = setTimeout(() => { if (m.away && r.members.includes(m)) dropMember(r, m); }, r.cpu ? GRACE_CPU : GRACE_PVP);
     push(r);
   };
   const nm = (n, d) => String(n || '').trim().slice(0, 16) || d;
-  sock.on('cpu', ({ name }) => { leave(); room = newRoom(true); room.seats = [{ id: sock.id, pid, name: nm(name, 'Player') }, { cpu: true, name: 'CPU' }]; sock.emit('lobby', lobby(room)); });
-  sock.on('create', ({ name }) => { leave(); room = newRoom(false); room.seats[0] = { id: sock.id, pid, name: nm(name, 'Player 1') }; sock.emit('lobby', lobby(room)); });
+  sock.on('cpu', ({ name }) => { leave(); room = newRoom(true, { id: sock.id, pid, name: nm(name, 'Player') }); push(room); });
+  sock.on('create', ({ name }) => { leave(); room = newRoom(false, { id: sock.id, pid, name: nm(name, 'Player 1') }); push(room); });
   sock.on('join', ({ name, code: c }) => {
-    const r = rooms.get(String(c || '').toUpperCase());
+    const r = rooms.get(String(c || '').toUpperCase().trim());
     if (!r || r.cpu) return sock.emit('err', 'Room not found.');
     if (r === room) return push(r);
-    const free = r.seats.findIndex(s => !s);
-    if (free < 0) return sock.emit('err', 'That room is full.');
+    if (r.members.length >= MAX_MEMBERS) return sock.emit('err', 'That room is full.');
     leave(); room = r;
-    r.seats[free] = { id: sock.id, pid, name: nm(name, `Player ${free + 1}`) };
+    const m = { id: sock.id, pid, name: nm(name, `Player ${r.members.length + 1}`) };
+    r.members.push(m);
+    notifyAll(r, `${m.name} joined the room.`, m);
     push(r);
   });
+  sock.on('begin', () => {
+    const m = me(); if (!m || room.cpu || room.phase !== 'lobby' || m.pid !== room.hostPid) return;
+    if (room.members.length < 2) return sock.emit('err', 'You need at least 2 people in the room.');
+    room.seats = [room.members[0], room.members[1]]; resetPicks(room); room.phase = 'select';
+    push(room);
+  });
   sock.on('pick', ({ id, random }) => {
-    if (!room || room.game) return;
-    const i = seatOf(room, sock.id); if (i < 0) return;
+    if (!room || room.phase !== 'select') return;
+    const i = seat(); if (i < 0) return;
     if (!random && !allowed(room, id)) return sock.emit('err', 'Unknown shinobi.');
     if (random) id = randomPick(room);
     room.picks[i] = id; room.random[i] = !!random;
     if (room.cpu) room.picks[1] = randomPick(room);
-    if (room.picks.every(Boolean) && room.seats.every(Boolean)) start(room); else push(room);
+    if (room.picks.every(Boolean)) start(room); else push(room);
   });
   sock.on('act', a => {
     if (!room || !room.game || room.game.over || !a) return;
-    const i = seatOf(room, sock.id); if (i < 0 || room.pending[i]) return;
+    const i = seat(); if (i < 0 || room.pending[i]) return;
     if (a.turn !== room.game.T) return;
     const want = { kind: a.kind, type: a.type };
     const legal = E.legalActions(room.game, i).find(l => E.sameAct(l, want));
@@ -160,11 +190,12 @@ io.on('connection', sock => {
   });
   sock.on('rematch', () => {
     if (!room || !room.game || !room.game.over) return;
-    const i = seatOf(room, sock.id); if (i < 0) return;
+    const i = seat(); if (i < 0) return;
     room.rematch[i] = true; if (room.cpu) room.rematch[1] = true;
     if (room.rematch.every(Boolean)) start(room); else push(room);
   });
-  sock.on('newShinobi', () => { if (!room) return; resetPicks(room); push(room); });
+  sock.on('newShinobi', () => { if (!room || seat() < 0) return; resetPicks(room); room.phase = 'select'; push(room); });
+  sock.on('toLobby', () => { if (!room || room.cpu || seat() < 0 || (room.game && !room.game.over)) return; toLobby(room); push(room); });
   sock.on('leave', leave);
   sock.on('disconnect', away);
 });

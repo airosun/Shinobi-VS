@@ -18,7 +18,20 @@
   <!-- Home -->
   <section id="home" class="screen">
     <div class="hero">
-      <div class="rps"><span class="S">Strike</span><i>beats</i><span class="T">Ninja Tool</span><i>beats</i><span class="U">Substitute</span><i>beats</i><span class="S">Strike</span></div>
+      <div class="tri" aria-label="Strike beats Ninja Tool, Ninja Tool beats Substitute, Substitute beats Strike">
+        <svg viewBox="0 0 320 250" class="triSvg" aria-hidden="true">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9b79c"/></marker></defs>
+          <path d="M182 62 L248 168" class="triArrow" marker-end="url(#ah)"/>
+          <path d="M214 206 L106 206" class="triArrow" marker-end="url(#ah)"/>
+          <path d="M72 168 L138 62" class="triArrow" marker-end="url(#ah)"/>
+          <text x="236" y="108" class="triBeats">beats</text>
+          <text x="160" y="228" class="triBeats" text-anchor="middle">beats</text>
+          <text x="84" y="108" class="triBeats" text-anchor="end">beats</text>
+        </svg>
+        <span class="triNode S" style="left:50%;top:14%">Strike</span>
+        <span class="triNode T" style="left:82%;top:82%">Ninja Tool</span>
+        <span class="triNode U" style="left:18%;top:82%">Substitute</span>
+      </div>
       <h2>Read your opponent. Win the exchange.</h2>
       <p>Every shinobi has their own resource, a Signature move that spends it, a Passive that powers up one basic action, and a Secret Technique for a full Chakra bar. Both players lock in at once, then the scrolls flip.</p>
     </div>
@@ -31,10 +44,23 @@
       <div class="joinRow"><input id="code" maxlength="4" placeholder="ROOM CODE"><button id="joinBtn" class="ghost">Join room</button></div>
     </div>
     <div class="rulesStrip">
-      <div><b>ATK</b><span>damage for a winning Strike or Ninja Tool; a winning Substitute counters for 1.5×</span></div>
-      <div><b>1, 2, 3…</b><span>Chakra per Substitute: each one in a row costs 1 more</span></div>
-      <div><b>Own</b><span>resource per shinobi, spent on their Signature move</span></div>
-      <div><b>Full</b><span>Chakra for a Secret Technique: it always hits, a Substitute halves it</span></div>
+      <div class="rS"><b>Strike</b><span>Beats Ninja Tool and deals your ATK. Strike against Strike is a clash: each side takes half the other's ATK. +1 Chakra.</span></div>
+      <div class="rT"><b>Ninja Tool</b><span>Beats Substitute and deals your ATK. Two Ninja Tools cancel out. +1 Chakra.</span></div>
+      <div class="rU"><b>Substitute</b><span>Beats Strike and counters for 1.5× ATK, and halves a Secret Technique. Costs Chakra: 1, then 2, then 3 for each one in a row.</span></div>
+      <div class="rSig"><b>Signature</b><span>Spends your shinobi's own resource. Counts as a Strike, Ninja Tool or Substitute, beats a basic action of its type, and has its own effect.</span></div>
+    </div>
+  </section>
+
+  <!-- Room lobby (also where spectators wait while the players choose) -->
+  <section id="room" class="screen hidden">
+    <div class="roomCard scroll">
+      <div class="roomHead"><span>Room</span><b id="roomCode"></b><button id="copyCode" class="ghost small">Copy</button></div>
+      <p id="roomStatus" class="roomStatus"></p>
+      <ol id="roomList" class="roomList"></ol>
+      <div class="row center">
+        <button id="beginBtn" class="primary hidden">Begin match</button>
+        <button id="roomLeave" class="ghost">Leave room</button>
+      </div>
     </div>
   </section>
 
@@ -42,6 +68,7 @@
   <section id="select" class="screen hidden">
     <div class="bar">
       <div id="lobbyInfo"></div>
+      <button id="selLeave" class="ghost leaveBtn">⟵ Leave room</button>
       <button id="randomBtn" class="randomBtn">🎲 Random</button>
       <input id="search" placeholder="Search shinobi…">
       <select id="typeFilter"><option value="">All Signature types</option><option>Strike</option><option>Ninja Tool</option><option>Substitute</option></select>
@@ -71,6 +98,7 @@
       <button id="statsBtn" class="statsBtn">📜 Battle report</button>
       <button id="rematchBtn" class="primary">Rematch</button>
       <button id="newBtn" class="ghost">Pick new shinobi</button>
+      <button id="lobbyBtn" class="ghost">Back to lobby</button>
       <button id="homeBtn" class="ghost">Leave</button>
     </div>
     <div class="logShade" id="logShade"></div>

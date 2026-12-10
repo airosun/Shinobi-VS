@@ -9,7 +9,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 let KITS = [], BY = {}, ART = {}, PORT = {}, myPick = null;
 let shown = null, lastStats = null, animating = false, queued = null, lastAnimTurn = 0, logTurnsShown = 0, hajime = false;
 
-const screens = ['home', 'select', 'battle'];
+const screens = ['home', 'room', 'select', 'battle'];
 const show = id => { const was = $('#' + id).classList.contains('hidden'); screens.forEach(s => $('#' + s).classList.toggle('hidden', s !== id)); if (was) window.scrollTo(0, 0); };
 const nameVal = () => $('#name').value.trim() || 'Shinobi';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -37,9 +37,13 @@ $('#rematchBtn').onclick = () => socket.emit('rematch');
 $('#newBtn').onclick = () => { myPick = null; socket.emit('newShinobi'); };
 const leaveMatch = () => { socket.emit('leave'); myPick = null; resetBattle(); show('home'); };
 $('#homeBtn').onclick = leaveMatch;
+$('#lobbyBtn').onclick = () => socket.emit('toLobby');
+$('#roomLeave').onclick = $('#selLeave').onclick = leaveMatch;
+$('#beginBtn').onclick = () => socket.emit('begin');
+$('#copyCode').onclick = () => { const c = $('#roomCode').textContent; (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => toast('Room code copied.'), () => toast('Room code: ' + c)); };
 $('#leaveBtn').onclick = () => {
-  const live = shown && !shown.over;
-  if (!live || confirm(shown.cpu ? 'Leave this battle? It will end and won\'t be saved.' : 'Leave this match? Your opponent will be sent back to shinobi select.')) leaveMatch();
+  const live = shown && !shown.over && !shown.spectating;
+  if (!live || confirm(shown.cpu ? 'Leave this battle? It will end and won\'t be saved.' : 'Leave this match? Everyone goes back to the lobby.')) leaveMatch();
 };
 $('#logToggle').onclick = () => { const c = $('#logBox').classList.toggle('collapsed'); $('#logToggle').textContent = c ? 'Show full log ▾' : 'Hide full log ▴'; };
 let logWasCollapsed = true;
@@ -124,7 +128,7 @@ function toast(m) { const t = document.createElement('div'); t.className = 'toas
 socket.on('notice', toast);
 const conn = document.createElement('div'); conn.id = 'connBar'; conn.className = 'hidden'; document.body.appendChild(conn);
 const setConn = txt => { conn.textContent = txt || ''; conn.classList.toggle('hidden', !txt); };
-const inMatch = () => !$('#battle').classList.contains('hidden') || !$('#select').classList.contains('hidden');
+const inMatch = () => ['battle', 'select', 'room'].some(id => !$('#' + id).classList.contains('hidden'));
 socket.on('disconnect', () => { if (inMatch()) setConn('Connection lost — reconnecting…'); });
 socket.on('connect', () => setConn(''));
 const wake = () => { if (document.visibilityState === 'visible' && !socket.connected) { if (inMatch()) setConn('Reconnecting…'); socket.connect(); } };
@@ -135,7 +139,23 @@ socket.on('lobby', l => {
   if (l.myPick !== myPick) myPick = l.myPick || null;
   renderGrid();
   const others = l.players.map(p => p ? `${esc(p.name)}${p.picked ? ' ✓' : ''}` : '<i>waiting…</i>').join(' vs ');
-  $('#lobbyInfo').innerHTML = l.cpu ? 'Choose your shinobi. The CPU picks at random.' : `Room <b>${l.code}</b> · ${others} · share the code with a friend`;
+  $('#lobbyInfo').innerHTML = l.cpu ? 'Choose your shinobi. The CPU picks at random.' : `Room <b>${l.code}</b> · ${others}${l.watching ? ` · ${l.watching} watching` : ''}`;
+});
+// the room lobby: who's in line, and (for spectators) the players choosing shinobi
+socket.on('room', r => {
+  resetBattle(); myPick = null; show('room');
+  $('#roomCode').textContent = r.code;
+  const playing = r.phase === 'select';
+  $('#roomStatus').innerHTML = playing
+    ? `${r.players.map(p => `<b>${esc(p.name)}</b>${p.picked ? ' ✓' : ''}`).join(' and ')} are choosing shinobi. You'll spectate the battle.`
+    : r.members.length < 2 ? 'Share the code. The match can start once someone joins.'
+    : r.host ? 'The first two in line play. Everyone else spectates and waits their turn.' : 'Waiting for the host to begin. The first two in line play.';
+  $('#roomList').innerHTML = r.members.map((m, k) => {
+    const badge = playing ? (m.seat >= 0 ? '<span class="badge play">Playing</span>' : '<span class="badge">Watching</span>')
+      : k < 2 ? '<span class="badge play">Next match</span>' : '<span class="badge">In line</span>';
+    return `<li class="${!playing && k < 2 ? 'next' : ''}"><span class="nm">${esc(m.name)}${m.me ? ' (you)' : ''}${m.host ? ' ★' : ''}</span>${m.away ? '<span class="away">away</span>' : ''}${badge}</li>`;
+  }).join('');
+  const b = $('#beginBtn'); b.classList.toggle('hidden', !r.host || playing); b.disabled = r.members.length < 2;
 });
 
 // ---------- side panels ----------
@@ -194,7 +214,7 @@ function sideHTML(s, player, mine) {
     ${resPips(s.res)}
     <div class="subTag">${esc(s.moves.U)}: <b>${s.subCost} Chakra</b>${s.subStreak ? ` (${s.subStreak} in a row)` : ''}</div>`;
 }
-function drawSides(st) { $('#meSide').innerHTML = sideHTML(st.me, st.names[st.seat], true); $('#oppSide').innerHTML = sideHTML(st.opp, st.names[1 - st.seat], false); }
+function drawSides(st) { $('#meSide').innerHTML = sideHTML(st.me, st.names[st.seat], !st.spectating); $('#oppSide').innerHTML = sideHTML(st.opp, st.names[1 - st.seat], false); }
 function floatNum(el, diff) {
   if (!diff) return; const hp = el.querySelector('.hp'); if (!hp) return;
   const f = document.createElement('div'); f.className = 'floatNum ' + (diff < 0 ? 'loss' : 'gain'); f.textContent = (diff > 0 ? '+' : '−') + Math.abs(diff);
@@ -254,16 +274,25 @@ function drawControls(st) {
     document.querySelectorAll('#actions button').forEach(x => (x.disabled = true));
     cardBack($('#meCard'), true);
   });
-  $('#status').textContent = st.over ? (st.winner === -1 ? 'Hikiwake: a draw.' : st.winner === st.seat ? 'Victory!' : 'Defeat.')
+  const spec = !!st.spectating;
+  $('#actions').classList.toggle('hidden', spec);
+  if (spec) $('#status').innerHTML = `<span class="specBadge">Spectating</span>` + esc(st.over ? (st.winner === -1 ? 'Hikiwake: a draw.' : `${st.names[st.winner]} wins!`)
+    : `${st.names[0]} vs ${st.names[1]}` + (st.waiting && st.oppReady ? '' : st.waiting ? ` · ${st.names[0]} locked in` : st.oppReady ? ` · ${st.names[1]} locked in` : ''));
+  else $('#status').textContent = st.over ? (st.winner === -1 ? 'Hikiwake: a draw.' : st.winner === st.seat ? 'Victory!' : 'Defeat.')
     : st.away && st.away[1 - st.seat] ? `${st.names[1 - st.seat]} disconnected — holding their spot for a few minutes…`
     : st.waiting ? 'Locked in — waiting for your opponent…' : st.oppReady ? 'Your opponent has locked in.' : 'Choose your action.';
   $('#after').classList.toggle('hidden', !st.over);
-  $('#leaveBtn').classList.toggle('hidden', !!st.over);
+  $('#leaveBtn').classList.toggle('hidden', !!st.over && !spec);
+  $('#leaveBtn').textContent = spec || !st.cpu ? '⟵ Leave room' : '⟵ Leave match';
+  for (const id of ['#rematchBtn', '#newBtn']) $(id).classList.toggle('hidden', spec);
+  $('#lobbyBtn').classList.toggle('hidden', spec || !!st.cpu);
+  $('#homeBtn').textContent = st.cpu ? 'Leave' : 'Leave room';
+  $('#homeBtn').classList.toggle('hidden', spec);
   const rb = $('#resultBanner'); rb.classList.toggle('hidden', !st.over);
   document.querySelector('.cards').classList.toggle('ended', !!st.over);
   if (st.over) {
     const n = i => { const f = i === st.seat ? st.me : st.opp; return st.me.name === st.opp.name ? `${st.names[i]}'s ${f.name}` : f.name; };
-    rb.className = st.winner === -1 ? 'draw' : st.winner === st.seat ? 'mine' : 'theirs';
+    rb.className = st.winner === -1 ? 'draw' : st.winner === st.seat || spec ? 'mine' : 'theirs';
     rb.querySelector('.rbJp').textContent = st.winner === -1 ? '引き分け' : '勝負あり';
     rb.querySelector('.rbTop').textContent = st.winner === -1 ? 'Hikiwake!' : 'Shobu Ari!';
     rb.querySelector('.rbWho').textContent = st.winner === -1 ? 'Draw' : `${n(st.winner)} wins!`;

@@ -383,3 +383,31 @@ dialog::backdrop { background: #000a; }
 .res-thread { --res: #c8b8a0; } .res-wind { --res: #b8f0d0; } .res-life { --res: #f0a0b8; } .res-wood { --res: #7a9a4a; } .res-mark { --res: #e8d070; }
 .res-blade { --res: #9fd0e8; } .res-golem { --res: #b08860; } .res-lime { --res: #e8e0c0; } .res-blackbolt { --res: #8a7ad8; } .res-fury { --res: #e06050; } .res-water { --res: #5ab0f0; } .res-curse { --res: #d89040; }
 .res-staff { --res: #c09040; } .res-chain { --res: #e0b060; } .res-ice { --res: #a8e0ff; } .res-mist { --res: #c0d0d8; }
+
+/* home: action triangle */
+.tri { position: relative; width: min(320px, 86vw); aspect-ratio: 320 / 250; margin: 0 auto; }
+.triSvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.triArrow { stroke: #c9b79c; stroke-width: 3; fill: none; }
+.triBeats { fill: var(--muted); font-size: 13px; font-style: italic; }
+.triNode { position: absolute; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; color: #fff; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 10px #0008; }
+.triNode.S { background: var(--S); } .triNode.T { background: var(--T); } .triNode.U { background: var(--U); }
+.rulesStrip div { text-align: left; }
+.rulesStrip b { font-size: 20px; }
+.rulesStrip .rS b { color: var(--S); } .rulesStrip .rT b { color: var(--T); } .rulesStrip .rU b { color: var(--U); } .rulesStrip .rSig b { color: #b89cf0; }
+.rulesStrip span { font-size: 13px; line-height: 1.45; display: block; }
+/* room lobby */
+.roomCard { max-width: 520px; margin: 18px auto; padding: 20px; display: grid; gap: 12px; }
+.roomHead { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.roomHead span { color: #6b5537; text-transform: uppercase; letter-spacing: .1em; font-size: 13px; }
+.roomHead b { font-family: var(--display); font-weight: 400; font-size: 40px; letter-spacing: .12em; color: var(--accent); }
+button.small { font-size: 12px; padding: 4px 10px; }
+.roomStatus { text-align: center; color: #6b5537; margin: 0; }
+.roomList li::before { color: #8a6a3e !important; } .roomList li .away { color: #8a6a3e !important; }
+.roomList { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; counter-reset: q; }
+.roomList li { counter-increment: q; display: flex; align-items: center; gap: 10px; background: #fffaf0; color: var(--ink); border: 1px solid #b5915e; border-radius: 10px; padding: 9px 12px; }
+.roomList li::before { content: counter(q); width: 22px; text-align: center; color: var(--muted); font-weight: 800; }
+.roomList li.next { border: 2px solid var(--accent); }
+.roomList li .nm { flex: 1; font-weight: 700; } .roomList li .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #3a2410; color: #f2c28a; }
+.roomList li .badge.play { background: #12301c; color: #9fe0b4; } .roomList li .away { color: var(--muted); font-size: 12px; }
+#selLeave { margin-left: auto; }
+.specBadge { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #102540; color: #a9cbff; margin-right: 8px; }

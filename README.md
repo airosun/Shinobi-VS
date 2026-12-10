@@ -30,7 +30,7 @@ npm test           # CPU-vs-CPU games for every pairing, with win rates
 | `src/kits.js` | Every kit: stats, Ninja Tool / Substitute names, resource, Signature, Passive, Secret Technique (text + effects) |
 | `src/ai.js` | CPU: one-turn lookahead solved as a zero-sum game |
 | `src/view.js` | What each player may see, action buttons, turn reveal |
-| `server.js` | Express + Socket.IO: CPU games, rooms, rematches |
+| `server.js` | Express + Socket.IO: CPU games, room lobby (line + host Begin), spectators, rematches |
 | `public/` | Client; sprites in `public/sprites/battle/` (copied from Shinobi Showdown) |
 
 ## Shinobi Dex
