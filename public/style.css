@@ -421,3 +421,7 @@ button.small { font-size: 12px; padding: 4px 10px; }
 .rosterNo { position: absolute; top: 6px; left: 8px; font-size: 11px; font-weight: 800; color: #8a6a3e; letter-spacing: .04em; }
 .rosterNo.inline { position: static; display: block; margin-bottom: 2px; }
 .dexNo { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+/* macron vowels in the display font (see macron.js) */
+.mac { position: relative; display: inline-block; line-height: 1; }
+.mac::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: .72em; height: .085em; border-radius: .05em; background: currentColor; }
+.mac.up::after { bottom: .9em; left: 20%; right: 20%; }

@@ -52,6 +52,7 @@
   <div class="dexGrid" id="grid"></div>
 </main>
 <div id="detail"><div class="dPanel" id="dPanel"></div></div>
+<script src="macron.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
