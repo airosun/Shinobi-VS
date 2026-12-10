@@ -380,3 +380,5 @@ dialog::backdrop { background: #000a; }
 #actions .btnTitle { display: inline-flex; align-items: center; justify-content: center; }
 #actions .sig .aico .ico { filter: drop-shadow(0 0 3px #c9a0ff); }
 .lockSmall .ico { width: 11px; height: 11px; vertical-align: -1px; margin-right: 3px; color: #f2d38a; }
+.res-thread { --res: #c8b8a0; } .res-wind { --res: #b8f0d0; } .res-life { --res: #f0a0b8; } .res-wood { --res: #7a9a4a; } .res-mark { --res: #e8d070; }
+.res-staff { --res: #c09040; } .res-chain { --res: #e0b060; } .res-ice { --res: #a8e0ff; } .res-mist { --res: #c0d0d8; }
