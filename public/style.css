@@ -384,6 +384,7 @@ dialog::backdrop { background: #000a; }
 .res-blade { --res: #9fd0e8; } .res-golem { --res: #b08860; } .res-lime { --res: #e8e0c0; } .res-blackbolt { --res: #8a7ad8; } .res-fury { --res: #e06050; } .res-water { --res: #5ab0f0; } .res-curse { --res: #d89040; }
 .res-ink { --res: #8890a0; } .res-will { --res: #f08a3a; } .res-needle { --res: #a0e070; }
 .res-flute { --res: #e07aa0; } .res-bone { --res: #f0ece0; }
+.res-dust { --res: #e8e4d8; } .res-venom { --res: #9a6ad0; } .res-dimension { --res: #c8b0f0; }
 .res-staff { --res: #c09040; } .res-chain { --res: #e0b060; } .res-ice { --res: #a8e0ff; } .res-mist { --res: #c0d0d8; }
 
 /* home: action triangle */
