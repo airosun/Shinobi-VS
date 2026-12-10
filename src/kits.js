@@ -645,7 +645,7 @@ const KITS = [
     st: { name: 'Vacuum Serial Waves', dmg: 32, text: '32 damage.' },
   },
   {
-    id: 'kushina', name: 'Kushina Uzumaki', hp: 150, atk: 11, chakra: 10,
+    id: 'kushina', name: 'Kushina Uzumaki', hp: 140, atk: 11, chakra: 10,
     moves: { S: 'Strike', T: 'Kunai', U: 'Log Substitution' },
     res: { name: 'Adamantine Chains', icon: 'chain', max: 4, text: '+1 at the end of every turn (max 4).', gain: () => 1 },
     sig: { name: 'Adamantine Sealing Chains', type: T, cost: 3, text: "Ninja Tool. +2 damage, and on a win the opponent can't Strike or Substitute next turn.", bonus: 2,
@@ -672,7 +672,7 @@ const KITS = [
     st: { name: 'Temple of Nirvana', dmg: 24, text: '24 damage.' },
   },
   {
-    id: 'haku', name: 'Haku', hp: 145, atk: 11, chakra: 9,
+    id: 'haku', name: 'Haku', hp: 135, atk: 11, chakra: 9,
     moves: { S: 'Strike', T: 'Senbon', U: 'Ice Mirror Swap' },
     res: { name: 'Ice Mirrors', icon: 'ice', max: 4, text: '+1 each turn you use a Ninja Tool (max 4).', gain: c => basic(c, E.T) ? 1 : 0 },
     sig: { name: 'Demonic Ice Mirrors', type: T, cost: 2, safeFrom: [S], text: "Ninja Tool that Strike can't beat (it just cancels out). +4 damage.", bonus: 4 },
