@@ -1115,6 +1115,14 @@ const KITS = [
     passive: { name: 'Truth-Seeking Shield', boosts: U, text: 'Substitute wins deal +3.', winBonus: c => usedType(c, U) ? 3 : 0 },
     st: { name: 'Six Paths: Chibaku Tensei', dmg: 34, text: '34 damage.' },
   },
+  {
+    id: 'kakashi_kid', name: 'Kakashi Hatake (Kid)', group: 'kakashi', form: 'Kid', hp: 130, atk: 11, chakra: 9,
+    moves: { S: 'Tantō Slash', T: 'Kunai', U: 'Log Substitution' },
+    res: { name: 'Chakra Sabre', icon: 'blade', max: 3, text: '+1 each turn you use Strike (max 3).', gain: c => basic(c, S) ? 1 : 0 },
+    sig: { name: 'White Light Chakra Sabre', type: S, cost: 2, text: 'Strike. +5 damage.', bonus: 5 },
+    passive: { name: 'Academy Prodigy', boosts: T, text: 'Ninja Tool wins deal +2.', winBonus: c => usedType(c, E.T) ? 2 : 0 },
+    st: { name: 'Lightning Release: Chidori', dmg: 26, text: '26 damage.' },
+  },
 ];
 
 // what the client sees (no functions)
