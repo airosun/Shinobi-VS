@@ -14,6 +14,8 @@ function effectList(p, g) {
     const t = Math.max(...bs.map(b => b.left + Math.max(0, (b.start || 0) - Tn)));
     out.push({ id: kind, debuff: true, n: per, t, tip: `${E.DOT[kind][1]}: takes ${per} damage at the end of each turn for ${t} more turn${t > 1 ? 's' : ''}${bs.length > 1 ? ` (${bs.map(b => `${b.x} × ${b.left}`).join(' + ')})` : ''}, ${total} total.` });
   }
+  if ((p.mem.regenUntil || 0) >= Tn) { const t = p.mem.regenUntil - Tn + 1, n = p.mem.regenAmt || 6;
+    out.push({ id: 'regen', n, t, tip: `${p.mem.regenName || 'Healing'}: heals ${n} HP at the end of each turn for ${t} more turn${t > 1 ? 's' : ''} (this one included), ${n * t} total.` }); }
   if ((p.mem.linkUntil || 0) >= Tn) { const t = p.mem.linkUntil - Tn + 1;
     out.push({ id: 'ritual', t, tip: `Jashin Ritual: whoever hits ${p.f.name} takes half that damage too. ${t} turn${t > 1 ? 's' : ''} left (this one included).` }); }
   if ((p.sigLock || 0) >= Tn) out.push({ id: 'sealed', debuff: true, t: p.sigLock - Tn + 1, tip: `Mind Body Switch: can't use ${p.f.sig.name}${p.sigLock > Tn ? ` for ${p.sigLock - Tn + 1} turns` : ' this turn'}` });

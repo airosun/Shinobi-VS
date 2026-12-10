@@ -551,7 +551,7 @@ const KITS = [
     sig: { name: 'Strength of a Hundred Punch', type: S, cost: 3, text: 'Strike. +6 damage.', bonus: 6 },
     passive: { name: 'Byakugō Release', boosts: S, text: 'Strike wins deal +3.', winBonus: c => usedType(c, S) ? 3 : 0 },
     st: { name: 'Creation Rebirth', text: '24 damage, then heal 6 at the end of this turn and the next 2.', dmg: 24,
-      rider: c => { c.me.mem.regenUntil = c.T + 2; } },
+      rider: c => { c.me.mem.regenUntil = c.T + 2; c.me.mem.regenAmt = 6; c.me.mem.regenName = 'Creation Rebirth'; } },
   },
   // Kakashi versions
   {
