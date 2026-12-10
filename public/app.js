@@ -153,14 +153,33 @@ function kitHTML(s, key) {
     <div><b>${esc(k.secretTechnique.name)}</b> <span class="tag ST">Secret</span> <span class="kt">${k.maxChakra} Chakra</span><div>${esc(k.secretTechnique.text)}</div></div>
   </details>`;
 }
-const EFX = { burn: '🔥', poison: '☠', insects: '🐞', lock: '🔒', charge: '↑', forced: '🕸', sealed: '🌀' };
+// Hand-drawn status and action icons (inline SVG, 24×24, colored with currentColor)
+const svg = (body, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+const ICON = {
+  // damage over time
+  burn: svg('<path fill="currentColor" d="M12 2c1 3.2-.7 4.8-2 6.4C8.6 10.1 7 11.8 7 14.6 7 18.4 9.3 22 12 22s5-3.1 5-6.9c0-2.4-1.1-3.9-2.2-5.2-.2 1.6-.9 2.6-1.8 3 .4-3.6-.1-8-1-10.9z"/><path fill="#ffe08a" d="M12 22c-1.6 0-2.8-1.6-2.8-3.6 0-1.8 1.2-2.8 2.1-4 .2 1.2.8 1.9 1.6 2.2.6-.6.9-1.4.9-2.3 1 1 1.9 2.2 1.9 4 0 2.1-1.5 3.7-3.7 3.7z"/>'),
+  poison: svg('<path fill="currentColor" d="M12 3c2.9 4.1 6 7.6 6 11.2A6 6 0 0 1 6 14.2C6 10.6 9.1 7.1 12 3z"/><circle cx="10" cy="14.5" r="1.7" fill="#e9d7ff"/><circle cx="13.6" cy="17.4" r="1.1" fill="#e9d7ff"/><circle cx="17.5" cy="4.5" r="1.6" fill="currentColor"/><circle cx="20" cy="8.3" r="1" fill="currentColor"/>'),
+  insects: svg('<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 5.5 7.2 3.2M15 5.5l1.8-2.3M7.5 11H3.8M16.5 11h3.7M7.6 15l-3 2.4M16.4 15l3 2.4"/></g><ellipse cx="12" cy="8" rx="3.2" ry="2.6" fill="currentColor"/><ellipse cx="12" cy="14.6" rx="4.6" ry="5.8" fill="currentColor"/><path d="M12 9.3v11" stroke="#1a2b12" stroke-width="1.2"/><circle cx="10" cy="13" r=".9" fill="#1a2b12"/><circle cx="14" cy="16" r=".9" fill="#1a2b12"/>'),
+  // other effects
+  charge: svg('<path fill="currentColor" d="M12 3 19 11h-4.5v9h-5v-9H5z"/>'),
+  forced: svg('<g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="9"/><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></g>'),
+  sealed: svg('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 12.5c.8 0 1.2-.6 1-1.2-.3-1-1.6-1.3-2.4-.6-1.2 1-.8 3 .6 3.6 2 .8 4.1-.8 4-3-.1-2.9-3-4.6-5.6-3.6-3.3 1.3-4 5.6-1.6 8 2.8 2.9 8 2 9.4-1.8"/>'),
+  lock: svg('<rect x="5" y="10.5" width="14" height="10.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="15.2" r="1.6" fill="#1b120c"/><path d="M12 15.8v2.4" stroke="#1b120c" stroke-width="1.6"/>', 'lockIco'),
+  // basic actions
+  S: svg('<path fill="currentColor" d="M7.5 9.2V6.8a1.6 1.6 0 0 1 3.2 0v-.9a1.6 1.6 0 0 1 3.2 0v.6a1.6 1.6 0 0 1 3.2 0v1a1.6 1.6 0 0 1 3 .8v5.2c0 4.1-2.7 7-6.6 7h-1.3c-3 0-5.3-1.7-6.2-4.4L4.6 12a1.7 1.7 0 0 1 2.9-1.7z"/><path d="M10.7 7v3.4M13.9 6.5v3.9M17.1 7.5v3" stroke="#1b120c" stroke-width="1" opacity=".55"/>'),
+  T: svg('<path fill="currentColor" d="M20.8 3.2 11.2 9.6l3.2 3.2z"/><path d="M10.6 11.2l2.2 2.2-5.9 5.9-2.2-2.2z" fill="currentColor"/><circle cx="4.6" cy="19.4" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.3 13.7l2 2" stroke="#1b120c" stroke-width="1" opacity=".55"/>'),
+  U: svg('<rect x="3" y="8" width="16" height="8" rx="4" fill="currentColor"/><ellipse cx="19" cy="12" rx="2.6" ry="4" fill="#e8c48e" stroke="currentColor" stroke-width="1.2"/><ellipse cx="19" cy="12" rx="1.1" ry="1.8" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M6 10.5h7M8 13.5h6" stroke="#1b120c" stroke-width="1" opacity=".5"/><path d="M2 5.5c1.4-.5 2.4-.1 3 .8M21 18.4c.5 1 .4 1.9-.4 2.6" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".7"/>'),
+};
+const EFX = ICON;
+const actIcon = t => `<span class="aico a-${t}">${ICON[t] || ''}</span>`;
+const fxBody = e => e.id === 'lock' ? `<span class="lockPair">${ICON[e.type] || ''}${ICON.lock}</span>` : `${ICON[e.id] || '•'}${e.n !== undefined ? `<b>${esc(e.n)}</b>` : ''}`;
 const resPips = r => `<div class="resBar res-${r.icon}" title="${esc(r.name)}: ${r.n}/${r.max}">${Array.from({ length: r.max }, (_, i) => `<i class="${i < r.n ? 'on' : ''}"></i>`).join('')}</div>`;
 function sideHTML(s, player, mine) {
   const pct = 100 * s.hp / s.maxHp;
   const ch = `<div class="chakra ${s.chakra >= s.maxChakra ? 'full ready' : ''}"><div class="cfill" style="width:${100 * s.chakra / s.maxChakra}%"></div>${
         Array.from({ length: s.maxChakra }, (_, i) => { const n = i + 1, last = n === s.maxChakra;
           return `<i class="dot ${last ? 'max' : ''} ${n <= s.chakra ? 'on' : ''}" style="left:${100 * n / s.maxChakra}%" ${last ? 'title="Full Chakra: Secret Technique"' : ''}></i>`; }).join('')}</div>`;
-  const fx = s.effects.map(e => `<span class="fx ${e.debuff ? 'bad' : 'good'} fx-${e.id}" title="${esc(e.tip)}">${EFX[e.id] || '•'}${e.n !== undefined ? `<b>${esc(e.n)}</b>` : ''}</span>`).join('');
+  const fx = s.effects.map(e => `<span class="fx ${e.debuff ? 'bad' : 'good'} fx-${e.id}${e.type ? ' a-' + e.type : ''}" title="${esc(e.tip)}">${fxBody(e)}</span>`).join('');
   return `
     <div class="pname">${esc(player)}${mine ? ' (you)' : ''}</div>
     <div class="cname">${esc(s.name)}</div>
@@ -228,7 +247,7 @@ function drawControls(st) {
   $('#turn').textContent = st.over ? 'SHOBU ARI' : `TURN ${st.turn}`;
   const acts = st.over ? [] : st.actions;
   $('#actions').innerHTML = acts.map((a, i) => `<button class="${a.type} ${a.kind} ${a.blocked ? 'blocked' : ''}" data-i="${i}" ${st.waiting || a.blocked ? 'disabled' : ''}>
-      ${esc(a.title)}<small>${a.blocked ? '🔒 ' + esc(a.blocked) : esc(a.sub)}</small></button>`).join('');
+      <span class="btnTitle">${a.kind === 'st' ? '' : actIcon(a.type)}${esc(a.title)}</span><small>${a.blocked ? `<span class="lockSmall">${ICON.lock}</span>` + esc(a.blocked) : esc(a.sub)}</small></button>`).join('');
   document.querySelectorAll('#actions button').forEach(b => b.onclick = () => {
     const a = acts[+b.dataset.i]; if (a.blocked) return;
     socket.emit('act', { kind: a.kind, type: a.type, turn: st.turn });

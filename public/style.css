@@ -364,3 +364,19 @@ dialog::backdrop { background: #000a; }
 .formPick select { flex: 1; max-width: 320px; padding: 8px 10px; font-size: 15px; }
 @media (max-width: 600px) { #grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; } .pickCard .sprite { width: 72px; height: 72px; } .pickCard h3 { font-size: 12px; } }
 .res-ritual { --res: #c2202c; } .res-heart { --res: #e0607a; } .res-kurama { --res: #ff7a1a; } .res-sixpaths { --res: #f5e27a; } .res-inner { --res: #ff8ab8; }
+
+/* ---------- icons ---------- */
+.ico { width: 15px; height: 15px; display: inline-block; vertical-align: -3px; flex: none; }
+.fx { display: inline-flex; align-items: center; gap: 2px; padding: 2px 7px; }
+.fx-burn { color: #ff7a2a; } .fx-poison { color: #b36bff; } .fx-insects { color: #7fa84a; } .fx-charge { color: #7fe07a; }
+.fx-forced { color: #b9b2c9; } .fx-sealed { color: #7fc8ff; } .fx-lock { color: #d9c9b0; }
+.lockPair { display: inline-flex; align-items: center; position: relative; }
+.lockPair .ico:first-child { width: 16px; height: 16px; }
+.lockPair .lockIco, .fx-lock .lockPair .lockIco { width: 11px; height: 11px; margin-left: -4px; margin-top: 8px; color: #f2d38a !important; filter: drop-shadow(0 0 1px #000); }
+.fx-lock.a-S .lockPair .ico:first-child, .a-S .ico { color: var(--S); }
+.fx-lock.a-T .lockPair .ico:first-child, .a-T .ico { color: var(--T); }
+.fx-lock.a-U .lockPair .ico:first-child, .a-U .ico { color: var(--U); }
+.aico .ico { width: 18px; height: 18px; vertical-align: -4px; margin-right: 6px; }
+#actions .btnTitle { display: inline-flex; align-items: center; justify-content: center; }
+#actions .sig .aico .ico { filter: drop-shadow(0 0 3px #c9a0ff); }
+.lockSmall .ico { width: 11px; height: 11px; vertical-align: -1px; margin-right: 3px; color: #f2d38a; }

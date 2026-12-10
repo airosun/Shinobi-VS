@@ -16,7 +16,7 @@ function effectList(p, g) {
   if ((p.sigLock || 0) >= Tn) out.push({ id: 'sealed', debuff: true, tip: `Mind Body Switch: can't use ${p.f.sig.name}${p.sigLock > Tn ? ` for ${p.sigLock - Tn + 1} turns` : ' this turn'}` });
   for (const t of ['S', 'T', 'U']) if (E.locked(p, t, Tn)) {
     const left = p.locks[t] - Tn + 1;
-    out.push({ id: 'lock', debuff: true, n: TYPE[t][0], tip: `Can't use ${TYPE[t]}${left > 1 ? ` for ${left} turns` : ' this turn'}` });
+    out.push({ id: 'lock', type: t, debuff: true, tip: `Can't use ${TYPE[t]}${left > 1 ? ` for ${left} turns` : ' this turn'}` });
   }
   if (p.forced && p.forced.T === Tn) out.push({ id: 'forced', debuff: true, tip: `Shadow Possession: must use ${TYPE[p.forced.type]} this turn` });
   if (p.buff && p.buff.until >= Tn) out.push({ id: 'charge', n: p.buff.bonus, tip: `${p.buff.name}: wins deal +${p.buff.bonus} (${p.buff.until - Tn + 1} turn${p.buff.until > Tn ? 's' : ''} left)` });
