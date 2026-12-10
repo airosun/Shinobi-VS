@@ -414,3 +414,9 @@ button.small { font-size: 12px; padding: 4px 10px; }
 .roomList li .badge.play { background: #12301c; color: #9fe0b4; } .roomList li .away { color: var(--muted); font-size: 12px; }
 #selLeave { margin-left: auto; }
 .specBadge { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #102540; color: #a9cbff; margin-right: 8px; }
+
+/* roster ID numbers */
+.pickCard { position: relative; }
+.rosterNo { position: absolute; top: 6px; left: 8px; font-size: 11px; font-weight: 800; color: #8a6a3e; letter-spacing: .04em; }
+.rosterNo.inline { position: static; display: block; margin-bottom: 2px; }
+.dexNo { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }

@@ -89,6 +89,7 @@ function renderGrid() {
     return `<div class="card scroll pickCard ${picked ? 'picked' : ''}" data-group="${esc(g.key)}">
       <div class="sprite">${ART[show.id] ? spr(ART[show.id].front, null, 'pimg', frame(show.id, 'base', 'card')) : ''}</div>
       ${n > 1 ? `<span class="formCount" title="${n} versions">${n}</span>` : ''}
+      <span class="rosterNo">#${String(show.no).padStart(3, '0')}</span>
       <h3>${esc(show.name)}</h3>
     </div>`;
   }).join('') || '<div class="empty">No shinobi match.</div>';
@@ -105,9 +106,9 @@ function confirmPick(id, g) {
   const k = BY[id], a = ART[id];
   let m = $('#confirm'); if (!m) { m = document.createElement('div'); m.id = 'confirm'; document.body.appendChild(m); }
   const picker = g && g.forms.length > 1 ? `<label class="formPick"><span>Version</span><select id="cForm">${
-    g.forms.map(f => `<option value="${esc(f.id)}" ${f.id === id ? 'selected' : ''}>${esc(f.form || f.name)}${f.groupDefault ? '' : ''}</option>`).join('')}</select></label>` : '';
+    g.forms.map(f => `<option value="${esc(f.id)}" ${f.id === id ? 'selected' : ''}>#${String(f.no).padStart(3, '0')} · ${esc(f.form || f.name)}</option>`).join('')}</select></label>` : '';
   m.innerHTML = `<div class="cpanel scroll">
-    <div class="chead"><div><h2>${esc(k.name)}</h2></div><button class="ghost" id="cClose">✕</button></div>
+    <div class="chead"><div><span class="rosterNo inline">#${String(k.no).padStart(3, '0')}</span><h2>${esc(k.name)}</h2></div><button class="ghost" id="cClose">✕</button></div>
     ${picker}
     <div class="cbody">
       <div class="cprev"><div class="cbig">${a ? spr(a.front, null, 'pimg', frame(id, 'base', 'confirm')) : ''}</div></div>
