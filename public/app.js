@@ -388,7 +388,9 @@ function renderStats(st) {
   const grid = [0, .25, .5, .75, 1].map(f => Math.round(f * maxHp)).map(v => `<line x1="${pad}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="2" y="${y(v) + 4}" class="gt">${v}</text>`).join('');
   const ticks = T.filter((_, i) => i % Math.ceil(T.length / 10) === 0).map(t => `<text x="${x(t.turn)}" y="${H - 8}" class="gt" text-anchor="middle">${t.turn}</text>`).join('');
   const mech = (p, s, n) => { const u = Object.entries(p.unique || {}).filter(([, v]) => v).sort((a, b) => b[1] - a[1]);
-    return `<div class="mech"><div class="mechHead">${face(s.id)}<div><div class="pname">${esc(n)}</div><b>${esc(s.name)}</b></div></div>${u.length ? u.map(([k, v]) => `<div class="mrow"><span>${esc(k)}</span><b>${v}</b></div>`).join('') : '<div class="small">No special mechanics came into play.</div>'}</div>`; };
+    const rn = s.res && s.res.name ? s.res.name : 'Resource';
+    const flow = `<div class="mrow res"><span>${esc(rn)} gained</span><b>${p.resGained || 0}</b></div><div class="mrow res"><span>${esc(rn)} spent</span><b>${p.resSpent || 0}</b></div>`;
+    return `<div class="mech"><div class="mechHead">${face(s.id)}<div><div class="pname">${esc(n)}</div><b>${esc(s.name)}</b></div></div>${flow}${u.length ? u.map(([k, v]) => `<div class="mrow"><span>${esc(k)}</span><b>${v}</b></div>`).join('') : '<div class="small">No other special mechanics came into play.</div>'}</div>`; };
   $('#statsBody').innerHTML = `
     <div class="shead ${st.winner === me ? 'win' : st.winner === -1 ? '' : 'lose'}"><h2>${st.winner === -1 ? 'Hikiwake' : st.winner === me ? 'Victory!' : 'Defeat'}</h2><span>${S.turns} turns</span></div>
     <div class="sfighters">${[0, 1].map(i => `<div class="sf ${i ? 'r' : ''} ${st.winner === idx[i] ? 'won' : ''}">${face(sides[i].id)}<div><div class="pname">${esc(names[i])}</div><b>${esc(sides[i].name)}</b><div class="small">${sides[i].hp} / ${sides[i].maxHp} HP left</div></div></div>`).join('<div class="svs">VS</div>')}</div>

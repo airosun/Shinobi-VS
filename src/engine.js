@@ -28,6 +28,9 @@ function emit(g, text) { if (g.events) g.events.push(text); }
 function announce(g, p, text) { if (!g.events) return; g.events.push('★ ' + text); (g.announce = g.announce || []).push({ side: g.p.indexOf(p), text }); }
 const nameOf = p => p.f.name;
 function stat(g, p) { return g && g.stats ? g.stats[g.p.indexOf(p)] : null; }
+// unique-resource bookkeeping: gross gained / spent per side, for the post-match mechanics panel
+function resFlow(g, p, d) { if (p.resSeen === undefined) p.resSeen = p.res; p.resSeen += d; const st = stat(g, p); if (!st || !d) return; if (d > 0) st.resGained = (st.resGained || 0) + d; else st.resSpent = (st.resSpent || 0) - d; }
+function resSync(g, p) { if (p.resSeen === undefined) p.resSeen = p.res; const d = p.res - p.resSeen; if (d) resFlow(g, p, d); }
 function ustat(g, p, key, n = 1) { const st = stat(g, p); if (!st || !n) return; st.unique = st.unique || {}; st.unique[key] = (st.unique[key] || 0) + n; }
 
 // ---------- players ----------
@@ -51,7 +54,7 @@ function gain(g, p, n, quiet) {
 }
 function addRes(g, p, n, why) {
   if (!n || p.hp <= 0) return;
-  const b = p.res; p.res = Math.max(0, Math.min(p.maxRes, p.res + n));
+  resSync(g, p); const b = p.res; p.res = Math.max(0, Math.min(p.maxRes, p.res + n)); resFlow(g, p, p.res - b);
   if (p.res !== b) emit(g, `${nameOf(p)} ${p.res > b ? 'gains' : 'loses'} ${Math.abs(p.res - b)} ${p.f.res.name}${why ? ` (${why})` : ''}: ${p.res}/${p.maxRes}.`);
 }
 function heal(g, p, n, why) {
@@ -197,7 +200,7 @@ function resolve(g, acts) {
     } else p.subStreak = 0;
     if (a.kind === 'sig') {
       const own = p.f.sig, s = sigs[i], spent = own.spendAll ? p.res : own.cost;
-      p.res -= spent; p.mem.sigSpent = spent;
+      resSync(g, p); p.res -= spent; resFlow(g, p, -spent); p.mem.sigSpent = spent;
       emit(g, `${nameOf(p)} spends ${spent} ${p.f.res.name} on ${own.copy ? `${own.name}: ${s.name}` : s.name}.`);
       if (own.copy) ustat(g, p, 'Signatures copied');
       if (s.onUse) s.onUse({ g, me: p, opp: o, act: a, oppAct: acts[1 - i], T: Tn });
@@ -264,6 +267,7 @@ function resolve(g, acts) {
     if (p.hist.length > 6) p.hist.shift();
   }
   for (let i = 0; i < 2; i++) { const p = P[i]; if (p.hp <= 0 && p.f.res.onKO) p.f.res.onKO({ g, me: p, opp: P[1 - i], T: Tn }); }
+  for (const p of P) resSync(g, p);
   const ko0 = P[0].hp <= 0, ko1 = P[1].hp <= 0;
   if (ko0 || ko1) { g.over = true; g.winner = ko0 && ko1 ? -1 : ko0 ? 1 : 0; }
   g.T++;

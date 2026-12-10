@@ -24,7 +24,7 @@ app.get('/dex', (_, res) => res.sendFile(path.join(__dirname, 'public', 'dex.htm
 const rooms = new Map();
 const newStats = () => ({ dealt: 0, hitTaken: 0, otherTaken: 0, healed: 0, biggest: 0, biggestWith: '', biggestTurn: 0, stDamage: 0,
   wins: 0, losses: 0, clashes: 0, whiffs: 0, acts: { S: 0, T: 0, U: 0 }, skillUses: 0, skillWins: 0, stUses: 0,
-  chakraGained: 0, chakraSpent: 0, streak: 0, bestStreak: 0 });
+  chakraGained: 0, chakraSpent: 0, resGained: 0, resSpent: 0, streak: 0, bestStreak: 0 });
 const code = () => { let c; do c = Math.random().toString(36).slice(2, 6).toUpperCase(); while (rooms.has(c)); return c; };
 const allowed = (r, id) => !!BY_ID[id];
 const randomPick = () => SHINOBI[(Math.random() * SHINOBI.length) | 0].id;
