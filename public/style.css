@@ -481,3 +481,12 @@ button.small { font-size: 12px; padding: 4px 10px; }
   #battle .side .who { flex: 1 1 auto; min-height: 120px; display: flex; flex-direction: column; }
   #battle .side .who .pwrap { flex: 1 1 auto; height: auto; min-height: 0; max-height: none; }
 }
+@media (min-width: 1000px) and (min-height: 560px) {
+  #battle .stage { display: flex; flex-direction: column; align-items: center; }
+  #battle .stage #status { margin-bottom: 8px; }
+  #battle .stage #actions { width: 100%; margin-top: auto; gap: 8px; }
+  #battle .stage #actions button { flex: 1 1 calc(50% - 8px); min-width: 0; padding: 8px 10px; }
+  #battle .stage #after { width: 100%; margin-top: auto; }
+}
+@media (min-width: 1000px) and (min-height: 560px) { #battle .logBox { flex: 0 0 132px; } #battle .logBox:not(.collapsed) { flex-basis: 30vh; } }
+@media (min-width: 1000px) and (min-height: 560px) and (max-height: 840px) { #battle .logBox { flex: 0 0 92px; } #battle .logBox:not(.collapsed) { flex-basis: 30vh; } }

@@ -429,3 +429,16 @@ function renderStats(st) {
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.tip) { e.preventDefault(); show(e.target); } if (e.key === 'Escape') hide(); });
   addEventListener('scroll', hide, { passive: true });
 })();
+
+// desktop: the action buttons (and after-match buttons) live in the middle column, between the two fighters,
+// so the fighter panels keep their size when the buttons disappear during the reveal
+(() => {
+  const mq = matchMedia('(min-width: 1000px) and (min-height: 560px)');
+  const place = () => {
+    const stage = document.querySelector('#battle .stage'), arena = document.querySelector('#battle .arena');
+    const acts = $('#actions'), after = $('#after'); if (!stage || !arena || !acts || !after) return;
+    if (mq.matches) { stage.append(acts, after); }
+    else { arena.after(acts); acts.after(after); }
+  };
+  place(); mq.addEventListener('change', place);
+})();
