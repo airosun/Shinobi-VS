@@ -465,3 +465,19 @@ button.small { font-size: 12px; padding: 4px 10px; }
   #battle .side { padding: 8px 10px; }
   #battle .side .lbl { margin-top: 4px; }
 }
+
+/* floating damage / heal numbers sit just above the HP bar, at its right end */
+.hpLbl { position: relative; }
+.hpLbl .floatNum { position: absolute; right: 0; bottom: 100%; margin: 0 0 2px; }
+.hpLbl .floatNum.pairL { right: 52px; } .hpLbl .floatNum.pairR { right: 0; }
+@media (min-width: 1000px) and (min-height: 560px) {
+  /* the fighter image takes all the room the bars and kit don't need */
+  #battle .side .pwrap { flex: 1 1 auto; min-height: 120px; max-height: none; }
+  #battle .side .kitBox { flex: 0 1 auto; max-height: 24%; margin: 8px 0 0; }
+  #battle .side .kitBox[open] { max-height: 42%; }
+  #battle .side .atkTag { margin: 4px 0 0; }
+}
+@media (min-width: 1000px) and (min-height: 560px) {
+  #battle .side .who { flex: 1 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+  #battle .side .who .pwrap { flex: 1 1 auto; height: auto; min-height: 0; max-height: none; }
+}

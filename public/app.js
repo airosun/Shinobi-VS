@@ -166,7 +166,7 @@ function kitToggle(el) { kitOpen[el.dataset.side] = el.open; }
 function kitHTML(s, key) {
   const k = BY[s.id]; if (!k) return '';
   const sg = k.signature, r = k.resource;
-  const open = kitOpen[key] ?? wide();
+  const open = kitOpen[key] ?? (wide() && !matchMedia('(min-width: 1000px) and (min-height: 560px)').matches);
   return `<details class="kitBox" data-side="${key}" ${open ? 'open' : ''} ontoggle="kitToggle(this)"><summary>Kit · ${esc(k.passive.name)} · ${esc(sg.name)}</summary>
     <div><b>${esc(r.name)}</b> <span class="kt">Resource</span><div>${esc(r.text)}</div></div>
     <div><b>${esc(sg.name)}</b> ${typeTag(sg.type)} <span class="kt">${sg.spendAll ? `all ${esc(r.name)}` : `${sg.cost} ${esc(r.name)}`}</span><div>${esc(sg.text)}</div>${s.copied ? `<div class="copied">Can copy: ${esc(s.copied)}</div>` : ''}</div>
@@ -209,20 +209,20 @@ function sideHTML(s, player, mine) {
     <div class="cname">${esc(s.name)}</div>
     <div class="who"><div class="pwrap ${s.effects.map(e => 'has-' + e.id).join(' ')}">${spr(s.art.img, s.art.fallback, 'portrait pimg', frame(s.id, s.art.v, 'battle'))}<div class="fxs">${fx}</div></div></div>
     <div class="atkTag">ATK <b>${s.atk}</b></div>
-    ${kitHTML(s, mine ? 'me' : 'opp')}
-    <div class="lbl"><span>HP</span><span class="hpnum">${s.hp} / ${s.maxHp}</span></div>
+    <div class="lbl hpLbl"><span>HP</span><span class="hpnum">${s.hp} / ${s.maxHp}</span></div>
     <div class="hp"><div class="ghost" style="width:${pct}%"></div><div class="fill ${pct <= 30 ? 'low' : pct <= 60 ? 'mid' : ''}" style="width:${pct}%"></div></div>
     <div class="lbl"><span>Chakra</span><span class="mnum">${s.chakra} / ${s.maxChakra}</span></div>
     ${ch}
     <div class="lbl"><span>${esc(s.res.name)}</span><span class="rnum">${s.res.n} / ${s.res.max}</span></div>
     ${resPips(s.res)}
-    <div class="subTag">${esc(s.moves.U)}: <b>${s.subCost} Chakra</b>${s.subStreak ? ` (${s.subStreak} in a row)` : ''}</div>`;
+    <div class="subTag">${esc(s.moves.U)}: <b>${s.subCost} Chakra</b>${s.subStreak ? ` (${s.subStreak} in a row)` : ''}</div>
+    ${kitHTML(s, mine ? 'me' : 'opp')}`;
 }
 function drawSides(st) { $('#meSide').innerHTML = sideHTML(st.me, st.names[st.seat], !st.spectating); $('#oppSide').innerHTML = sideHTML(st.opp, st.names[1 - st.seat], false); }
 function floatNum(el, diff, slot = '') {
   if (!diff) return; const hp = el.querySelector('.hp'); if (!hp) return;
   const f = document.createElement('div'); f.className = 'floatNum ' + (diff < 0 ? 'loss' : 'gain') + (slot ? ' ' + slot : ''); f.textContent = (diff > 0 ? '+' : '−') + Math.abs(diff);
-  hp.parentNode.insertBefore(f, hp); setTimeout(() => f.remove(), 1900);
+  const host = el.querySelector('.hpLbl') || hp.parentNode; host.appendChild(f); setTimeout(() => f.remove(), 1900);
 }
 // a turn can both hurt and heal: show both numbers, but the bar moves once (to the final HP)
 function hpFloats(el, from, to) {
