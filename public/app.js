@@ -307,6 +307,7 @@ function drawControls(st) {
     rb.querySelector('.rbJp').textContent = st.winner === -1 ? '引き分け' : '勝負あり';
     rb.querySelector('.rbTop').textContent = st.winner === -1 ? 'Hikiwake!' : 'Shobu Ari!';
     rb.querySelector('.rbWho').textContent = st.winner === -1 ? 'Draw' : `${n(st.winner)} wins!`;
+    requestAnimationFrame(() => fitResult(rb));
   }
   $('#rematchBtn').textContent = st.rematch && st.rematch[st.seat] ? 'Waiting for rematch…' : 'Rematch';
 }
@@ -442,3 +443,25 @@ function renderStats(st) {
   };
   place(); mq.addEventListener('change', place);
 })();
+
+// keep each result-banner line on one line inside the middle column, shrinking the font if needed
+function fitLine(el, maxW, minPx) {
+  el.style.fontSize = ''; const base = parseFloat(getComputedStyle(el).fontSize);
+  const r = document.createRange(), cs = getComputedStyle(el);
+  const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+  const textW = () => { r.selectNodeContents(el); return r.getBoundingClientRect().width + pad; };
+  for (let px = base; px > minPx && textW() > maxW; px -= 1) el.style.fontSize = px + 'px';
+}
+function fitResult(rb) {
+  const box = rb.parentElement.getBoundingClientRect(); const maxW = Math.max(120, box.width - 12);
+  fitLine(rb.querySelector('.rbJp'), maxW, 18); fitLine(rb.querySelector('.rbTop'), maxW, 18); fitLine(rb.querySelector('.rbWho'), maxW, 10);
+}
+// post-game buttons: shrink the text a little if the row would overflow
+function fitAfter() {
+  const row = $('#after'); if (!row || row.classList.contains('hidden')) return;
+  const btns = [...row.querySelectorAll('button')].filter(b => b.offsetParent); btns.forEach(b => (b.style.fontSize = ''));
+  let px = parseFloat(getComputedStyle(btns[0] || row).fontSize);
+  while (px > 10 && btns.some(b => b.scrollWidth > b.clientWidth + 1)) { px -= .5; btns.forEach(b => (b.style.fontSize = px + 'px')); }
+}
+new MutationObserver(() => requestAnimationFrame(fitAfter)).observe(document.getElementById('after'), { attributes: true, attributeFilter: ['class'], subtree: true });
+addEventListener('resize', () => requestAnimationFrame(fitAfter));
